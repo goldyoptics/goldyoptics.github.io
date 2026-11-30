@@ -55,7 +55,11 @@ export function App() {
             document.head.appendChild(meta);
         }
         meta.setAttribute('content', STRINGS.metaDesc[lang]);
-    }, [lang]);
+        // Keep the document language/direction in sync for screen readers,
+        // browser translation and the mobile address bar.
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dir;
+    }, [lang, dir]);
 
     // SEO: structured data so search engines read this as a local
     // optician business. PLACEHOLDER address/hours/phone until the
