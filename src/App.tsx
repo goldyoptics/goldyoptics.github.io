@@ -281,6 +281,14 @@ export function App() {
 
                 <footer className="seab-footer">
                     <a className="seab-btn seab-btn-coral seab-btn-big" href={waHref(site.whatsapp, t('waMessage'))} target="_blank" rel="noreferrer">{t('ctaWhatsApp')}</a>
+                    <div className="seab-qr">
+                        <img src="/qr/site-qr.svg" alt={t('qrTitle')} width={112} height={112} loading="lazy" />
+                        <div className="seab-qr-text">
+                            <b>{t('qrTitle')}</b>
+                            <span>{t('qrHint')}</span>
+                            <a className="seab-qr-dl" href="/qr/site-qr.png" download="goldy-optics-qr.png">{t('qrDownload')}</a>
+                        </div>
+                    </div>
                     <p className="seab-owner">{site.owner[lang]}</p>
                     <p className="seab-footnote">{t('footerNote')}</p>
                 </footer>

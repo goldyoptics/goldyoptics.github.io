@@ -712,3 +712,26 @@ html[data-theme='dark'] .seab-root,
 .seab-brandcard { border-color: rgba(0, 0, 0, 0.12); }
 [data-theme='dark'] .seab-brandcard { border-color: rgba(255, 255, 255, 0.16); }
 .seab-brandcard.is-active { outline: 2px solid #ff6b4a; outline-offset: 2px; }
+
+/* ---------- QR code in the footer ---------- */
+.seab-qr {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 0 0;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+}
+.seab-qr img { width: 112px; height: 112px; border-radius: 10px; background: #fff; flex: 0 0 auto; }
+.seab-qr-text { display: flex; flex-direction: column; gap: 4px; color: #0e3b3d; }
+.seab-qr-text b { font-size: 14px; }
+.seab-qr-text span { font-size: 12.5px; color: #4d605e; line-height: 18px; }
+.seab-qr-dl {
+    margin-top: 4px;
+    align-self: flex-start;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0e8388 !important;
+    border-bottom: 1px solid currentColor;
+}

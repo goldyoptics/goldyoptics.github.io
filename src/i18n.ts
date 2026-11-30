@@ -65,6 +65,20 @@ export const STRINGS: Record<string, L> = {
         ar: 'الوضع النهاري', en: 'Light mode', ru: 'Светлая тема',
         de: 'Hellmodus', cs: 'Světlý režim', pl: 'Tryb jasny',
     },
+    qrTitle: {
+        ar: 'امسح الكود وافتح الموقع', en: 'Scan to open the site',
+        ru: 'Отсканируйте, чтобы открыть сайт', de: 'Scannen und die Seite öffnen',
+        cs: 'Naskenujte a otevřete web', pl: 'Zeskanuj i otwórz stronę',
+    },
+    qrHint: {
+        ar: 'الكود بيوصلك لنفس المتجر على موبايلك.', en: 'The code takes you to the same shop on your phone.',
+        ru: 'Код открывает тот же магазин на телефоне.', de: 'Der Code öffnet denselben Laden auf dem Handy.',
+        cs: 'Kód otevře stejný obchod v telefonu.', pl: 'Kod otwiera ten sam sklep w telefonie.',
+    },
+    qrDownload: {
+        ar: 'تحميل الكود', en: 'Download the code', ru: 'Скачать код',
+        de: 'Code herunterladen', cs: 'Stáhnout kód', pl: 'Pobierz kod',
+    },
     ctaWhatsApp: {
         ar: 'اطلب على واتساب', en: 'Order on WhatsApp', ru: 'Заказать в WhatsApp',
         de: 'Per WhatsApp bestellen', cs: 'Objednat přes WhatsApp', pl: 'Zamów przez WhatsApp',
