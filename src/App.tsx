@@ -5,6 +5,7 @@ import { heroImg } from './photos';
 
 // Try-on pulls ~600 KB of face-tracking code, so it only loads when tapped.
 const TryOn = lazy(() => import('./TryOn'));
+const GlassesViewer = lazy(() => import('./glasses/Viewer'));
 
 const LANG_KEY = 'goldy-lang';
 
@@ -237,7 +238,7 @@ function ProductDetail({ product, lang, whatsapp, onClose, onTryOn }: {
         <div className="seab-modal" role="dialog" aria-modal="true" aria-label={product.name[lang]} onClick={onClose}>
             <div className="seab-modal-card" onClick={(e) => e.stopPropagation()}>
                 <button type="button" className="seab-modal-close" aria-label={t('closeLabel')} onClick={onClose}>×</button>
-                <ProductGallery product={product} lang={lang} />
+                <ProductViewer product={product} lang={lang} />
                 <div className="seab-modal-body">
                     <div className="seab-modal-head">
                         <h3 className="seab-h2">{product.name[lang]}</h3>
@@ -321,59 +322,22 @@ function ServiceSheet({ service, lang, whatsapp, onClose }: {
 }
 
 
-const VIEW_KEYS = ['front', 'side', 'top', 'bottom'] as const;
-const VIEW_LABELS: Record<(typeof VIEW_KEYS)[number], string> = {
-    front: 'viewFront',
-    side: 'viewSide',
-    top: 'viewTop',
-    bottom: 'viewBottom',
-};
-
-/** Swipeable angle gallery: front, side, top, bottom. */
-function ProductGallery({ product, lang }: { product: Product; lang: Lang }) {
+/** Floating 3D viewer: drag to turn the frame, pinch or scroll to zoom. */
+function ProductViewer({ product, lang }: { product: Product; lang: Lang }) {
     const t = (key: string) => STRINGS[key][lang];
-    const [index, setIndex] = useState(0);
-    const trackRef = useRef<HTMLDivElement>(null);
-
-    const go = (i: number) => {
-        const track = trackRef.current;
-        if (track) track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
-        setIndex(i);
-    };
-
     return (
-        <div className="seab-gallery">
-            <div
-                className="seab-gallery-track"
-                dir="ltr"
-                ref={trackRef}
-                onScroll={(e) => {
-                    const el = e.currentTarget;
-                    const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
-                    if (i !== index && i >= 0 && i < VIEW_KEYS.length) setIndex(i);
-                }}
+        <div className="seab-viewer">
+            <Suspense
+                fallback={(
+                    <div className="seab-viewer-stage seab-viewer-loading">
+                        <img src={photoUrl(product.img)} alt={product.name[lang]} loading="lazy" />
+                        <span>{t('viewerLoading')}</span>
+                    </div>
+                )}
             >
-                {VIEW_KEYS.map((key) => (
-                    <img
-                        key={key}
-                        src={product.views[key]}
-                        alt={`${product.name[lang]} — ${t(VIEW_LABELS[key])}`}
-                        loading="lazy"
-                    />
-                ))}
-            </div>
-            <div className="seab-gallery-thumbs" role="tablist" aria-label={t('viewsHint')}>
-                {VIEW_KEYS.map((key, i) => (
-                    <button
-                        key={key}
-                        type="button"
-                        role="tab"
-                        aria-selected={i === index}
-                        className={i === index ? 'seab-thumb is-active' : 'seab-thumb'}
-                        onClick={() => go(i)}
-                    >{t(VIEW_LABELS[key])}</button>
-                ))}
-            </div>
+                <GlassesViewer look={product.look} />
+            </Suspense>
+            <p className="seab-viewer-hint">{t('viewerHint')}</p>
         </div>
     );
 }

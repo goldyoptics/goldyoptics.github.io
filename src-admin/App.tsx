@@ -2,7 +2,7 @@
 // All state lives in the browser (localStorage). Nothing is sent anywhere.
 import { useEffect, useMemo, useState } from 'react';
 import {
-    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES, DEFAULT_SERVICES, SPEC_FIELDS, VIEW_SLOTS,
+    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES, DEFAULT_SERVICES, SPEC_FIELDS, LOOK_SHAPES, LOOK_FINISHES, DEFAULT_LOOK,
     type DemoProduct, type DemoService, type Lang, type StoreSettings,
 } from './content';
 import { Services } from './Services';
@@ -49,7 +49,7 @@ function load(): Persisted {
             // Backfill specs/angle slots for products saved before those fields existed.
             parsed.products = (parsed.products ?? DEFAULT_PRODUCTS).map((p) => {
                 const seed = DEFAULT_PRODUCTS.find((x) => x.id === p.id);
-                return { ...p, specs: p.specs ?? seed?.specs, views: p.views ?? seed?.views };
+                return { ...p, specs: p.specs ?? seed?.specs, look: p.look ?? seed?.look };
             });
             return parsed;
         }
@@ -326,11 +326,7 @@ function Editor({ productId, data, mutate, done }: {
         });
         return base;
     });
-    const [views, setViews] = useState<Record<string, string>>(() => {
-        const base: Record<string, string> = {};
-        VIEW_SLOTS.forEach((v) => { base[v.key] = existing?.views?.[v.key] ?? ''; });
-        return base;
-    });
+    const [look, setLook] = useState(() => ({ ...DEFAULT_LOOK, ...(existing?.look ?? {}) }));
     const [lang, setLang] = useState<Lang>('ar');
     const [pickerOpen, setPickerOpen] = useState(false);
 
@@ -343,13 +339,13 @@ function Editor({ productId, data, mutate, done }: {
                 const id = `p-${Date.now()}`;
                 return {
                     ...d,
-                    products: [{ id, img, price: Number(price), name: { ...name }, inStock, hidden: false, specs, views }, ...d.products],
+                    products: [{ id, img, price: Number(price), name: { ...name }, inStock, hidden: false, specs, look }, ...d.products],
                 };
             }
             return {
                 ...d,
                 products: d.products.map((p) =>
-                    p.id === productId ? { ...p, img, price: Number(price), name: { ...name }, inStock, specs, views } : p),
+                    p.id === productId ? { ...p, img, price: Number(price), name: { ...name }, inStock, specs, look } : p),
             };
         });
         done();
@@ -407,21 +403,35 @@ function Editor({ productId, data, mutate, done }: {
                     </label>
                 ))}
 
-                <span className="adm-label">صور الزوايا (أمامي، جانبي، فوق، تحت)</span>
-                {VIEW_SLOTS.map((v) => (
-                    <label className="adm-field" key={v.key}>{v.label}
-                        <div className="adm-viewrow">
-                            {views[v.key] ? <img src={views[v.key]} alt={v.label} /> : <span className="adm-viewempty">—</span>}
-                            <input
-                                dir="ltr"
-                                placeholder="/views/round-gold-front.webp"
-                                value={views[v.key]}
-                                onChange={(e) => setViews({ ...views, [v.key]: e.target.value })}
-                            />
-                        </div>
-                    </label>
-                ))}
-                <small className="adm-muted">في النظام الحقيقي يرفع المالك 4 صور لكل موديل: أمامي، جانبي، من فوق، من تحت — على خلفية نظيفة.</small>
+                <span className="adm-label">شكل النظارة ثلاثي الأبعاد</span>
+                <label className="adm-field">شكل الإطار
+                    <select value={look.shape} onChange={(e) => setLook({ ...look, shape: e.target.value })}>
+                        {LOOK_SHAPES.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
+                    </select>
+                </label>
+                <label className="adm-field">خامة الإطار
+                    <select value={look.finish} onChange={(e) => setLook({ ...look, finish: e.target.value })}>
+                        {LOOK_FINISHES.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
+                    </select>
+                </label>
+                <label className="adm-field">لون الإطار
+                    <div className="adm-viewrow">
+                        <input type="color" className="adm-color" value={look.frameColor} onChange={(e) => setLook({ ...look, frameColor: e.target.value })} />
+                        <input dir="ltr" value={look.frameColor} onChange={(e) => setLook({ ...look, frameColor: e.target.value })} />
+                    </div>
+                </label>
+                <label className="adm-field">لون العدسة
+                    <div className="adm-viewrow">
+                        <input type="color" className="adm-color" value={look.lensColor} onChange={(e) => setLook({ ...look, lensColor: e.target.value })} />
+                        <input dir="ltr" value={look.lensColor} onChange={(e) => setLook({ ...look, lensColor: e.target.value })} />
+                    </div>
+                </label>
+                <label className="adm-switch adm-switch-row adm-inline">
+                    <input type="checkbox" checked={look.mirror} onChange={() => setLook({ ...look, mirror: !look.mirror })} />
+                    <span className="adm-slider" />
+                    <em>عدسة معكوسة (مرايا)</em>
+                </label>
+                <small className="adm-muted">الشكل والألوان تُستخدم في العرض ثلاثي الأبعاد وفي تجربة الكاميرا. في النظام الحقيقي يرفع المالك ملف 3D أو صور دوران لكل موديل.</small>
 
                 <label className="adm-switch adm-switch-row">
                     <input type="checkbox" checked={inStock} onChange={() => setInStock(!inStock)} />

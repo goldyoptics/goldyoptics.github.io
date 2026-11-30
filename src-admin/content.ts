@@ -32,6 +32,14 @@ export const WHATSAPP_NUMBER = '201000000000';
 
 interface L { ar: string; en: string; ru: string; de: string; cs: string; pl: string }
 
+export interface DemoLook {
+    shape: string;
+    finish: string;
+    frameColor: string;
+    lensColor: string;
+    mirror: boolean;
+}
+
 export interface DemoProduct {
     id: string;
     img: string;
@@ -41,8 +49,8 @@ export interface DemoProduct {
     hidden: boolean;
     /** Lens / frame specs, editable per language. */
     specs?: Record<string, L>;
-    /** Angle photos: front, side, top, bottom. */
-    views?: Record<string, string>;
+    /** 3D frame look: shape, finish, frame colour, lens tint. */
+    look?: DemoLook;
 }
 
 export interface DemoServiceItem { name: L; desc: L }
@@ -59,12 +67,25 @@ export const SPEC_FIELDS: { key: string; label: string }[] = [
     { key: 'size', label: 'المقاس' },
 ];
 
-export const VIEW_SLOTS: { key: string; label: string }[] = [
-    { key: 'front', label: 'أمامي' },
-    { key: 'side', label: 'جانبي' },
-    { key: 'top', label: 'من فوق' },
-    { key: 'bottom', label: 'من تحت' },
+export const LOOK_SHAPES: { key: string; label: string }[] = [
+    { key: 'round', label: 'دائري' },
+    { key: 'square', label: 'مربع' },
+    { key: 'cat-eye', label: 'كات آي' },
+    { key: 'aviator', label: 'أفياتور' },
+    { key: 'sport', label: 'سبورت' },
+    { key: 'rimless', label: 'بدون إطار' },
 ];
+
+export const LOOK_FINISHES: { key: string; label: string }[] = [
+    { key: 'metal', label: 'معدن لامع' },
+    { key: 'acetate', label: 'أسيتات' },
+    { key: 'titanium', label: 'تيتانيوم' },
+    { key: 'tr90', label: 'TR-90' },
+];
+
+export const DEFAULT_LOOK: DemoLook = {
+    shape: 'round', finish: 'metal', frameColor: '#c9a227', lensColor: '#1d4a33', mirror: false,
+};
 
 // PLACEHOLDER: imagined products and prices, not real stock.
 export const DEFAULT_PRODUCTS: DemoProduct[] = [
@@ -100,7 +121,7 @@ DEFAULT_PRODUCTS.forEach((p) => {
     const match = SITE_PRODUCTS.find((x) => x.id === p.id);
     if (match) {
         p.specs = match.specs;
-        p.views = match.views;
+        p.look = match.look;
     }
 });
 

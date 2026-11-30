@@ -477,3 +477,13 @@ img { display: block; }
 .adm-viewrow { display: flex; align-items: center; gap: 10px; }
 .adm-viewrow img { width: 54px; height: 54px; object-fit: contain; background: #f9f7f2; border: 1px solid var(--line); border-radius: 10px; flex: none; }
 .adm-viewempty { width: 54px; height: 54px; display: grid; place-items: center; background: #f9f7f2; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); flex: none; }
+
+/* 3D look controls */
+.adm-field select {
+    font-family: inherit; font-size: 0.9rem; padding: 10px 11px;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff; width: 100%;
+}
+.adm-viewrow input.adm-color {
+    width: 46px; height: 42px; padding: 2px; flex: 0 0 46px; border-radius: 10px; cursor: pointer;
+}
+.adm-switch.adm-inline { margin-top: 10px; }

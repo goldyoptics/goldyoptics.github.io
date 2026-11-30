@@ -247,6 +247,22 @@ export const STRINGS: Record<string, L> = {
         ar: 'اسحب لتشوف الزوايا', en: 'Swipe for more angles', ru: 'Смахните, чтобы увидеть ракурсы',
         de: 'Wischen für weitere Ansichten', cs: 'Přejeďte pro další pohledy', pl: 'Przesuń, aby zobaczyć inne ujęcia',
     },
+    viewerHint: {
+        ar: 'اسحب النظارة لتدويرها، وبإصبعين للتقريب',
+        en: 'Drag the frame to turn it, pinch to zoom',
+        ru: 'Потяните оправу, чтобы повернуть, щипком — масштаб',
+        de: 'Ziehen zum Drehen, mit zwei Fingern zoomen',
+        cs: 'Tažením otáčíte, dvěma prsty přiblížíte',
+        pl: 'Przeciągnij, aby obrócić, uszczypnij, aby powiększyć',
+    },
+    viewerLoading: {
+        ar: 'بنجهّز النظارة بالشكل ثلاثي الأبعاد…',
+        en: 'Preparing the 3D frame…',
+        ru: 'Готовим 3D-оправу…',
+        de: '3D-Fassung wird vorbereitet…',
+        cs: 'Připravujeme 3D obrubu…',
+        pl: 'Przygotowujemy oprawę 3D…',
+    },
     ownerLabel: {
         ar: 'المالك', en: 'Owner', ru: 'Владелец',
         de: 'Inhaber', cs: 'Majitel', pl: 'Właściciel',

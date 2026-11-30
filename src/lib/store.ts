@@ -13,6 +13,7 @@
 import productsJson from '../data/products.json';
 import siteJson from '../data/site.json';
 import { PHOTOS } from '../photos';
+import type { GlassesLook } from '../glasses/model';
 
 export interface LocalText { ar: string; en: string; ru: string; de: string; cs: string; pl: string }
 
@@ -29,8 +30,8 @@ export interface Product {
     specs: Record<SpecKey, LocalText>;
     /** Transparent cut-out used by the camera try-on (placeholder art today). */
     tryon: string;
-    /** Product photos per angle: front, side, top, bottom. */
-    views: { front: string; side: string; top: string; bottom: string };
+    /** What the 3D viewer and try-on build the frame from. */
+    look: GlassesLook;
 }
 
 export interface ServiceItem { name: LocalText; desc: LocalText }
@@ -48,9 +49,15 @@ export interface SiteInfo {
 }
 
 /** Products visible on the public site (hidden ones are kept in the data for the admin). */
+const DEFAULT_LOOK: GlassesLook = {
+    shape: 'round', finish: 'metal', frameColor: '#c9a227', lensColor: '#1d4a33', mirror: false,
+};
+
 export function getProducts(): Product[] {
     const all = (productsJson as { products: Product[] }).products;
-    return all.filter((p) => !p.hidden);
+    return all
+        .filter((p) => !p.hidden)
+        .map((p) => ({ ...p, look: { ...DEFAULT_LOOK, ...(p.look ?? {}) } }));
 }
 
 export function getSite(): SiteInfo {

@@ -500,6 +500,7 @@ html[lang='ar'] .seab-specs-title { text-transform: none; letter-spacing: 0; fon
 .seab-tryon-stage { position: relative; flex: 1; overflow: hidden; }
 .seab-tryon-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .seab-tryon-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.seab-tryon-gl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .seab-tryon-note {
     position: absolute;
     inset: auto 20px 24px;
@@ -545,44 +546,37 @@ html[lang='ar'] .seab-specs-title { text-transform: none; letter-spacing: 0; fon
     text-align: center;
 }
 
-/* Angle gallery */
-.seab-gallery { background: #f7f5ef; }
-.seab-gallery-track {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    height: 260px;
+/* Floating 3D viewer */
+.seab-viewer {
+    position: relative;
+    background: radial-gradient(120% 100% at 50% 16%, #fdfcf8 0%, #f2efe6 55%, #e5e0d3 100%);
 }
-.seab-gallery-track::-webkit-scrollbar { display: none; }
-.seab-gallery-track img {
-    flex: 0 0 100%;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    scroll-snap-align: center;
-    background: #f7f5ef;
+.seab-viewer-stage { position: relative; height: 260px; touch-action: none; }
+@media (min-width: 640px) { .seab-viewer-stage { height: 310px; } }
+.seab-viewer-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.seab-viewer-canvas:active { cursor: grabbing; }
+.seab-viewer::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    width: 54%;
+    height: 26px;
+    transform: translateX(-50%);
+    background: radial-gradient(50% 50% at 50% 50%, rgba(22, 32, 38, 0.32), rgba(22, 32, 38, 0));
+    filter: blur(5px);
+    pointer-events: none;
 }
-@media (min-width: 640px) { .seab-gallery-track { height: 300px; } }
-.seab-gallery-thumbs {
-    display: flex;
-    gap: 6px;
-    justify-content: center;
-    padding: 10px 12px 4px;
-}
-.seab-thumb {
-    border: 1px solid #e4ddcf;
-    background: #ffffff;
-    color: #4d5f5c;
-    border-radius: 999px;
-    padding: 6px 14px;
+.seab-viewer-hint {
+    margin: 0;
+    padding: 0 16px 14px;
+    text-align: center;
     font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
+    color: #6b7773;
 }
-.seab-thumb.is-active { background: #0e8388; border-color: #0e8388; color: #ffffff; }
+.seab-viewer-loading { display: grid; place-items: center; gap: 6px; }
+.seab-viewer-loading img { max-height: 185px; opacity: 0.45; filter: blur(1px); }
+.seab-viewer-loading span { font-size: 12.5px; color: #6b7773; }
 .seab-ctas .seab-btn { flex: 1 1 45%; padding-inline: 18px; }
 
 /* Owner line in the footer */

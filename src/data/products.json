@@ -1,5 +1,5 @@
 {
-  "_comment": "PLACEHOLDER CONTENT (specs and try-on cut-outs are invented too) — DEMO ONLY. Imagined products and prices. This file is the single product data source for the site; the admin panel backend will later write this same shape through an API. img keys map to files in src/photos/ (real system: uploaded photo URLs). hidden=true products are not shown on the site; inStock shows the availability badge.",
+  "_comment": "PLACEHOLDER CONTENT (specs and try-on cut-outs are invented too) — DEMO ONLY. Imagined products and prices. look{} holds the 3D viewer colours/shape for each frame. This file is the single product data source for the site; the admin panel backend will later write this same shape through an API. img keys map to files in src/photos/ (real system: uploaded photo URLs). hidden=true products are not shown on the site; inStock shows the availability badge.",
   "products": [
     {
       "id": "round-gold",
@@ -66,11 +66,12 @@
         }
       },
       "tryon": "/tryon/round-gold.png",
-      "views": {
-        "front": "/views/round-gold-front.webp",
-        "side": "/views/round-gold-side.webp",
-        "top": "/views/round-gold-top.webp",
-        "bottom": "/views/round-gold-bottom.webp"
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#1d4a33",
+        "mirror": false
       }
     },
     {
@@ -138,11 +139,12 @@
         }
       },
       "tryon": "/tryon/cat-eye.png",
-      "views": {
-        "front": "/views/cat-eye-front.webp",
-        "side": "/views/cat-eye-side.webp",
-        "top": "/views/cat-eye-top.webp",
-        "bottom": "/views/cat-eye-bottom.webp"
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5c3a22",
+        "lensColor": "#7d5227",
+        "mirror": false
       }
     },
     {
@@ -210,11 +212,12 @@
         }
       },
       "tryon": "/tryon/aviator.png",
-      "views": {
-        "front": "/views/aviator-front.webp",
-        "side": "/views/aviator-side.webp",
-        "top": "/views/aviator-top.webp",
-        "bottom": "/views/aviator-bottom.webp"
+      "look": {
+        "shape": "aviator",
+        "finish": "metal",
+        "frameColor": "#c8a13a",
+        "lensColor": "#2b2b30",
+        "mirror": false
       }
     },
     {
@@ -282,11 +285,12 @@
         }
       },
       "tryon": "/tryon/navy-square.png",
-      "views": {
-        "front": "/views/navy-square-front.webp",
-        "side": "/views/navy-square-side.webp",
-        "top": "/views/navy-square-top.webp",
-        "bottom": "/views/navy-square-bottom.webp"
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#1f2d4d",
+        "lensColor": "#cfe3ef",
+        "mirror": false
       }
     },
     {
@@ -354,11 +358,12 @@
         }
       },
       "tryon": "/tryon/rimless-gold.png",
-      "views": {
-        "front": "/views/rimless-gold-front.webp",
-        "side": "/views/rimless-gold-side.webp",
-        "top": "/views/rimless-gold-top.webp",
-        "bottom": "/views/rimless-gold-bottom.webp"
+      "look": {
+        "shape": "rimless",
+        "finish": "titanium",
+        "frameColor": "#c9a94a",
+        "lensColor": "#d7ecf7",
+        "mirror": false
       }
     },
     {
@@ -426,11 +431,12 @@
         }
       },
       "tryon": "/tryon/red-sea-sport.png",
-      "views": {
-        "front": "/views/red-sea-sport-front.webp",
-        "side": "/views/red-sea-sport-side.webp",
-        "top": "/views/red-sea-sport-top.webp",
-        "bottom": "/views/red-sea-sport-bottom.webp"
+      "look": {
+        "shape": "sport",
+        "finish": "tr90",
+        "frameColor": "#16233a",
+        "lensColor": "#2a6fd6",
+        "mirror": true
       }
     }
   ]

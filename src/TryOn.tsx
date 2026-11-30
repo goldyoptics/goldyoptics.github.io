@@ -1,21 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
 import { STRINGS, type Lang } from './i18n';
 import type { Product } from './lib/store';
+import { buildGlasses, disposeObject, FRONT_WIDTH } from './glasses/model';
+import { createEnvironment } from './glasses/env';
 
 type Status = 'starting' | 'ready' | 'denied' | 'error';
 
 /**
- * Camera try-on: live video with the frame drawn over the eyes.
+ * Camera try-on: live video with the 3D frame sitting on the face.
+ * The frame is scaled to the measured face width, follows head tilt and
+ * turn, and keeps the product's own frame colour and lens tint.
  * Face tracking and the camera feed stay on the device; nothing is uploaded.
  */
 export default function TryOn({ product, lang, onClose }: { product: Product; lang: Lang; onClose: () => void }) {
     const t = (key: string) => STRINGS[key][lang];
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const glRef = useRef<HTMLCanvasElement>(null);
+    const stageRef = useRef<HTMLDivElement>(null);
     const [status, setStatus] = useState<Status>('starting');
     const [facing, setFacing] = useState<'user' | 'environment'>('user');
     const [noFace, setNoFace] = useState(false);
-    const fit = useRef({ cx: 0, cy: 0, w: 0, angle: 0, has: false });
+    const fit = useRef({ cx: 0, cy: 0, w: 0, roll: 0, yaw: 0, pitch: 0, has: false });
 
     useEffect(() => {
         let cancelled = false;
@@ -24,6 +31,10 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
         let busy = false;
         let lastNoFace = false;
         let stream: MediaStream | null = null;
+        let renderer: THREE.WebGLRenderer | null = null;
+        let scene: THREE.Scene | null = null;
+        let model: THREE.Group | null = null;
+        let camera: THREE.OrthographicCamera | null = null;
         fit.current.has = false;
 
         const stop = () => {
@@ -31,6 +42,9 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
             if (timer) window.clearInterval(timer);
             cancelAnimationFrame(raf);
             stream?.getTracks().forEach((track) => track.stop());
+            if (model) disposeObject(model);
+            scene?.environment?.dispose();
+            renderer?.dispose();
         };
 
         (async () => {
@@ -39,9 +53,6 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                     setStatus('error');
                     return;
                 }
-                const glasses = new Image();
-                glasses.src = product.tryon;
-                await glasses.decode().catch(() => undefined);
 
                 stream = await navigator.mediaDevices.getUserMedia({
                     video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } },
@@ -58,8 +69,45 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                     canvasRef.current.width = video.videoWidth;
                     canvasRef.current.height = video.videoHeight;
                 }
+
+                // ---- 3D overlay --------------------------------------------
+                const stage = stageRef.current!;
+                const gl = glRef.current!;
+                renderer = new THREE.WebGLRenderer({ canvas: gl, alpha: true, antialias: true, powerPreference: 'high-performance' });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.outputColorSpace = THREE.SRGBColorSpace;
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                renderer.toneMappingExposure = 1.05;
+                scene = new THREE.Scene();
+                scene.environment = createEnvironment(renderer);
+                const key = new THREE.DirectionalLight(0xffffff, 1.7);
+                key.position.set(1.5, 2.5, 3);
+                scene.add(key);
+                const fill = new THREE.DirectionalLight(0xffffff, 0.7);
+                fill.position.set(-2, -1, 2);
+                scene.add(fill);
+                camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -1000, 1000);
+                camera.position.z = 500;
+                model = buildGlasses(product.look);
+                scene.add(model);
+
+                const resize = () => {
+                    if (!renderer || !camera) return;
+                    const w = stage.clientWidth || 1;
+                    const h = stage.clientHeight || 1;
+                    renderer.setSize(w, h, false);
+                    camera.left = -w / 2;
+                    camera.right = w / 2;
+                    camera.top = h / 2;
+                    camera.bottom = -h / 2;
+                    camera.updateProjectionMatrix();
+                };
+                resize();
+                const ro = new ResizeObserver(resize);
+                ro.observe(stage);
                 setStatus('ready');
 
+                // ---- face tracking -----------------------------------------
                 const { createEngine } = await import('./tryon/engine');
                 const engine = await createEngine();
                 if (cancelled) return;
@@ -68,33 +116,21 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                     if (busy || cancelled) return;
                     busy = true;
                     try {
-                        const eyes = await engine.detect(video);
-                        if (eyes) {
-                            const canvas = canvasRef.current;
-                            if (canvas) {
-                                const sx = canvas.width / video.videoWidth;
-                                const sy = canvas.height / video.videoHeight;
-                                // The canvas shows a mirrored selfie view.
-                                const ax = canvas.width - eyes.ax * sx;
-                                const ay = eyes.ay * sy;
-                                const bx = canvas.width - eyes.bx * sx;
-                                const by = eyes.by * sy;
-                                const dx = bx - ax;
-                                const dy = by - ay;
-                                const dist = Math.hypot(dx, dy);
-                                const width = dist * 2.1;
-                                const angle = Math.atan2(dy, dx);
-                                const f = fit.current;
-                                const k = f.has ? 0.4 : 1;
-                                f.cx += ((ax + bx) / 2 - f.cx) * k;
-                                f.cy += ((ay + by) / 2 + width * 0.02 - f.cy) * k;
-                                f.w += (width - f.w) * k;
-                                let delta = angle - f.angle;
-                                while (delta > Math.PI) delta -= Math.PI * 2;
-                                while (delta < -Math.PI) delta += Math.PI * 2;
-                                f.angle += delta * k;
-                                f.has = true;
-                            }
+                        const face = await engine.detect(video);
+                        if (face) {
+                            const f = fit.current;
+                            const k = f.has ? 0.35 : 1;
+                            const lerp = (from: number, to: number) => from + (to - from) * k;
+                            f.cx = lerp(f.cx, (face.eyeA.x + face.eyeB.x) / 2);
+                            f.cy = lerp(f.cy, (face.eyeA.y + face.eyeB.y) / 2 + face.faceWidth * 0.04);
+                            f.w = lerp(f.w, face.faceWidth);
+                            let dRoll = face.roll - f.roll;
+                            while (dRoll > Math.PI) dRoll -= Math.PI * 2;
+                            while (dRoll < -Math.PI) dRoll += Math.PI * 2;
+                            f.roll += dRoll * k;
+                            f.yaw = lerp(f.yaw, face.yaw);
+                            f.pitch = lerp(f.pitch, face.pitch);
+                            f.has = true;
                             if (lastNoFace) {
                                 lastNoFace = false;
                                 setNoFace(false);
@@ -110,10 +146,14 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                 };
                 timer = window.setInterval(tick, 90);
 
+                // ---- draw --------------------------------------------------
                 const draw = () => {
+                    raf = requestAnimationFrame(draw);
+                    if (cancelled) return;
                     const canvas = canvasRef.current;
                     const video2 = videoRef.current;
-                    if (canvas && video2 && canvas.width) {
+                    const stage2 = stageRef.current;
+                    if (canvas && video2 && stage2 && canvas.width) {
                         const ctx = canvas.getContext('2d');
                         if (ctx) {
                             ctx.save();
@@ -121,18 +161,25 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                             ctx.scale(-1, 1);
                             ctx.drawImage(video2, 0, 0, canvas.width, canvas.height);
                             ctx.restore();
-                            const f = fit.current;
-                            if (f.has && glasses.complete && glasses.naturalWidth) {
-                                const height = f.w * 0.4;
-                                ctx.save();
-                                ctx.translate(f.cx, f.cy);
-                                ctx.rotate(f.angle);
-                                ctx.drawImage(glasses, -f.w / 2, -height * 0.45, f.w, height);
-                                ctx.restore();
+                        }
+                        const f = fit.current;
+                        if (renderer && scene && camera && model) {
+                            if (f.has && stage2.clientWidth) {
+                                const W = stage2.clientWidth;
+                                const H = stage2.clientHeight;
+                                const sx = W / (video2.videoWidth || W);
+                                const sy = H / (video2.videoHeight || H);
+                                const scale = (f.w * sx) / FRONT_WIDTH;
+                                model.visible = true;
+                                model.scale.setScalar(scale);
+                                model.position.set(W - f.cx * sx, f.cy * sy, 0);
+                                model.rotation.set(f.pitch, -f.yaw, -f.roll);
+                            } else {
+                                model.visible = false;
                             }
+                            renderer.render(scene, camera);
                         }
                     }
-                    raf = requestAnimationFrame(draw);
                 };
                 raf = requestAnimationFrame(draw);
             } catch (err) {
@@ -144,13 +191,14 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
         })();
 
         return stop;
-    }, [facing, product.tryon]);
+    }, [facing, product.look.shape, product.look.frameColor, product.look.lensColor, product.look.finish, product.look.mirror]);
 
     return (
         <div className="seab-tryon" role="dialog" aria-modal="true" aria-label={t('tryOn')}>
-            <div className="seab-tryon-stage">
+            <div className="seab-tryon-stage" ref={stageRef}>
                 <video ref={videoRef} className="seab-tryon-video" playsInline muted />
                 <canvas ref={canvasRef} className="seab-tryon-canvas" />
+                <canvas ref={glRef} className="seab-tryon-gl" />
                 {status === 'starting' && <p className="seab-tryon-note">{t('tryOnLoading')}</p>}
                 {(status === 'denied' || status === 'error') && (
                     <p className="seab-tryon-note seab-tryon-note-strong">
