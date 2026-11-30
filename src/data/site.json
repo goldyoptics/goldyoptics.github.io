@@ -6,7 +6,7 @@
   "address": {
     "ar": "طريق شيراتون، الغردقة، البحر الأحمر",
     "en": "Sheraton Road, Hurghada, Red Sea",
-    "ru": "Шератон-роуд, Хургада, Красное море",
+    "ru": "Шерати-роуд, Хургада, Красное море",
     "de": "Sheraton Road, Hurghada, Rotes Meer",
     "cs": "Sheraton Road, Hurghada, Rudé moře",
     "pl": "Sheraton Road, Hurghada, Morze Czerwone"
@@ -600,17 +600,17 @@
     {
       "id": "sheraty",
       "name": {
-        "ar": "فرع الشيراتون",
+        "ar": "فرع الشيراتي",
         "en": "Sheraty",
-        "ru": "Шератон",
+        "ru": "Шерати",
         "de": "Sheraty",
         "cs": "Sheraty",
         "pl": "Sheraty"
       },
       "address": {
-        "ar": "الشيراتون، الغردقة",
+        "ar": "الشيراتي، الغردقة",
         "en": "Sheraty, Hurghada",
-        "ru": "Шератон, Хургада",
+        "ru": "Шерати, Хургада",
         "de": "Sheraty, Hurghada",
         "cs": "Sheraty, Hurghada",
         "pl": "Sheraty, Hurghada"
