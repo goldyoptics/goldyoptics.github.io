@@ -7,7 +7,10 @@ import './style.css';
 // The panel is its own installable app: same offline shell, own icon and name.
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => { /* offline support unavailable */ });
+        navigator.serviceWorker
+            .register('/sw.js', { updateViaCache: 'none' })
+            .then((reg) => { reg.update().catch(() => { /* offline only */ }); })
+            .catch(() => { /* offline support unavailable */ });
     });
 }
 

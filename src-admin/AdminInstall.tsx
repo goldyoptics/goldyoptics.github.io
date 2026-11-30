@@ -67,6 +67,9 @@ export function AdminInstall({ lang = 'ar', variant = 'block' }: { lang?: 'ar' |
         };
     }, []);
 
+    // Inside the installed app there is nothing to install: no chip, no sheet.
+    if (standalone) return null;
+
     const click = async () => {
         if (prompt) {
             try { await prompt.prompt(); await prompt.userChoice; } catch { /* dismissed */ }
@@ -95,7 +98,7 @@ export function AdminInstall({ lang = 'ar', variant = 'block' }: { lang?: 'ar' |
                 <div className="adm-sheet-backdrop" role="dialog" aria-modal="true" onClick={() => setGuide(false)}>
                     <div className="adm-sheet" onClick={(e) => e.stopPropagation()}>
                         <h3 className="adm-h" style={{ marginTop: 0 }}>{t.title}</h3>
-                        {installed ? <p className="adm-saved">{t.done}</p> : standalone && <p className="adm-muted">{t.asApp}</p>}
+                        {installed && <p className="adm-saved">{t.done}</p>}
                         {ios ? (
                             <ol className="adm-steps">
                                 <li>{t.ios1}</li>
