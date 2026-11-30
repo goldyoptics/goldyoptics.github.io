@@ -73,7 +73,7 @@ export async function createEngine(): Promise<Engine> {
             // A frame front is about 2.3 interpupillary distances wide. The face
             // box and the jaw keep it from shrinking as the head turns, and the
             // cosine term undoes the foreshortening of a turned head.
-            const faceWidth = Math.max(jawWidth * 1.16, eyeDist * 2.4) / Math.max(0.78, Math.pow(Math.cos(yaw), 0.6));
+            const faceWidth = (eyeDist * 2.4) / Math.max(0.78, Math.pow(Math.cos(yaw), 0.6));
 
             return { eyeA, eyeB, bridge: { x: bridge.x, y: bridge.y }, noseTip: { x: noseTip.x, y: noseTip.y }, faceWidth, roll, yaw, pitch };
         },
