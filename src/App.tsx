@@ -71,6 +71,7 @@ export function App() {
     const [openedFromBrand, setOpenedFromBrand] = useState<string | null>(null);
     const [tryOn, setTryOn] = useState(false);
     const [svcId, setSvcId] = useState<string | null>(null);
+    const [branchesOpen, setBranchesOpen] = useState(false);
 
     const setLang = (l: Lang) => { setLangState(l); persistLang(l); };
 
@@ -300,28 +301,47 @@ export function App() {
                     </section>
 
                     <section className="seab-section" id="seab-branches">
-                        <div className="seab-section-head">
-                            <h2 className="seab-h2">{t('branchesTitle')}</h2>
-                            <span className="seab-hint">{t('branchesHint')}</span>
-                        </div>
-                        <div className="seab-branch-grid">
-                            {(site.branches ?? []).map((b) => (
-                                <article className="seab-branch" key={b.id}>
-                                    {b.photo ? <img src={b.photo} alt={b.name[lang]} loading="lazy" /> : <div className="seab-branch-photo-empty" aria-hidden>◎</div>}
-                                    <div className="seab-branch-body">
-                                        {b.isMain && <span className="seab-branch-main">{t('mainBranch')}</span>}
-                                        <h3 className="seab-h3">{b.name[lang]}</h3>
-                                        <p className="seab-desc">{b.address[lang]}</p>
-                                        <p className="seab-branch-hours">{b.hours[lang]}</p>
-                                        <div className="seab-branch-actions">
-                                            <a className="seab-btn seab-btn-teal seab-btn-sm" href={b.mapsUrl} target="_blank" rel="noreferrer">{t('branchMap')}</a>
-                                            <a className="seab-btn seab-btn-coral seab-btn-sm" href={waHref(b.whatsapp, t('waMessage'))} target="_blank" rel="noreferrer">{t('ctaWhatsApp')}</a>
-                                        </div>
-                                    </div>
-                                </article>
-                            ))}
+                        <div className="seab-branches-row">
+                            <div>
+                                <h2 className="seab-h2">{t('branchesTitle')}</h2>
+                                <span className="seab-hint">{t('branchesHint')}</span>
+                            </div>
+                            <button type="button" className="seab-btn seab-btn-teal" onClick={() => setBranchesOpen(true)}>
+                                {t('branchesBtn')}
+                            </button>
                         </div>
                     </section>
+
+                    {branchesOpen && (
+                        <Safe>
+                            <div className="seab-modal" role="dialog" aria-modal="true" aria-label={t('branchesTitle')} onClick={() => setBranchesOpen(false)}>
+                                <div className="seab-modal-card" onClick={(e) => e.stopPropagation()}>
+                                    <button type="button" className="seab-modal-close" onClick={() => setBranchesOpen(false)} aria-label={t('closeLabel')}>×</button>
+                                    <div className="seab-modal-body">
+                                        <h3 className="seab-h2">{t('branchesTitle')}</h3>
+                                        <p className="seab-muted">{t('branchesHint')}</p>
+                                        <div className="seab-branch-grid">
+                                            {(site.branches ?? []).map((b) => (
+                                                <article className="seab-branch" key={b.id}>
+                                                    {b.photo ? <img src={b.photo} alt={b.name[lang]} loading="lazy" /> : <div className="seab-branch-photo-empty" aria-hidden>◎</div>}
+                                                    <div className="seab-branch-body">
+                                                        {b.isMain && <span className="seab-branch-main">{t('mainBranch')}</span>}
+                                                        <h3 className="seab-h3">{b.name[lang]}</h3>
+                                                        <p className="seab-desc">{b.address[lang]}</p>
+                                                        <p className="seab-branch-hours">{b.hours[lang]}</p>
+                                                        <div className="seab-branch-actions">
+                                                            <a className="seab-btn seab-btn-teal seab-btn-sm" href={b.mapsUrl} target="_blank" rel="noreferrer">{t('branchMap')}</a>
+                                                            <a className="seab-btn seab-btn-coral seab-btn-sm" href={waHref(b.whatsapp, t('waMessage'))} target="_blank" rel="noreferrer">{t('ctaWhatsApp')}</a>
+                                                        </div>
+                                                    </div>
+                                                </article>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </Safe>
+                    )}
 
                     <section className="seab-section">
                         <h2 className="seab-h2">{t('visitTitle')}</h2>

@@ -132,6 +132,9 @@ export const STRINGS: Record<string, L> = {
         ar: 'خدماتنا', en: 'What we do', ru: 'Наши услуги',
         de: 'Unsere Leistungen', cs: 'Naše služby', pl: 'Nasze usługi',
     },
+    branchesBtn: {
+        ar: 'فروعنا', en: 'Our branches', ru: 'Наши филиалы', de: 'Unsere Filialen', cs: 'Naše pobočky', pl: 'Nasze oddziały',
+    },
     branchesTitle: {
         ar: 'فروعنا', en: 'Our branches', ru: 'Наши филиалы',
         de: 'Unsere Filialen', cs: 'Naše pobočky', pl: 'Nasze salony',
