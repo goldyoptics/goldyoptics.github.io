@@ -13,6 +13,7 @@ import p4 from '../src/photos/p4-navy-optical.webp';
 import p5 from '../src/photos/p5-rimless.webp';
 import p6 from '../src/photos/p6-sport.webp';
 import heroImg from '../src/photos/hero.webp';
+import siteJson from '../src/data/site.json';
 
 export type Lang = 'ar' | 'en' | 'ru' | 'de' | 'cs' | 'pl';
 
