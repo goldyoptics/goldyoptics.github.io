@@ -3,6 +3,7 @@ import { LANGS, STRINGS, priceLabel, type Lang } from './i18n';
 import { InstallApp } from './InstallApp';
 import { Pickup } from './Pickup';
 import { OrderRx } from './OrderRx';
+import { Safe } from './Safe';
 import { getProducts, getSite, photoUrl, waHref, type Product, type Service, type SpecKey } from './lib/store';
 import { heroImg } from './photos';
 
@@ -223,6 +224,7 @@ export function App() {
                 </header>
 
                 <main>
+                    <Safe>
                     <section className="seab-hero">
                         <p className="seab-kicker">{t('tagline')}</p>
                         <h1 className="seab-h1">{t('heroTitle')}</h1>
@@ -339,6 +341,7 @@ export function App() {
                             <a className="seab-btn seab-btn-teal" href={site.mapsUrl} target="_blank" rel="noreferrer">{t('mapsLink')}</a>
                         </div>
                     </section>
+                    </Safe>
                 </main>
 
                 <footer className="seab-footer">
