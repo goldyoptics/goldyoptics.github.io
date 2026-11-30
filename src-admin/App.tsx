@@ -49,7 +49,7 @@ function load(): Persisted {
             // Backfill specs/angle slots for products saved before those fields existed.
             parsed.products = (parsed.products ?? DEFAULT_PRODUCTS).map((p) => {
                 const seed = DEFAULT_PRODUCTS.find((x) => x.id === p.id);
-                return { ...p, specs: p.specs ?? seed?.specs, look: p.look ?? seed?.look };
+                return { ...p, specs: p.specs ?? seed?.specs, look: p.look ?? seed?.look, prices: p.prices ?? seed?.prices };
             });
             return parsed;
         }
@@ -57,8 +57,8 @@ function load(): Persisted {
     return defaults();
 }
 
-const fmtPrice = (prices: { usd: number; eur: number }) =>
-    `$${prices.usd.toLocaleString('en-US')} · €${prices.eur.toLocaleString('en-US')}`;
+const fmtPrice = (prices?: { usd: number; eur: number }) =>
+    prices ? `$${Number(prices.usd || 0).toLocaleString('en-US')} · €${Number(prices.eur || 0).toLocaleString('en-US')}` : '—';
 const fmtDate = (iso: string) =>
     new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
 
