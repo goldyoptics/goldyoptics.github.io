@@ -8,6 +8,7 @@ import {
 import { Services } from './Services';
 import { Brands } from './Brands';
 import { Branches } from './Branches';
+import { AdminInstall } from './AdminInstall';
 import { getToken, saveToken, hasToken, publishAll } from './publish';
 
 type Screen = 'login' | 'dashboard' | 'products' | 'editor' | 'services' | 'brands' | 'branches' | 'settings' | 'publish';
@@ -114,6 +115,11 @@ export function App() {
             <div className="adm-demobar">نسخة تجريبية — التعديلات تُحفظ في هذا المتصفح فقط ولا تغيّر موقعًا حقيقيًا.</div>
 
             {screen === 'dashboard' && (
+                <div className="adm-main" style={{ paddingBottom: 0 }}>
+                    <AdminInstall />
+                </div>
+            )}
+            {screen === 'dashboard' && (
                 <Dashboard data={data} publish={publish} go={go} openEditor={openEditor} />
             )}
             {screen === 'products' && (
@@ -189,6 +195,7 @@ function Login({ onEnter }: { onEnter: () => void }) {
                     <input type="password" value={pass} onChange={(e) => setPass(e.target.value)} dir="ltr" />
                 </label>
                 <button className="adm-btn adm-btn-coral adm-btn-block" onClick={onEnter}>دخول</button>
+                <AdminInstall />
                 <span className="adm-login-demo">عرض تجريبي — لا توجد قاعدة بيانات حقيقية</span>
             </div>
         </div>

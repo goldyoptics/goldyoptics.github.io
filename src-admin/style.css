@@ -493,3 +493,14 @@ img { display: block; }
 .adm-prices .adm-field { margin-top: 6px; }
 
 .adm-field textarea { font-family: inherit; font-size: 0.85rem; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: #fff; width: 100%; resize: vertical; }
+
+/* Install sheet */
+.adm-sheet-backdrop {
+    position: fixed; inset: 0; background: rgba(10, 32, 36, 0.55); z-index: 80;
+    display: grid; place-items: end center;
+}
+.adm-sheet {
+    background: #fff; width: min(100%, 430px); border-radius: 22px 22px 0 0;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0)); max-height: 88dvh; overflow-y: auto;
+}
+.adm-steps { margin: 8px 0 12px; padding-inline-start: 20px; line-height: 1.9; color: #14484b; }

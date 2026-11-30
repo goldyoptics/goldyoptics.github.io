@@ -1,0 +1,17 @@
+{
+  "name": "Goldy Admin",
+  "short_name": "Goldy Admin",
+  "description": "لوحة تحكم جولدي أوبتيكس — Goldy Optics control panel",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ec",
+  "theme_color": "#0e6b66",
+  "icons": [
+    { "src": "/icons/admin-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
