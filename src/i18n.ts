@@ -249,6 +249,76 @@ export const STRINGS: Record<string, L> = {
         ar: 'جربها بالكاميرا', en: 'Try on', ru: 'Примерить',
         de: 'Anprobieren', cs: 'Vyzkoušet', pl: 'Przymierz',
     },
+    pickupBtn: {
+        ar: 'نوصلك من مكانك', en: 'We pick you up', ru: 'Заберём вас', de: 'Wir holen Sie ab', cs: 'Vyzdvihneme vás', pl: 'Odbierzemy Cię',
+    },
+    pickupTitle: {
+        ar: 'عربية المحل تجيلك', en: 'Our car comes to you', ru: 'Наш автомобиль приедет к вам',
+        de: 'Unser Wagen kommt zu Ihnen', cs: 'Naše auto přijede k vám', pl: 'Nasze auto przyjedzie do Ciebie',
+    },
+    pickupDesc: {
+        ar: 'ابعتلنا اسمك ورقمك ومكان إقامتك، وفريق المحل هيتواصل معاك ويحدد معاك ميعاد العربية. الخدمة مجانية.',
+        en: 'Send your name, number and where you are staying. The team will call you and arrange the car. The service is free.',
+        ru: 'Отправьте имя, номер и где вы остановились. Мы свяжемся с вами и договоримся о машине. Услуга бесплатная.',
+        de: 'Senden Sie Namen, Nummer und Ihre Unterkunft. Das Team ruft Sie an und organisiert den Wagen. Der Service ist kostenlos.',
+        cs: 'Pošlete jméno, číslo a kde bydlíte. Tým vám zavolá a domluví auto. Služba je zdarma.',
+        pl: 'Wyślij imię, numer i miejsce pobytu. Zespół zadzwoni i ustali samochód. Usługa jest bezpłatna.',
+    },
+    pickupName: {
+        ar: 'الاسم', en: 'Name', ru: 'Имя', de: 'Name', cs: 'Jméno', pl: 'Imię',
+    },
+    pickupPhone: {
+        ar: 'رقم التواصل', en: 'Contact number', ru: 'Телефон', de: 'Telefonnummer', cs: 'Telefon', pl: 'Numer telefonu',
+    },
+    pickupHotel: {
+        ar: 'اسم الفندق أو العنوان', en: 'Hotel or address', ru: 'Отель или адрес', de: 'Hotel oder Adresse', cs: 'Hotel nebo adresa', pl: 'Hotel lub adres',
+    },
+    pickupShare: {
+        ar: 'ابعت مكاني على الخريطة', en: 'Share my location', ru: 'Отправить моё местоположение',
+        de: 'Standort teilen', cs: 'Sdílet polohu', pl: 'Udostępnij lokalizację',
+    },
+    pickupLocating: {
+        ar: 'بنجيب مكانك…', en: 'Getting your location…', ru: 'Определяем местоположение…',
+        de: 'Standort wird ermittelt…', cs: 'Zjišťuji polohu…', pl: 'Ustalam lokalizację…',
+    },
+    pickupLocated: {
+        ar: '✓ مكانك اتحدد', en: '✓ Location added', ru: '✓ Местоположение добавлено',
+        de: '✓ Standort hinzugefügt', cs: '✓ Poloha přidána', pl: '✓ Lokalizacja dodana',
+    },
+    pickupDenied: {
+        ar: 'مفيش مشكلة، اكتب اسم الفندق أو العنوان فوق وفريق المحل هيوصلك.',
+        en: 'No problem, just type the hotel or address above and the team will find you.',
+        ru: 'Ничего страшного, напишите отель или адрес выше, и мы вас найдём.',
+        de: 'Kein Problem, schreiben Sie oben Hotel oder Adresse, wir finden Sie.',
+        cs: 'Nevadí, napište výše hotel nebo adresu a najdeme vás.',
+        pl: 'Nie ma problemu, wpisz hotel lub adres powyżej, a znajdziemy Cię.',
+    },
+    pickupBranch: {
+        ar: 'الفرع', en: 'Branch', ru: 'Филиал', de: 'Filiale', cs: 'Pobočka', pl: 'Oddział',
+    },
+    pickupSend: {
+        ar: 'ابعت على واتساب', en: 'Send on WhatsApp', ru: 'Отправить в WhatsApp',
+        de: 'Per WhatsApp senden', cs: 'Poslat přes WhatsApp', pl: 'Wyślij przez WhatsApp',
+    },
+    pickupPrivacy: {
+        ar: 'بياناتك بتروح للمحل على واتساب بس، ومش بتتخزن على الموقع.',
+        en: 'Your details go to the shop on WhatsApp only, nothing is stored on the site.',
+        ru: 'Данные уходят в магазин только через WhatsApp и не сохраняются на сайте.',
+        de: 'Ihre Angaben gehen nur per WhatsApp an das Geschäft, nichts wird auf der Seite gespeichert.',
+        cs: 'Údaje jdou jen obchodu přes WhatsApp, na webu se nic neukládá.',
+        pl: 'Dane trafiają tylko do sklepu przez WhatsApp, nic nie jest zapisywane na stronie.',
+    },
+    pickupWaHead: {
+        ar: 'طلب توصيل من الموقع — عربية المحل',
+        en: 'Pick-up request from the site — shop car',
+        ru: 'Заявка на трансфер с сайта — машина магазина',
+        de: 'Abholung über die Website — Wagen des Geschäfts',
+        cs: 'Žádost o vyzvednutí z webu — auto obchodu',
+        pl: 'Prośba o odbiór ze strony — auto sklepu',
+    },
+    pickupPin: {
+        ar: 'الموقع على الخريطة', en: 'Map pin', ru: 'Точка на карте', de: 'Kartenstandort', cs: 'Poloha na mapě', pl: 'Punkt na mapie',
+    },
     rxTitle: {
         ar: 'نظارات طبية', en: 'Prescription glasses', ru: 'Очки по рецепту',
         de: 'Brillen nach Rezept', cs: 'Brýle na předpis', pl: 'Okulary na recept',

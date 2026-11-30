@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { LANGS, STRINGS, priceLabel, type Lang } from './i18n';
 import { InstallApp } from './InstallApp';
+import { Pickup } from './Pickup';
 import { getProducts, getSite, photoUrl, waHref, type Product, type Service, type SpecKey } from './lib/store';
 import { heroImg } from './photos';
 
@@ -228,6 +229,7 @@ export function App() {
                         <div className="seab-ctas">
                             <a className="seab-btn seab-btn-coral" href={waHref(site.whatsapp, t('waMessage'))} target="_blank" rel="noreferrer">{t('ctaWhatsApp')}</a>
                             <a className="seab-btn seab-btn-ghost" href="#seab-catalog">{t('ctaCatalog')}</a>
+                            <Pickup lang={lang} branches={site.branches ?? []} whatsapp={site.whatsapp} />
                             <InstallApp lang={lang} />
                         </div>
                     </section>
