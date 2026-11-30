@@ -21,7 +21,8 @@ export type SpecKey = 'frame' | 'lens' | 'tint' | 'uv' | 'size';
 
 export interface Product {
     id: string;
-    price: number;
+    /** Tourist pricing: US dollars and euros, entered by hand in the admin. */
+    prices: { usd: number; eur: number };
     img: string;
     inStock: boolean;
     hidden: boolean;

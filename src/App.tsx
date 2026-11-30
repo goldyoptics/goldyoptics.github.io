@@ -157,7 +157,7 @@ export function App() {
                                         <h3 className="seab-h3">{p.name[lang]}</h3>
                                         <p className="seab-desc">{p.desc[lang]}</p>
                                         <div className="seab-card-foot">
-                                            <span className="seab-price">{priceLabel(p.price, lang)}</span>
+                                            <span className="seab-price">{priceLabel(p.prices, lang)}</span>
                                             <span className="seab-more">{t('detailsLabel')}</span>
                                         </div>
                                     </div>
@@ -263,7 +263,7 @@ function ProductDetail({ product, lang, whatsapp, onClose, onTryOn }: {
                     </button>
 
                     <div className="seab-modal-foot">
-                        <span className="seab-price seab-price-big">{priceLabel(product.price, lang)}</span>
+                        <span className="seab-price seab-price-big">{priceLabel(product.prices, lang)}</span>
                         <a
                             className="seab-btn seab-btn-coral"
                             href={waHref(whatsapp, `${t('waOrderPrefix')}${product.name[lang]}`)}

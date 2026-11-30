@@ -3,7 +3,6 @@
   "products": [
     {
       "id": "round-gold",
-      "price": 2450,
       "img": "p1-round-gold",
       "inStock": true,
       "hidden": false,
@@ -72,11 +71,14 @@
         "frameColor": "#c9a227",
         "lensColor": "#1d4a33",
         "mirror": false
+      },
+      "prices": {
+        "usd": 49,
+        "eur": 45
       }
     },
     {
       "id": "cat-eye",
-      "price": 1980,
       "img": "p2-cateye",
       "inStock": true,
       "hidden": false,
@@ -145,11 +147,14 @@
         "frameColor": "#5c3a22",
         "lensColor": "#7d5227",
         "mirror": false
+      },
+      "prices": {
+        "usd": 40,
+        "eur": 37
       }
     },
     {
       "id": "aviator",
-      "price": 2200,
       "img": "p3-aviator",
       "inStock": true,
       "hidden": false,
@@ -218,11 +223,14 @@
         "frameColor": "#c8a13a",
         "lensColor": "#2b2b30",
         "mirror": false
+      },
+      "prices": {
+        "usd": 44,
+        "eur": 41
       }
     },
     {
       "id": "navy-square",
-      "price": 1750,
       "img": "p4-navy-optical",
       "inStock": true,
       "hidden": false,
@@ -291,11 +299,14 @@
         "frameColor": "#1f2d4d",
         "lensColor": "#cfe3ef",
         "mirror": false
+      },
+      "prices": {
+        "usd": 35,
+        "eur": 32
       }
     },
     {
       "id": "rimless-gold",
-      "price": 2900,
       "img": "p5-rimless",
       "inStock": true,
       "hidden": false,
@@ -364,11 +375,14 @@
         "frameColor": "#c9a94a",
         "lensColor": "#d7ecf7",
         "mirror": false
+      },
+      "prices": {
+        "usd": 58,
+        "eur": 54
       }
     },
     {
       "id": "red-sea-sport",
-      "price": 1650,
       "img": "p6-sport",
       "inStock": true,
       "hidden": false,
@@ -437,6 +451,10 @@
         "frameColor": "#16233a",
         "lensColor": "#2a6fd6",
         "mirror": true
+      },
+      "prices": {
+        "usd": 33,
+        "eur": 30
       }
     }
   ]

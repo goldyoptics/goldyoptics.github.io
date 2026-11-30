@@ -43,7 +43,8 @@ export interface DemoLook {
 export interface DemoProduct {
     id: string;
     img: string;
-    price: number;
+    /** US dollars and euros, typed by the owner. */
+    prices: { usd: number; eur: number };
     name: L;
     inStock: boolean;
     hidden: boolean;
@@ -90,27 +91,27 @@ export const DEFAULT_LOOK: DemoLook = {
 // PLACEHOLDER: imagined products and prices, not real stock.
 export const DEFAULT_PRODUCTS: DemoProduct[] = [
     {
-        id: 'round-gold', img: p1, price: 2450, inStock: true, hidden: false,
+        id: 'round-gold', prices: { usd: 49, eur: 45 }, img: p1, inStock: true, hidden: false,
         name: { ar: 'Round Gold', en: 'Round Gold', ru: 'Round Gold', de: 'Round Gold', cs: 'Round Gold', pl: 'Round Gold' },
     },
     {
-        id: 'cat-eye', img: p2, price: 1980, inStock: true, hidden: false,
+        id: 'cat-eye', prices: { usd: 40, eur: 37 }, img: p2, inStock: true, hidden: false,
         name: { ar: 'Cat-Eye Tortoise', en: 'Cat-Eye Tortoise', ru: 'Cat-Eye Tortoise', de: 'Cat-Eye Tortoise', cs: 'Cat-Eye Tortoise', pl: 'Cat-Eye Tortoise' },
     },
     {
-        id: 'aviator', img: p3, price: 2200, inStock: true, hidden: false,
+        id: 'aviator', prices: { usd: 44, eur: 41 }, img: p3, inStock: true, hidden: false,
         name: { ar: 'Classic Aviator', en: 'Classic Aviator', ru: 'Classic Aviator', de: 'Classic Aviator', cs: 'Classic Aviator', pl: 'Classic Aviator' },
     },
     {
-        id: 'navy-square', img: p4, price: 1750, inStock: false, hidden: false,
+        id: 'navy-square', prices: { usd: 35, eur: 32 }, img: p4, inStock: false, hidden: false,
         name: { ar: 'Navy Square Optical', en: 'Navy Square Optical', ru: 'Navy Square Optical', de: 'Navy Square Optical', cs: 'Navy Square Optical', pl: 'Navy Square Optical' },
     },
     {
-        id: 'rimless-gold', img: p5, price: 2900, inStock: true, hidden: true,
+        id: 'rimless-gold', prices: { usd: 58, eur: 54 }, img: p5, inStock: true, hidden: true,
         name: { ar: 'Rimless Gold Titanium', en: 'Rimless Gold Titanium', ru: 'Rimless Gold Titanium', de: 'Rimless Gold Titanium', cs: 'Rimless Gold Titanium', pl: 'Rimless Gold Titanium' },
     },
     {
-        id: 'red-sea-sport', img: p6, price: 1650, inStock: true, hidden: false,
+        id: 'red-sea-sport', prices: { usd: 33, eur: 30 }, img: p6, inStock: true, hidden: false,
         name: { ar: 'Red Sea Sport', en: 'Red Sea Sport', ru: 'Red Sea Sport', de: 'Red Sea Sport', cs: 'Red Sea Sport', pl: 'Red Sea Sport' },
     },
 ];
@@ -122,6 +123,7 @@ DEFAULT_PRODUCTS.forEach((p) => {
     if (match) {
         p.specs = match.specs;
         p.look = match.look;
+        if (match.prices) p.prices = match.prices;
     }
 });
 

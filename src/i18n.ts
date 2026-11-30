@@ -273,7 +273,17 @@ export const STRINGS: Record<string, L> = {
     },
 };
 
-export function priceLabel(price: number, lang: Lang): string {
-    const n = price.toLocaleString('en-US');
-    return lang === 'ar' ? `${n} ج.م` : `EGP ${n}`;
+/** Locale used for money formatting, with Latin digits kept for Arabic. */
+const PRICE_LOCALES: Record<Lang, string> = {
+    ar: 'ar-EG-u-nu-latn', en: 'en-US', ru: 'ru-RU', de: 'de-DE', cs: 'cs-CZ', pl: 'pl-PL',
+};
+
+/** Tourist pricing: US dollars and euros side by side, formatted for the language. */
+export function priceLabel(prices: { usd: number; eur: number }, lang: Lang): string {
+    const locale = PRICE_LOCALES[lang] ?? 'en-US';
+    const money = (value: number, currency: 'USD' | 'EUR') =>
+        new Intl.NumberFormat(locale, {
+            style: 'currency', currency, maximumFractionDigits: 0, minimumFractionDigits: 0,
+        }).format(value);
+    return `${money(prices.usd, 'USD')} · ${money(prices.eur, 'EUR')}`;
 }

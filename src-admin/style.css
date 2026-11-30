@@ -487,3 +487,7 @@ img { display: block; }
     width: 46px; height: 42px; padding: 2px; flex: 0 0 46px; border-radius: 10px; cursor: pointer;
 }
 .adm-switch.adm-inline { margin-top: 10px; }
+
+/* USD / EUR price pair */
+.adm-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.adm-prices .adm-field { margin-top: 6px; }

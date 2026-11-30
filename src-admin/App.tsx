@@ -57,7 +57,8 @@ function load(): Persisted {
     return defaults();
 }
 
-const fmtPrice = (n: number) => `${n.toLocaleString('en-EG')} ج.م`;
+const fmtPrice = (prices: { usd: number; eur: number }) =>
+    `$${prices.usd.toLocaleString('en-US')} · €${prices.eur.toLocaleString('en-US')}`;
 const fmtDate = (iso: string) =>
     new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -270,7 +271,7 @@ function Products({ data, mutate, openEditor }: {
                         <img src={p.img} alt={p.name.ar} />
                         <div className="adm-pinfo">
                             <b>{p.name.ar}</b>
-                            <span className="adm-price">{fmtPrice(p.price)}</span>
+                            <span className="adm-price">{fmtPrice(p.prices)}</span>
                             <div className="adm-toggles">
                                 <label className="adm-switch">
                                     <input type="checkbox" checked={p.inStock} onChange={() => toggle(p.id, 'inStock')} />
@@ -314,7 +315,8 @@ function Editor({ productId, data, mutate, done }: {
     const existing = !isNew ? data.products.find((p) => p.id === productId) : undefined;
 
     const [img, setImg] = useState(existing?.img ?? PHOTO_CHOICES[0].src);
-    const [price, setPrice] = useState(existing ? String(existing.price) : '');
+    const [usd, setUsd] = useState(existing?.prices ? String(existing.prices.usd) : '');
+    const [eur, setEur] = useState(existing?.prices ? String(existing.prices.eur) : '');
     const [name, setName] = useState<Record<Lang, string>>(
         existing ? { ...existing.name } : { ar: '', en: '', ru: '', de: '', cs: '', pl: '' },
     );
@@ -330,7 +332,7 @@ function Editor({ productId, data, mutate, done }: {
     const [lang, setLang] = useState<Lang>('ar');
     const [pickerOpen, setPickerOpen] = useState(false);
 
-    const valid = name.ar.trim().length > 0 && Number(price) > 0;
+    const valid = name.ar.trim().length > 0 && Number(usd) > 0 && Number(eur) > 0;
 
     const save = () => {
         if (!valid) return;
@@ -339,13 +341,13 @@ function Editor({ productId, data, mutate, done }: {
                 const id = `p-${Date.now()}`;
                 return {
                     ...d,
-                    products: [{ id, img, price: Number(price), name: { ...name }, inStock, hidden: false, specs, look }, ...d.products],
+                    products: [{ id, img, prices: { usd: Number(usd), eur: Number(eur) }, name: { ...name }, inStock, hidden: false, specs, look }, ...d.products],
                 };
             }
             return {
                 ...d,
                 products: d.products.map((p) =>
-                    p.id === productId ? { ...p, img, price: Number(price), name: { ...name }, inStock, specs, look } : p),
+                    p.id === productId ? { ...p, img, prices: { usd: Number(usd), eur: Number(eur) }, name: { ...name }, inStock, specs, look } : p),
             };
         });
         done();
@@ -367,10 +369,18 @@ function Editor({ productId, data, mutate, done }: {
                     <span className="adm-photo-cta">اضغط لتغيير الصورة</span>
                 </div>
 
-                <label className="adm-field">السعر (جنيه مصري)
-                    <input inputMode="numeric" dir="ltr" placeholder="مثال: 2450"
-                        value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9]/g, ''))} />
-                </label>
+                <span className="adm-label">السعر (دولار ويورو)</span>
+                <div className="adm-prices">
+                    <label className="adm-field">دولار (USD)
+                        <input inputMode="decimal" dir="ltr" placeholder="49"
+                            value={usd} onChange={(e) => setUsd(e.target.value.replace(/[^0-9.]/g, ''))} />
+                    </label>
+                    <label className="adm-field">يورو (EUR)
+                        <input inputMode="decimal" dir="ltr" placeholder="45"
+                            value={eur} onChange={(e) => setEur(e.target.value.replace(/[^0-9.]/g, ''))} />
+                    </label>
+                </div>
+                <small className="adm-muted">الأسعار بالدولار واليورو فقط، وتظهر بكل اللغات بصيغة كل لغة.</small>
 
                 <span className="adm-label">اسم المنتج بكل اللغات</span>
                 <div className="adm-langtabs">
