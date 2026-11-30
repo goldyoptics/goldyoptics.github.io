@@ -67,7 +67,7 @@ export async function createEngine(): Promise<Engine> {
             const jawWidth = Math.hypot(jawB.x - jawA.x, jawB.y - jawA.y);
             // A frame front is about 2.3 interpupillary distances wide; the jaw
             // measure only stops it shrinking when the head turns away.
-            const faceWidth = Math.max(jawWidth * 1.12, eyeDist * 2.15);
+            const faceWidth = Math.max(jawWidth * 1.16, eyeDist * 2.3);
 
             const roll = Math.atan2(eyeB.y - eyeA.y, eyeB.x - eyeA.x);
             const yaw = clamp(((noseTip.x - eyeMidX) / (faceWidth || 1)) * 2.4, -0.75, 0.75);

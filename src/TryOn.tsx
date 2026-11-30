@@ -186,7 +186,7 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                         if (f.has) {
                             // Mirrored selfie view: video x maps to the other side.
                             const px = dx + (vw - f.cx) * cover;
-                            const py = dy + f.cy * cover;
+                            const py = dy + f.cy * cover - (0.45 * (f.w * cover)) / FRONT_WIDTH;
                             const faceW = f.w * cover;
                             const s2 = faceW / FRONT_WIDTH || 1;
                             model.visible = true;
