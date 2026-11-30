@@ -65,7 +65,9 @@ export async function createEngine(): Promise<Engine> {
             // Temple width tracks the jaw width and the eye spacing; the larger
             // of the two keeps the frame from shrinking on a turned head.
             const jawWidth = Math.hypot(jawB.x - jawA.x, jawB.y - jawA.y);
-            const faceWidth = Math.max(jawWidth * 1.16, eyeDist * 2.55);
+            // A frame front is about 2.3 interpupillary distances wide; the jaw
+            // measure only stops it shrinking when the head turns away.
+            const faceWidth = Math.max(jawWidth * 1.18, eyeDist * 2.3);
 
             const roll = Math.atan2(eyeB.y - eyeA.y, eyeB.x - eyeA.x);
             const yaw = clamp(((noseTip.x - eyeMidX) / (faceWidth || 1)) * 2.4, -0.75, 0.75);

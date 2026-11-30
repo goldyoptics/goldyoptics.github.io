@@ -116,7 +116,7 @@ function lensMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
         metalness: look.mirror ? 0.92 : 0.0,
         roughness: look.mirror ? 0.06 : 0.03,
         transparent: true,
-        opacity: look.mirror ? 0.78 : 0.52,
+        opacity: look.mirror ? 0.62 : 0.4,
         envMapIntensity: 2.4,
         clearcoat: 1,
         clearcoatRoughness: 0.03,
@@ -126,7 +126,8 @@ function lensMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
 }
 
 /** Build one complete pair of glasses. Caller owns disposal. */
-export function buildGlasses(look: GlassesLook): THREE.Group {
+export function buildGlasses(look: GlassesLook, opts: { temples?: boolean } = {}): THREE.Group {
+    const withTemples = opts.temples !== false;
     const group = new THREE.Group();
     const metal = frameMaterial(look);
     const lensMat = lensMaterial(look);
@@ -203,6 +204,13 @@ export function buildGlasses(look: GlassesLook): THREE.Group {
     const hingeX = LENS_X + SHAPES[look.shape].a * 1.0 + 0.02;
     const templeRadius = acetate ? 0.075 : 0.045;
     for (const side of [1, -1] as const) {
+        if (!withTemples) {
+            // Camera try-on: only the front is drawn, the arms sit behind the head.
+            const stub = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.18, depth * 0.8), metal);
+            stub.position.set(side * (hingeX - 0.02), 0.16, 0);
+            group.add(stub);
+            continue;
+        }
         const hinge = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.26, depth * 0.9), metal);
         hinge.position.set(side * hingeX, 0.16, 0);
         group.add(hinge);

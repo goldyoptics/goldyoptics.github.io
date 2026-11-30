@@ -7,6 +7,8 @@ import { createEnvironment } from './glasses/env';
 
 type Status = 'starting' | 'ready' | 'denied' | 'error';
 
+const FOV = 38;
+
 /**
  * Camera try-on: live video with the 3D frame sitting on the face.
  * The frame is scaled to the measured face width, follows head tilt and
@@ -86,9 +88,10 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                 const fill = new THREE.DirectionalLight(0xffffff, 0.7);
                 fill.position.set(-2, -1, 2);
                 scene.add(fill);
-                camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -1000, 1000);
-                camera.position.z = 500;
-                model = buildGlasses(product.look);
+                // Mild perspective: the frame is a real object in front of the face,
+                // so it foreshortens when the head turns instead of staying flat.
+                camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 2000);
+                model = buildGlasses(product.look, { temples: false });
                 scene.add(model);
 
                 const resize = () => {
@@ -96,10 +99,7 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                     const w = stage.clientWidth || 1;
                     const h = stage.clientHeight || 1;
                     renderer.setSize(w, h, false);
-                    camera.left = -w / 2;
-                    camera.right = w / 2;
-                    camera.top = h / 2;
-                    camera.bottom = -h / 2;
+                    camera.aspect = w / h;
                     camera.updateProjectionMatrix();
                 };
                 resize();
@@ -169,11 +169,19 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                                 const H = stage2.clientHeight;
                                 const sx = W / (video2.videoWidth || W);
                                 const sy = H / (video2.videoHeight || H);
-                                const scale = (f.w * sx) / FRONT_WIDTH;
+                                // Pixels per model unit: the frame front spans the face.
+                                const s2 = (f.w * sx) / FRONT_WIDTH || 1;
+                                // The canvas shows a mirrored selfie view.
+                                const px = W - f.cx * sx;
+                                const py = f.cy * sy + 0.1 * s2;
                                 model.visible = true;
-                                model.scale.setScalar(scale);
-                                model.position.set(W - f.cx * sx, f.cy * sy, 0);
+                                model.scale.setScalar(1);
+                                model.position.set((px - W / 2) / s2, (H / 2 - py) / s2, 0);
+                                // Level with the eye line, turned and pitched with the head.
                                 model.rotation.set(f.pitch, -f.yaw, -f.roll);
+                                const dist = (H / 2) / (Math.tan((FOV * Math.PI) / 360) * s2);
+                                camera.position.set(0, 0, dist);
+                                camera.lookAt(0, 0, 0);
                             } else {
                                 model.visible = false;
                             }
