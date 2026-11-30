@@ -1,8 +1,8 @@
 {
   "_comment": "PLACEHOLDER CONTENT — DEMO ONLY. Store identity, contact details and services. Single source for everything the admin panel's settings screen edits. whatsapp must be international format without + (used in wa.me links). mapsUrl: replace with the store's real Google Maps pin.",
   "storeName": "Goldy Optics",
-  "whatsapp": "201000000000",
-  "phone": "+20 100 000 0000",
+  "whatsapp": "201002621614",
+  "phone": "+20 10 02621614",
   "address": {
     "ar": "طريق شيراتون، الغردقة، البحر الأحمر",
     "en": "Sheraton Road, Hurghada, Red Sea",
@@ -12,12 +12,12 @@
     "pl": "Sheraton Road, Hurghada, Morze Czerwone"
   },
   "hours": {
-    "ar": "يوميًا من 10 صباحًا حتى 11 مساءً",
-    "en": "Daily 10:00 AM to 11:00 PM",
-    "ru": "Ежедневно с 10:00 до 23:00",
-    "de": "Täglich 10:00 bis 23:00 Uhr",
-    "cs": "Denně 10:00 až 23:00",
-    "pl": "Codziennie 10:00 do 23:00"
+    "ar": "مفتوح 24 ساعة، طول الأسبوع",
+    "en": "Open 24 hours, every day",
+    "ru": "Открыто круглосуточно, каждый день",
+    "de": "Rund um die Uhr geöffnet, jeden Tag",
+    "cs": "Otevřeno 24 hodin denně",
+    "pl": "Otwarte 24 godziny, codziennie"
   },
   "mapsUrl": "https://www.google.com/maps/search/Sheraton+Road+Hurghada",
   "services": [

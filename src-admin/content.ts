@@ -28,7 +28,7 @@ export const LANGS: { code: Lang; label: string; dir: 'rtl' | 'ltr' }[] = [
 ];
 
 // PLACEHOLDER: not the store's real number.
-export const WHATSAPP_NUMBER = '201000000000';
+export const WHATSAPP_NUMBER = '201002621614';
 
 interface L { ar: string; en: string; ru: string; de: string; cs: string; pl: string }
 
@@ -178,7 +178,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     owner: 'محمد ابوالدهب',
     ownerEn: 'Mohamed Abu El-Dahab',
     whatsapp: WHATSAPP_NUMBER,
-    phone: '+20 100 000 0000',
+    phone: '+20 10 02621614',
     address: 'طريق شيراتون، الغردقة، البحر الأحمر',
-    hours: 'يوميًا من 10 صباحًا حتى 11 مساءً',
+    hours: 'مفتوح 24 ساعة، طول الأسبوع',
 };
