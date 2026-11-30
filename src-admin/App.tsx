@@ -51,11 +51,16 @@ function load(): Persisted {
             const parsed = JSON.parse(raw) as Persisted;
             if (!parsed.services) parsed.services = DEFAULT_SERVICES;
             if (!parsed.brands) parsed.brands = DEFAULT_BRANDS;
-            // Backfill specs/angle slots for products saved before those fields existed.
-            parsed.products = (parsed.products ?? DEFAULT_PRODUCTS).map((p) => {
-                const seed = DEFAULT_PRODUCTS.find((x) => x.id === p.id);
-                return { ...p, brand: p.brand ?? seed?.brand, specs: p.specs ?? seed?.specs, look: p.look ?? seed?.look, prices: p.prices ?? seed?.prices, model: p.model ?? seed?.model };
+            // The site's own catalogue is the source of truth: every product that is
+            // live today is always here, and a saved draft only overrides the fields
+            // it actually changed. Without this a stale browser could publish a
+            // short list and wipe the rest of the shop.
+            const savedProducts = parsed.products ?? [];
+            parsed.products = DEFAULT_PRODUCTS.map((base) => {
+                const saved = savedProducts.find((p) => p.id === base.id);
+                return saved ? { ...base, ...saved } : base;
             });
+            savedProducts.filter((p) => !DEFAULT_PRODUCTS.some((b) => b.id === p.id)).forEach((p) => parsed.products.push(p));
             return parsed;
         }
     } catch { /* fall through to defaults */ }
@@ -619,6 +624,7 @@ function Publish({ data }: { data: Persisted }) {
                 : msg.includes('401') ? 'التوكن غير صحيح أو منتهي'
                 : msg.includes('403') ? 'التوكن مش مسموح له يكتب في المستودع'
                 : msg.includes('404') ? 'المستودع أو الملف مش موجود — راجع صلاحيات التوكن'
+                : msg.startsWith('too-few') ? 'البيانات في المتصفح ده أقدم من الموقع، اتعمل تحديث للصفحة قبل النشر'
                 : msg;
             setResult({ ok: false, text: `✗ ${arabic}` });
         } finally {

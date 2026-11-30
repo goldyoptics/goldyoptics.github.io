@@ -71,6 +71,12 @@ export interface PublishInput {
 /** Writes the shop's data into the repository. Returns the commit id. */
 export async function publishAll(input: PublishInput): Promise<{ commit: string; products: number }> {
     if (!hasToken()) throw new Error('no-token');
+    // A publish that would shrink the catalogue to a handful of rows is a stale
+    // browser, not an edit. Refuse it instead of deleting the shop.
+    const liveCount = (productsJson as { products: any[] }).products.length;
+    if (input.products.length < liveCount) {
+        throw new Error(`too-few:${input.products.length}/${liveCount}`);
+    }
 
     const original = productsJson as { products: any[] };
     const byId = new Map(original.products.map((p) => [p.id, p]));
