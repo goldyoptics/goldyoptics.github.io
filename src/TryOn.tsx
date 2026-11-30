@@ -25,6 +25,7 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
     const [facing, setFacing] = useState<'user' | 'environment'>('user');
     const [noFace, setNoFace] = useState(false);
     const fit = useRef({ cx: 0, cy: 0, w: 0, roll: 0, yaw: 0, pitch: 0, has: false });
+    const raw = useRef<{ ax: number; ay: number; bx: number; by: number; bridge: { x: number; y: number } } | null>(null);
 
     useEffect(() => {
         let cancelled = false;
@@ -128,6 +129,7 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                     try {
                         const face = await engine.detect(video);
                         if (face) {
+                            raw.current = { ax: face.eyeA.x, ay: face.eyeA.y, bx: face.eyeB.x, by: face.eyeB.y, bridge: face.bridge };
                             const f = fit.current;
                             const k = f.has ? 0.35 : 1;
                             const lerp = (from: number, to: number) => from + (to - from) * k;
@@ -182,6 +184,24 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                     }
 
                     const f = fit.current;
+                    if (ctx && window.location.search.includes('fitdebug') && raw.current) {
+                        const r = raw.current;
+                        const mark = (x: number, y: number, color: string) => {
+                            ctx.beginPath();
+                            ctx.arc(dx + (vw - x) * cover, dy + y * cover, 5, 0, Math.PI * 2);
+                            ctx.fillStyle = color;
+                            ctx.fill();
+                        };
+                        mark(r.ax, r.ay, '#00ff66');
+                        mark(r.bx, r.by, '#00ff66');
+                        mark(r.bridge.x, r.bridge.y, '#33aaff');
+                        ctx.strokeStyle = '#ff3355';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(0, dy + f.cy * cover);
+                        ctx.lineTo(cssW, dy + f.cy * cover);
+                        ctx.stroke();
+                    }
                     if (renderer && scene && camera && model) {
                         if (f.has) {
                             // Mirrored selfie view: video x maps to the other side.
