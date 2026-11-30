@@ -7,7 +7,14 @@
       "img": "p1-round-gold",
       "inStock": true,
       "hidden": false,
-      "name": { "ar": "راوند جولد", "en": "Round Gold", "ru": "Раунд Голд", "de": "Round Gold", "cs": "Round Gold", "pl": "Round Gold" },
+      "name": {
+        "ar": "Round Gold",
+        "en": "Round Gold",
+        "ru": "Round Gold",
+        "de": "Round Gold",
+        "cs": "Round Gold",
+        "pl": "Round Gold"
+      },
       "desc": {
         "ar": "نظارة شمسية بإطار معدني دهبي وعدسات خضر داكنة.",
         "en": "Gold metal round sunglasses with dark green lenses.",
@@ -23,7 +30,14 @@
       "img": "p2-cateye",
       "inStock": true,
       "hidden": false,
-      "name": { "ar": "كات آي تورتويز", "en": "Cat-Eye Tortoise", "ru": "Кэт-Ай Черепаха", "de": "Cat-Eye Havanna", "cs": "Cat-Eye Želvovina", "pl": "Kocie Oko Żółw" },
+      "name": {
+        "ar": "Cat-Eye Tortoise",
+        "en": "Cat-Eye Tortoise",
+        "ru": "Cat-Eye Tortoise",
+        "de": "Cat-Eye Tortoise",
+        "cs": "Cat-Eye Tortoise",
+        "pl": "Cat-Eye Tortoise"
+      },
       "desc": {
         "ar": "إطار كات آي أسيتات بلون التورتويز وعدسات متدرجة.",
         "en": "Tortoiseshell acetate cat-eye with gradient brown lenses.",
@@ -39,7 +53,14 @@
       "img": "p3-aviator",
       "inStock": true,
       "hidden": false,
-      "name": { "ar": "أفياتور كلاسيك", "en": "Classic Aviator", "ru": "Авиатор Классик", "de": "Klassische Aviator", "cs": "Klasický Aviator", "pl": "Klasyczny Aviator" },
+      "name": {
+        "ar": "Classic Aviator",
+        "en": "Classic Aviator",
+        "ru": "Classic Aviator",
+        "de": "Classic Aviator",
+        "cs": "Classic Aviator",
+        "pl": "Classic Aviator"
+      },
       "desc": {
         "ar": "أفياتور بإطار دهبي وعدسات داكنة، شكل كلاسيكي لا يقدم عليه الزمن.",
         "en": "Gold-frame aviator with dark lenses. A timeless shape.",
@@ -55,7 +76,14 @@
       "img": "p4-navy-optical",
       "inStock": true,
       "hidden": false,
-      "name": { "ar": "نايفي سكوير طبية", "en": "Navy Square Optical", "ru": "Нейви Сквер Оптика", "de": "Navy Square Optisch", "cs": "Navy Square Dioptrické", "pl": "Navy Square Korekcyjne" },
+      "name": {
+        "ar": "Navy Square Optical",
+        "en": "Navy Square Optical",
+        "ru": "Navy Square Optical",
+        "de": "Navy Square Optical",
+        "cs": "Navy Square Optical",
+        "pl": "Navy Square Optical"
+      },
       "desc": {
         "ar": "إطار طبي مربع أسيتات باللون الكحلي الغامق.",
         "en": "Deep navy acetate square frames for prescription lenses.",
@@ -71,7 +99,14 @@
       "img": "p5-rimless",
       "inStock": true,
       "hidden": false,
-      "name": { "ar": "ريملس جولد تيتانيوم", "en": "Rimless Gold Titanium", "ru": "Безободковая Голд Титан", "de": "Randlos Gold Titan", "cs": "Bezobrúčková Gold Titan", "pl": "Bezoprawkowa Gold Tytan" },
+      "name": {
+        "ar": "Rimless Gold Titanium",
+        "en": "Rimless Gold Titanium",
+        "ru": "Rimless Gold Titanium",
+        "de": "Rimless Gold Titanium",
+        "cs": "Rimless Gold Titanium",
+        "pl": "Rimless Gold Titanium"
+      },
       "desc": {
         "ar": "إطار طبي بدون حواف بأذرع تيتانيوم دهبي، خفيف جدًا.",
         "en": "Feather-light rimless optical with gold titanium temples.",
@@ -87,7 +122,14 @@
       "img": "p6-sport",
       "inStock": true,
       "hidden": false,
-      "name": { "ar": "ريد سي سبورت", "en": "Red Sea Sport", "ru": "Ред Си Спорт", "de": "Red Sea Sport", "cs": "Red Sea Sport", "pl": "Red Sea Sport" },
+      "name": {
+        "ar": "Red Sea Sport",
+        "en": "Red Sea Sport",
+        "ru": "Red Sea Sport",
+        "de": "Red Sea Sport",
+        "cs": "Red Sea Sport",
+        "pl": "Red Sea Sport"
+      },
       "desc": {
         "ar": "نظارة رياضية بولارايزد بعدسات مراية زرقاء، مثالية للبحر.",
         "en": "Polarized wraparound with blue mirror lenses, made for the beach.",

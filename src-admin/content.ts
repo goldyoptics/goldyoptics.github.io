@@ -43,27 +43,27 @@ export interface DemoProduct {
 export const DEFAULT_PRODUCTS: DemoProduct[] = [
     {
         id: 'round-gold', img: p1, price: 2450, inStock: true, hidden: false,
-        name: { ar: 'راوند جولد', en: 'Round Gold', ru: 'Раунд Голд', de: 'Round Gold', cs: 'Round Gold', pl: 'Round Gold' },
+        name: { ar: 'Round Gold', en: 'Round Gold', ru: 'Round Gold', de: 'Round Gold', cs: 'Round Gold', pl: 'Round Gold' },
     },
     {
         id: 'cat-eye', img: p2, price: 1980, inStock: true, hidden: false,
-        name: { ar: 'كات آي تورتويز', en: 'Cat-Eye Tortoise', ru: 'Кэт-Ай Черепаха', de: 'Cat-Eye Havanna', cs: 'Cat-Eye Želvovina', pl: 'Kocie Oko Żółw' },
+        name: { ar: 'Cat-Eye Tortoise', en: 'Cat-Eye Tortoise', ru: 'Cat-Eye Tortoise', de: 'Cat-Eye Tortoise', cs: 'Cat-Eye Tortoise', pl: 'Cat-Eye Tortoise' },
     },
     {
         id: 'aviator', img: p3, price: 2200, inStock: true, hidden: false,
-        name: { ar: 'أفياتور كلاسيك', en: 'Classic Aviator', ru: 'Авиатор Классик', de: 'Klassische Aviator', cs: 'Klasický Aviator', pl: 'Klasyczny Aviator' },
+        name: { ar: 'Classic Aviator', en: 'Classic Aviator', ru: 'Classic Aviator', de: 'Classic Aviator', cs: 'Classic Aviator', pl: 'Classic Aviator' },
     },
     {
         id: 'navy-square', img: p4, price: 1750, inStock: false, hidden: false,
-        name: { ar: 'نايفي سكوير طبية', en: 'Navy Square Optical', ru: 'Нейви Сквер Оптика', de: 'Navy Square Optisch', cs: 'Navy Square Dioptrické', pl: 'Navy Square Korekcyjne' },
+        name: { ar: 'Navy Square Optical', en: 'Navy Square Optical', ru: 'Navy Square Optical', de: 'Navy Square Optical', cs: 'Navy Square Optical', pl: 'Navy Square Optical' },
     },
     {
         id: 'rimless-gold', img: p5, price: 2900, inStock: true, hidden: true,
-        name: { ar: 'ريملس جولد تيتانيوم', en: 'Rimless Gold Titanium', ru: 'Безободковая Голд Титан', de: 'Randlos Gold Titan', cs: 'Bezobrúčková Gold Titan', pl: 'Bezoprawkowa Gold Tytan' },
+        name: { ar: 'Rimless Gold Titanium', en: 'Rimless Gold Titanium', ru: 'Rimless Gold Titanium', de: 'Rimless Gold Titanium', cs: 'Rimless Gold Titanium', pl: 'Rimless Gold Titanium' },
     },
     {
         id: 'red-sea-sport', img: p6, price: 1650, inStock: true, hidden: false,
-        name: { ar: 'ريد سي سبورت', en: 'Red Sea Sport', ru: 'Ред Си Спорт', de: 'Red Sea Sport', cs: 'Red Sea Sport', pl: 'Red Sea Sport' },
+        name: { ar: 'Red Sea Sport', en: 'Red Sea Sport', ru: 'Red Sea Sport', de: 'Red Sea Sport', cs: 'Red Sea Sport', pl: 'Red Sea Sport' },
     },
 ];
 
