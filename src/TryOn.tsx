@@ -124,7 +124,7 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                 // Mild perspective: the frame is a real object in front of the face,
                 // so it foreshortens when the head turns instead of staying flat.
                 camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 2000);
-                model = buildGlasses(product.look, { softLights: true });
+                model = buildGlasses(product.look, { softLights: true, temples: false });
                 scene.add(model);
 
                 // An invisible head volume: it writes depth only, so the temple
