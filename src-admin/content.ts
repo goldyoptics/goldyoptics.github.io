@@ -14,6 +14,7 @@ import p5 from '../src/photos/p5-rimless.webp';
 import p6 from '../src/photos/p6-sport.webp';
 import heroImg from '../src/photos/hero.webp';
 import siteJson from '../src/data/site.json';
+import productsJson from '../src/data/products.json';
 
 export type Lang = 'ar' | 'en' | 'ru' | 'de' | 'cs' | 'pl';
 
@@ -92,6 +93,16 @@ export const DEFAULT_PRODUCTS: DemoProduct[] = [
         name: { ar: 'Red Sea Sport', en: 'Red Sea Sport', ru: 'Red Sea Sport', de: 'Red Sea Sport', cs: 'Red Sea Sport', pl: 'Red Sea Sport' },
     },
 ];
+
+// Seed the demo products with the real specs and angle slots from the site data.
+const SITE_PRODUCTS = (productsJson as { products: any[] }).products;
+DEFAULT_PRODUCTS.forEach((p) => {
+    const match = SITE_PRODUCTS.find((x) => x.id === p.id);
+    if (match) {
+        p.specs = match.specs;
+        p.views = match.views;
+    }
+});
 
 // Sample photos the demo editor can pick from.
 // In the real system the owner would upload photos from their phone.
