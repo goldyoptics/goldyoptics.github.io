@@ -533,6 +533,22 @@ export const STRINGS: Record<string, L> = {
         cs: 'Tažením otáčíte, dvěma prsty přiblížíte',
         pl: 'Przeciągnij, aby obrócić, uszczypnij, aby powiększyć',
     },
+    viewPhoto: {
+        ar: 'الصورة', en: 'Photo', ru: 'Фото',
+        de: 'Foto', cs: 'Fotka', pl: 'Zdjęcie',
+    },
+    view3d: {
+        ar: 'مجسم 3D', en: '3D view', ru: '3D-вид',
+        de: '3D-Ansicht', cs: '3D náhled', pl: 'Widok 3D',
+    },
+    photoHint: {
+        ar: 'صورة النظارة الحقيقية كما استلمها المتجر',
+        en: 'The real frame as photographed in the shop',
+        ru: 'Настоящая оправа, снятая в магазине',
+        de: 'Die echte Fassung, im Laden fotografiert',
+        cs: 'Skutečná obruba vyfocená v obchodě',
+        pl: 'Prawdziwa oprawa sfotografowana w sklepie',
+    },
     viewerLoading: {
         ar: 'بنجهّز النظارة بالشكل ثلاثي الأبعاد…',
         en: 'Preparing the 3D frame…',

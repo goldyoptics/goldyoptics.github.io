@@ -534,19 +534,31 @@ function ServiceSheet({ service, lang, whatsapp, onClose }: {
 /** Floating 3D viewer: drag to turn the frame, pinch or scroll to zoom. */
 function ProductViewer({ product, lang }: { product: Product; lang: Lang }) {
     const t = (key: string) => (STRINGS[key] ? STRINGS[key][lang] : key);
+    // The photo and the 3D frame are the same product: one tap compares them.
+    const [mode, setMode] = useState<'3d' | 'photo'>('3d');
     return (
         <div className="seab-viewer">
-            <Suspense
-                fallback={(
-                    <div className="seab-viewer-stage seab-viewer-loading">
-                        <img src={photoUrl(product.img)} alt={product.name[lang]} loading="lazy" />
-                        <span>{t('viewerLoading')}</span>
-                    </div>
-                )}
-            >
-                <GlassesViewer look={product.look} model={product.model} />
-            </Suspense>
-            <p className="seab-viewer-hint">{t('viewerHint')}</p>
+            {mode === 'photo' ? (
+                <div className="seab-viewer-stage seab-viewer-photo">
+                    <img src={photoUrl(product.img)} alt={product.name[lang]} />
+                </div>
+            ) : (
+                <Suspense
+                    fallback={(
+                        <div className="seab-viewer-stage seab-viewer-loading">
+                            <img src={photoUrl(product.img)} alt={product.name[lang]} loading="lazy" />
+                            <span>{t('viewerLoading')}</span>
+                        </div>
+                    )}
+                >
+                    <GlassesViewer look={product.look} model={product.model} />
+                </Suspense>
+            )}
+            <div className="seab-viewtoggle" role="group" aria-label={t('view3d')}>
+                <button type="button" className={mode === '3d' ? 'on' : ''} onClick={() => setMode('3d')}>{t('view3d')}</button>
+                <button type="button" className={mode === 'photo' ? 'on' : ''} onClick={() => setMode('photo')}>{t('viewPhoto')}</button>
+            </div>
+            <p className="seab-viewer-hint">{mode === '3d' ? t('viewerHint') : t('photoHint')}</p>
         </div>
     );
 }
