@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { STRINGS, type Lang } from './i18n';
 import { waHref, type Branch } from './lib/store';
+import { IconCar } from './icons';
 
 export function Pickup({ lang, branches, whatsapp }: { lang: Lang; branches: Branch[]; whatsapp: string }) {
     const t = (key: string) => (STRINGS[key] ? STRINGS[key][lang] : key);
@@ -40,7 +41,7 @@ export function Pickup({ lang, branches, whatsapp }: { lang: Lang; branches: Bra
     return (
         <>
             <button type="button" className="seab-btn seab-btn-coral" onClick={() => setOpen(true)}>
-                <span aria-hidden style={{ marginInlineEnd: 6 }}>🚗</span>{t('pickupBtn')}
+                <IconCar />{t('pickupBtn')}
             </button>
             {open && (
                 <div className="seab-modal" role="dialog" aria-modal="true" aria-label={t('pickupTitle')} onClick={() => setOpen(false)}>
@@ -61,7 +62,6 @@ export function Pickup({ lang, branches, whatsapp }: { lang: Lang; branches: Bra
                             </label>
 
                             <button type="button" className="seab-btn seab-btn-ghost" onClick={share} disabled={state === 'asking'}>
-                                <span aria-hidden style={{ marginInlineEnd: 6 }}>◎</span>
                                 {state === 'asking' ? t('pickupLocating') : coords ? t('pickupLocated') : t('pickupShare')}
                             </button>
                             {state === 'denied' && <p className="seab-muted">{t('pickupDenied')}</p>}

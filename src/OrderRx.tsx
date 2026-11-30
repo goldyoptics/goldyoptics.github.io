@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { STRINGS, type Lang } from './i18n';
 import { waHref, type Product } from './lib/store';
+import { IconGlasses } from './icons';
 
 const LENS_TYPES = ['single', 'varifocal'] as const;
 const LENS_INDEX = ['1.50', '1.60', '1.67'] as const;
@@ -43,7 +44,7 @@ export function OrderRx({ lang, frames, whatsapp }: { lang: Lang; frames: Produc
     return (
         <>
             <button type="button" className="seab-btn seab-btn-coral" onClick={() => setOpen(true)}>
-                <span aria-hidden style={{ marginInlineEnd: 6 }}>👓</span>{t('rxOrderBtn')}
+                <IconGlasses />{t('rxOrderBtn')}
             </button>
             {open && (
                 <div className="seab-modal" role="dialog" aria-modal="true" aria-label={t('rxOrderBtn')} onClick={() => setOpen(false)}>

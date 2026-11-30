@@ -3,6 +3,7 @@
 // Screen guide instead. Hidden once the site is already installed.
 import { useEffect, useState } from 'react';
 import { STRINGS, type Lang } from './i18n';
+import { IconDownload } from './icons';
 
 interface BipEvent extends Event { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
 
@@ -44,7 +45,7 @@ export function InstallApp({ lang }: { lang: Lang }) {
     return (
         <>
             <button type="button" className="seab-btn seab-btn-ghost" onClick={click}>
-                <span aria-hidden style={{ marginInlineEnd: 6 }}>⤓</span>{t('installApp')}
+                <IconDownload />{t('installApp')}
             </button>
             {guide && (
                 <div className="seab-modal" role="dialog" aria-modal="true" aria-label={t('installIosTitle')} onClick={() => setGuide(false)}>
@@ -53,9 +54,9 @@ export function InstallApp({ lang }: { lang: Lang }) {
                         <h3 className="seab-h2">{ios ? t('installIosTitle') : t('installAndroidTitle')}</h3>
                         {ios ? (
                             <ol className="seab-install-steps">
-                                <li><span aria-hidden>􀈂</span> {t('installIos1')}</li>
-                                <li><span aria-hidden>＋</span> {t('installIos2')}</li>
-                                <li><span aria-hidden>✓</span> {t('installIos3')}</li>
+                                <li>{t('installIos1')}</li>
+                                <li>{t('installIos2')}</li>
+                                <li>{t('installIos3')}</li>
                             </ol>
                         ) : (
                             <p className="seab-desc">{t('installAndroid')}</p>

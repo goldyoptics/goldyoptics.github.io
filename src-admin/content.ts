@@ -126,36 +126,13 @@ export const DEFAULT_LOOK: DemoLook = {
     shape: 'round', finish: 'metal', frameColor: '#c9a227', lensColor: '#1d4a33', mirror: false,
 };
 
-// PLACEHOLDER: imagined products and prices, not real stock.
-export const DEFAULT_PRODUCTS: DemoProduct[] = [
-    {
-        id: 'round-gold', prices: { usd: 49, eur: 45 }, img: p1, inStock: true, hidden: false,
-        name: { ar: 'Round Gold', en: 'Round Gold', ru: 'Round Gold', de: 'Round Gold', cs: 'Round Gold', pl: 'Round Gold' },
-    },
-    {
-        id: 'cat-eye', prices: { usd: 40, eur: 37 }, img: p2, inStock: true, hidden: false,
-        name: { ar: 'Cat-Eye Tortoise', en: 'Cat-Eye Tortoise', ru: 'Cat-Eye Tortoise', de: 'Cat-Eye Tortoise', cs: 'Cat-Eye Tortoise', pl: 'Cat-Eye Tortoise' },
-    },
-    {
-        id: 'aviator', prices: { usd: 44, eur: 41 }, img: p3, inStock: true, hidden: false,
-        name: { ar: 'Classic Aviator', en: 'Classic Aviator', ru: 'Classic Aviator', de: 'Classic Aviator', cs: 'Classic Aviator', pl: 'Classic Aviator' },
-    },
-    {
-        id: 'navy-square', prices: { usd: 35, eur: 32 }, img: p4, inStock: false, hidden: false,
-        name: { ar: 'Navy Square Optical', en: 'Navy Square Optical', ru: 'Navy Square Optical', de: 'Navy Square Optical', cs: 'Navy Square Optical', pl: 'Navy Square Optical' },
-    },
-    {
-        id: 'rimless-gold', prices: { usd: 58, eur: 54 }, img: p5, inStock: true, hidden: true,
-        name: { ar: 'Rimless Gold Titanium', en: 'Rimless Gold Titanium', ru: 'Rimless Gold Titanium', de: 'Rimless Gold Titanium', cs: 'Rimless Gold Titanium', pl: 'Rimless Gold Titanium' },
-    },
-    {
-        id: 'red-sea-sport', prices: { usd: 33, eur: 30 }, img: p6, inStock: true, hidden: false,
-        name: { ar: 'Red Sea Sport', en: 'Red Sea Sport', ru: 'Red Sea Sport', de: 'Red Sea Sport', cs: 'Red Sea Sport', pl: 'Red Sea Sport' },
-    },
-];
+// The panel edits the shop's real catalogue: whatever is live on the site today.
+const SITE_PRODUCTS_ALL = (productsJson as { products: DemoProduct[] }).products;
+
+export const DEFAULT_PRODUCTS: DemoProduct[] = SITE_PRODUCTS_ALL.map((p) => ({ ...p }));
 
 // Seed the demo products with the real specs and angle slots from the site data.
-const SITE_PRODUCTS = (productsJson as { products: any[] }).products;
+const SITE_PRODUCTS = SITE_PRODUCTS_ALL as any[];
 DEFAULT_PRODUCTS.forEach((p) => {
     const match = SITE_PRODUCTS.find((x) => x.id === p.id);
     if (match) {
