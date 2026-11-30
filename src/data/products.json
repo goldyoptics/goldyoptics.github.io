@@ -1,38 +1,38 @@
 {
-  "_comment": "PLACEHOLDER CONTENT (specs and try-on cut-outs are invented too) — DEMO ONLY. Imagined products and prices. look{} holds the 3D viewer colours/shape for each frame. This file is the single product data source for the site; the admin panel backend will later write this same shape through an API. img keys map to files in src/photos/ (real system: uploaded photo URLs). hidden=true products are not shown on the site; inStock shows the availability badge.",
   "products": [
     {
-      "id": "round-gold",
+      "id": "ray-ban-round",
+      "brand": "ray-ban",
       "img": "p1-round-gold",
       "inStock": true,
       "hidden": false,
       "name": {
-        "ar": "Round Gold",
-        "en": "Round Gold",
-        "ru": "Round Gold",
-        "de": "Round Gold",
-        "cs": "Round Gold",
-        "pl": "Round Gold"
+        "ar": "Aviator Legend",
+        "en": "Aviator Legend",
+        "ru": "Aviator Legend",
+        "de": "Aviator Legend",
+        "cs": "Aviator Legend",
+        "pl": "Aviator Legend"
       },
       "desc": {
-        "ar": "نظارة شمسية بإطار معدني دهبي وعدسات خضر داكنة.",
-        "en": "Gold metal round sunglasses with dark green lenses.",
-        "ru": "Солнцезащитные очки в золотой металлической оправе с тёмно-зелёными линзами.",
-        "de": "Runde Sonnenbrille mit goldenem Metallgestell und dunkelgrünen Gläsern.",
-        "cs": "Kulaté sluneční brýle ve zlaté kovové obroučce s tmavě zelenými čočkami.",
-        "pl": "Okrągłe okulary przeciwsłoneczne w złotej metalowej oprawie z ciemnozielonymi soczewkami."
+        "ar": "نظارة مدور بإطار معدن دهبي وعدسات أخضر داكن.",
+        "en": "Round frame in gold metal with dark green lenses.",
+        "ru": "Оправа «Круглые» из золотой металл с тёмно-зелёные линзами.",
+        "de": "Runde Fassung aus Goldmetall mit dunkelgrün Gläsern.",
+        "cs": "Kulaté obroučka z zlatý kov s tmavě zelené čočkami.",
+        "pl": "Okrągłee oprawy z złoty metal i ciemnozielone soczewkami."
       },
       "specs": {
         "frame": {
           "ar": "معدن دهبي",
-          "en": "Gold metal",
-          "ru": "Золотой металл",
+          "en": "gold metal",
+          "ru": "золотой металл",
           "de": "Goldmetall",
-          "cs": "Zlatý kov",
-          "pl": "Złoty metal"
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
         },
         "lens": {
-          "ar": "عدسات CR-39",
+          "ar": "CR-39",
           "en": "CR-39",
           "ru": "CR-39",
           "de": "CR-39",
@@ -41,11 +41,11 @@
         },
         "tint": {
           "ar": "أخضر داكن",
-          "en": "Dark green",
-          "ru": "Тёмно-зелёный",
-          "de": "Dunkelgrün",
-          "cs": "Tmavě zelený",
-          "pl": "Ciemnozielony"
+          "en": "dark green",
+          "ru": "тёмно-зелёные",
+          "de": "dunkelgrün",
+          "cs": "tmavě zelené",
+          "pl": "ciemnozielone"
         },
         "uv": {
           "ar": "UV400",
@@ -56,15 +56,15 @@
           "pl": "UV400"
         },
         "size": {
-          "ar": "49-21-145",
-          "en": "49-21-145",
-          "ru": "49-21-145",
-          "de": "49-21-145",
-          "cs": "49-21-145",
-          "pl": "49-21-145"
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
         }
       },
-      "tryon": "/tryon/round-gold.png",
+      "tryon": "/tryon/ray-ban-round.png",
       "look": {
         "shape": "round",
         "finish": "metal",
@@ -73,46 +73,46 @@
         "mirror": false
       },
       "prices": {
-        "usd": 49,
-        "eur": 45
+        "usd": 129,
+        "eur": 119
       },
       "model": {
         "kind": "procedural"
-      },
-      "brand": "persol"
+      }
     },
     {
-      "id": "cat-eye",
-      "img": "p2-cateye",
+      "id": "ray-ban-square",
+      "brand": "ray-ban",
+      "img": "p2-cat-eye",
       "inStock": true,
       "hidden": false,
       "name": {
-        "ar": "Cat-Eye Tortoise",
-        "en": "Cat-Eye Tortoise",
-        "ru": "Cat-Eye Tortoise",
-        "de": "Cat-Eye Tortoise",
-        "cs": "Cat-Eye Tortoise",
-        "pl": "Cat-Eye Tortoise"
+        "ar": "Square Icon",
+        "en": "Square Icon",
+        "ru": "Square Icon",
+        "de": "Square Icon",
+        "cs": "Square Icon",
+        "pl": "Square Icon"
       },
       "desc": {
-        "ar": "إطار كات آي أسيتات بلون التورتويز وعدسات متدرجة.",
-        "en": "Tortoiseshell acetate cat-eye with gradient brown lenses.",
-        "ru": "Оправа «кошачий глаз» из черепахового ацетата с градиентными линзами.",
-        "de": "Cat-Eye aus Schildpatt-Acetat mit braunen Verlaufsgläsern.",
-        "cs": "Cat-eye z želvovinového acetátu s hnědými přechodovými čočkami.",
-        "pl": "Oprawa kocie oko z acetatu w kolorze żółwim z brązowymi soczewkami gradientowymi."
+        "ar": "نظارة مربع بإطار أسيتات داكن وعدسات أزرق داكن.",
+        "en": "Square frame in dark acetate with deep blue lenses.",
+        "ru": "Оправа «Квадратные» из тёмный ацетат с тёмно-синие линзами.",
+        "de": "Eckige Fassung aus dunkles Acetat mit dunkelblau Gläsern.",
+        "cs": "Hranaté obroučka z tmavý acetát s tmavě modré čočkami.",
+        "pl": "Kwadratowee oprawy z ciemny acetat i ciemnoniebieskie soczewkami."
       },
       "specs": {
         "frame": {
-          "ar": "أسيتات تورتويز",
-          "en": "Acetate, tortoise",
-          "ru": "Ацетат, черепаха",
-          "de": "Acetat, Havanna",
-          "cs": "Acetát, želvovina",
-          "pl": "Acetat, żółw"
+          "ar": "أسيتات داكن",
+          "en": "dark acetate",
+          "ru": "тёмный ацетат",
+          "de": "dunkles Acetat",
+          "cs": "tmavý acetát",
+          "pl": "ciemny acetat"
         },
         "lens": {
-          "ar": "عدسات CR-39",
+          "ar": "CR-39",
           "en": "CR-39",
           "ru": "CR-39",
           "de": "CR-39",
@@ -120,12 +120,12 @@
           "pl": "CR-39"
         },
         "tint": {
-          "ar": "بني متدرج",
-          "en": "Brown gradient",
-          "ru": "Коричневый градиент",
-          "de": "Brauner Verlauf",
-          "cs": "Hnědý gradient",
-          "pl": "Brązowy gradient"
+          "ar": "أزرق داكن",
+          "en": "deep blue",
+          "ru": "тёмно-синие",
+          "de": "dunkelblau",
+          "cs": "tmavě modré",
+          "pl": "ciemnoniebieskie"
         },
         "uv": {
           "ar": "UV400",
@@ -136,143 +136,63 @@
           "pl": "UV400"
         },
         "size": {
-          "ar": "52-18-140",
-          "en": "52-18-140",
-          "ru": "52-18-140",
-          "de": "52-18-140",
-          "cs": "52-18-140",
-          "pl": "52-18-140"
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
         }
       },
-      "tryon": "/tryon/cat-eye.png",
+      "tryon": "/tryon/ray-ban-square.png",
       "look": {
-        "shape": "cat-eye",
+        "shape": "square",
         "finish": "acetate",
-        "frameColor": "#5c3a22",
-        "lensColor": "#7d5227",
+        "frameColor": "#12233a",
+        "lensColor": "#2b3a4a",
         "mirror": false
       },
       "prices": {
-        "usd": 40,
-        "eur": 37
+        "usd": 139,
+        "eur": 128
       },
       "model": {
         "kind": "procedural"
-      },
-      "brand": "prada"
+      }
     },
     {
-      "id": "aviator",
+      "id": "ray-ban-cat-eye",
+      "brand": "ray-ban",
       "img": "p3-aviator",
       "inStock": true,
       "hidden": false,
       "name": {
-        "ar": "Classic Aviator",
-        "en": "Classic Aviator",
-        "ru": "Classic Aviator",
-        "de": "Classic Aviator",
-        "cs": "Classic Aviator",
-        "pl": "Classic Aviator"
+        "ar": "Cat-Eye Muse",
+        "en": "Cat-Eye Muse",
+        "ru": "Cat-Eye Muse",
+        "de": "Cat-Eye Muse",
+        "cs": "Cat-Eye Muse",
+        "pl": "Cat-Eye Muse"
       },
       "desc": {
-        "ar": "أفياتور بإطار دهبي وعدسات داكنة، شكل كلاسيكي لا يقدم عليه الزمن.",
-        "en": "Gold-frame aviator with dark lenses. A timeless shape.",
-        "ru": "Авиатор в золотой оправе с тёмными линзами. Вневременная форма.",
-        "de": "Aviator mit goldenem Gestell und dunklen Gläsern. Ein zeitloser Klassiker.",
-        "cs": "Aviator ve zlaté obroučce s tmavými čočkami. Nadčasový tvar.",
-        "pl": "Aviator w złotej oprawie z ciemnymi soczewkami. Ponadczasový tvar."
+        "ar": "نظارة كات آي بإطار أسيتات عنابي وعدسات عنابي.",
+        "en": "Cat-eye frame in burgundy acetate with burgundy lenses.",
+        "ru": "Оправа ««Кошачий глаз»» из бордовый ацетат с бордовые линзами.",
+        "de": "Cat-Eyee Fassung aus burgunder Acetat mit burgund Gläsern.",
+        "cs": "Kočičí obroučka z bordó acetát s bordó čočkami.",
+        "pl": "Kociee oprawy z bordowy acetat i bordowe soczewkami."
       },
       "specs": {
         "frame": {
-          "ar": "معدن دهبي",
-          "en": "Gold metal",
-          "ru": "Золотой металл",
-          "de": "Goldmetall",
-          "cs": "Zlatý kov",
-          "pl": "Złoty metal"
+          "ar": "أسيتات عنابي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunder Acetat",
+          "cs": "bordó acetát",
+          "pl": "bordowy acetat"
         },
         "lens": {
-          "ar": "زجاج",
-          "en": "Glass",
-          "ru": "Стекло",
-          "de": "Glas",
-          "cs": "Sklo",
-          "pl": "Szkło"
-        },
-        "tint": {
-          "ar": "رمادي داكن",
-          "en": "Dark grey",
-          "ru": "Тёмно-серый",
-          "de": "Dunkelgrau",
-          "cs": "Tmavě šedá",
-          "pl": "Ciemnoszary"
-        },
-        "uv": {
-          "ar": "UV400",
-          "en": "UV400",
-          "ru": "UV400",
-          "de": "UV400",
-          "cs": "UV400",
-          "pl": "UV400"
-        },
-        "size": {
-          "ar": "58-14-140",
-          "en": "58-14-140",
-          "ru": "58-14-140",
-          "de": "58-14-140",
-          "cs": "58-14-140",
-          "pl": "58-14-140"
-        }
-      },
-      "tryon": "/tryon/aviator.png",
-      "look": {
-        "shape": "aviator",
-        "finish": "metal",
-        "frameColor": "#c8a13a",
-        "lensColor": "#2b2b30",
-        "mirror": false
-      },
-      "prices": {
-        "usd": 44,
-        "eur": 41
-      },
-      "model": {
-        "kind": "procedural"
-      },
-      "brand": "ray-ban"
-    },
-    {
-      "id": "navy-square",
-      "img": "p4-navy-optical",
-      "inStock": true,
-      "hidden": false,
-      "name": {
-        "ar": "Navy Square Optical",
-        "en": "Navy Square Optical",
-        "ru": "Navy Square Optical",
-        "de": "Navy Square Optical",
-        "cs": "Navy Square Optical",
-        "pl": "Navy Square Optical"
-      },
-      "desc": {
-        "ar": "إطار طبي مربع أسيتات باللون الكحلي الغامق.",
-        "en": "Deep navy acetate square frames for prescription lenses.",
-        "ru": "Тёмно-синяя ацетатная квадратная оправа для диоптрийных линз.",
-        "de": "Dunkelblaues eckiges Acetatgestell für Sehstärken.",
-        "cs": "Tmavě modrá hranatá acetátová obroučka pro dioptrické čočky.",
-        "pl": "Głęboka granatowa kwadratowa oprawa z acetatu pod szkła korekcyjne."
-      },
-      "specs": {
-        "frame": {
-          "ar": "أسيتات كحلي",
-          "en": "Acetate, navy",
-          "ru": "Ацетат, тёмно-синий",
-          "de": "Acetat, navy",
-          "cs": "Acetát, námořnická",
-          "pl": "Acetat, granatowy"
-        },
-        "lens": {
-          "ar": "عدسات CR-39",
+          "ar": "CR-39",
           "en": "CR-39",
           "ru": "CR-39",
           "de": "CR-39",
@@ -280,12 +200,12 @@
           "pl": "CR-39"
         },
         "tint": {
-          "ar": "شفاف",
-          "en": "Clear",
-          "ru": "Прозрачный",
-          "de": "Klar",
-          "cs": "Čirý",
-          "pl": "Przezroczysty"
+          "ar": "عنابي",
+          "en": "burgundy",
+          "ru": "бордовые",
+          "de": "burgund",
+          "cs": "bordó",
+          "pl": "bordowe"
         },
         "uv": {
           "ar": "UV400",
@@ -296,76 +216,236 @@
           "pl": "UV400"
         },
         "size": {
-          "ar": "53-19-145",
-          "en": "53-19-145",
-          "ru": "53-19-145",
-          "de": "53-19-145",
-          "cs": "53-19-145",
-          "pl": "53-19-145"
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
         }
       },
-      "tryon": "/tryon/navy-square.png",
+      "tryon": "/tryon/ray-ban-cat-eye.png",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a2a",
+        "lensColor": "#3a2226",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 149,
+        "eur": 137
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "oakley-round",
+      "brand": "oakley",
+      "img": "p1-round-gold",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Aviator Legend",
+        "en": "Aviator Legend",
+        "ru": "Aviator Legend",
+        "de": "Aviator Legend",
+        "cs": "Aviator Legend",
+        "pl": "Aviator Legend"
+      },
+      "desc": {
+        "ar": "نظارة مدور بإطار معدن دهبي وعدسات أخضر داكن.",
+        "en": "Round frame in gold metal with dark green lenses.",
+        "ru": "Оправа «Круглые» из золотой металл с тёмно-зелёные линзами.",
+        "de": "Runde Fassung aus Goldmetall mit dunkelgrün Gläsern.",
+        "cs": "Kulaté obroučka z zlatý kov s tmavě zelené čočkami.",
+        "pl": "Okrągłee oprawy z złoty metal i ciemnozielone soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أخضر داكن",
+          "en": "dark green",
+          "ru": "тёмно-зелёные",
+          "de": "dunkelgrün",
+          "cs": "tmavě zelené",
+          "pl": "ciemnozielone"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/oakley-round.png",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#1d4a33",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 155,
+        "eur": 145
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "oakley-square",
+      "brand": "oakley",
+      "img": "p2-cat-eye",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Icon",
+        "en": "Square Icon",
+        "ru": "Square Icon",
+        "de": "Square Icon",
+        "cs": "Square Icon",
+        "pl": "Square Icon"
+      },
+      "desc": {
+        "ar": "نظارة مربع بإطار أسيتات داكن وعدسات أزرق داكن.",
+        "en": "Square frame in dark acetate with deep blue lenses.",
+        "ru": "Оправа «Квадратные» из тёмный ацетат с тёмно-синие линзами.",
+        "de": "Eckige Fassung aus dunkles Acetat mit dunkelblau Gläsern.",
+        "cs": "Hranaté obroučka z tmavý acetát s tmavě modré čočkami.",
+        "pl": "Kwadratowee oprawy z ciemny acetat i ciemnoniebieskie soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات داكن",
+          "en": "dark acetate",
+          "ru": "тёмный ацетат",
+          "de": "dunkles Acetat",
+          "cs": "tmavý acetát",
+          "pl": "ciemny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أزرق داكن",
+          "en": "deep blue",
+          "ru": "тёмно-синие",
+          "de": "dunkelblau",
+          "cs": "tmavě modré",
+          "pl": "ciemnoniebieskie"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/oakley-square.png",
       "look": {
         "shape": "square",
         "finish": "acetate",
-        "frameColor": "#1f2d4d",
-        "lensColor": "#cfe3ef",
+        "frameColor": "#12233a",
+        "lensColor": "#2b3a4a",
         "mirror": false
       },
       "prices": {
-        "usd": 35,
-        "eur": 32
+        "usd": 165,
+        "eur": 154
       },
       "model": {
         "kind": "procedural"
-      },
-      "brand": "emporio-armani"
+      }
     },
     {
-      "id": "rimless-gold",
-      "img": "p5-rimless",
+      "id": "oakley-cat-eye",
+      "brand": "oakley",
+      "img": "p3-aviator",
       "inStock": true,
       "hidden": false,
       "name": {
-        "ar": "Rimless Gold Titanium",
-        "en": "Rimless Gold Titanium",
-        "ru": "Rimless Gold Titanium",
-        "de": "Rimless Gold Titanium",
-        "cs": "Rimless Gold Titanium",
-        "pl": "Rimless Gold Titanium"
+        "ar": "Cat-Eye Muse",
+        "en": "Cat-Eye Muse",
+        "ru": "Cat-Eye Muse",
+        "de": "Cat-Eye Muse",
+        "cs": "Cat-Eye Muse",
+        "pl": "Cat-Eye Muse"
       },
       "desc": {
-        "ar": "إطار طبي بدون حواف بأذرع تيتانيوم دهبي، خفيف جدًا.",
-        "en": "Feather-light rimless optical with gold titanium temples.",
-        "ru": "Очень лёгкая безободковая оправа с золотыми титановыми дужками.",
-        "de": "Federleichte randlose Brille mit goldenen Titanbügeln.",
-        "cs": "Peřově lehká bezobrúčková brýle se zlatými titanovými stranicemi.",
-        "pl": "Piórkowo lekka oprawa bezoprawkowa ze złotými tytanovými zausznikami."
+        "ar": "نظارة كات آي بإطار أسيتات عنابي وعدسات عنابي.",
+        "en": "Cat-eye frame in burgundy acetate with burgundy lenses.",
+        "ru": "Оправа ««Кошачий глаз»» из бордовый ацетат с бордовые линзами.",
+        "de": "Cat-Eyee Fassung aus burgunder Acetat mit burgund Gläsern.",
+        "cs": "Kočičí obroučka z bordó acetát s bordó čočkami.",
+        "pl": "Kociee oprawy z bordowy acetat i bordowe soczewkami."
       },
       "specs": {
         "frame": {
-          "ar": "تيتانيوم دهبي",
-          "en": "Gold titanium",
-          "ru": "Золотой титан",
-          "de": "Gold-Titan",
-          "cs": "Zlatý titan",
-          "pl": "Złoty tytan"
+          "ar": "أسيتات عنابي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunder Acetat",
+          "cs": "bordó acetát",
+          "pl": "bordowy acetat"
         },
         "lens": {
-          "ar": "بولي كربونات",
-          "en": "Polycarbonate",
-          "ru": "Поликарбонат",
-          "de": "Polycarbonat",
-          "cs": "Polykarbonát",
-          "pl": "Polikarbonat"
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
         },
         "tint": {
-          "ar": "أزرق فاتح",
-          "en": "Light blue",
-          "ru": "Светло-синий",
-          "de": "Hellblau",
-          "cs": "Světle modrý",
-          "pl": "Jasnoniebieski"
+          "ar": "عنابي",
+          "en": "burgundy",
+          "ru": "бордовые",
+          "de": "burgund",
+          "cs": "bordó",
+          "pl": "bordowe"
         },
         "uv": {
           "ar": "UV400",
@@ -376,76 +456,76 @@
           "pl": "UV400"
         },
         "size": {
-          "ar": "54-17-140",
-          "en": "54-17-140",
-          "ru": "54-17-140",
-          "de": "54-17-140",
-          "cs": "54-17-140",
-          "pl": "54-17-140"
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
         }
       },
-      "tryon": "/tryon/rimless-gold.png",
+      "tryon": "/tryon/oakley-cat-eye.png",
       "look": {
-        "shape": "rimless",
-        "finish": "titanium",
-        "frameColor": "#c9a94a",
-        "lensColor": "#d7ecf7",
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a2a",
+        "lensColor": "#3a2226",
         "mirror": false
       },
       "prices": {
-        "usd": 58,
-        "eur": 54
+        "usd": 175,
+        "eur": 163
       },
       "model": {
         "kind": "procedural"
-      },
-      "brand": "tom-ford"
+      }
     },
     {
-      "id": "red-sea-sport",
-      "img": "p6-sport",
+      "id": "persol-round",
+      "brand": "persol",
+      "img": "p1-round-gold",
       "inStock": true,
       "hidden": false,
       "name": {
-        "ar": "Red Sea Sport",
-        "en": "Red Sea Sport",
-        "ru": "Red Sea Sport",
-        "de": "Red Sea Sport",
-        "cs": "Red Sea Sport",
-        "pl": "Red Sea Sport"
+        "ar": "Aviator Legend",
+        "en": "Aviator Legend",
+        "ru": "Aviator Legend",
+        "de": "Aviator Legend",
+        "cs": "Aviator Legend",
+        "pl": "Aviator Legend"
       },
       "desc": {
-        "ar": "نظارة رياضية بولارايزد بعدسات مراية زرقاء، مثالية للبحر.",
-        "en": "Polarized wraparound with blue mirror lenses, made for the beach.",
-        "ru": "Поляризационные спортивные очки с синими зеркальными линзами, для пляжа и моря.",
-        "de": "Polarisierte Sportbrille mit blauen Spiegelgläsern, gemacht für den Strand.",
-        "cs": "Polarizované sportovní brýle s modrými zrcadlovými čočkami, ideální na pláž.",
-        "pl": "Spolaryzowane okulary sportowe z niebieskimi soczewkami lustrzanymi, idealne na plażę."
+        "ar": "نظارة مدور بإطار معدن دهبي وعدسات أخضر داكن.",
+        "en": "Round frame in gold metal with dark green lenses.",
+        "ru": "Оправа «Круглые» из золотой металл с тёмно-зелёные линзами.",
+        "de": "Runde Fassung aus Goldmetall mit dunkelgrün Gläsern.",
+        "cs": "Kulaté obroučka z zlatý kov s tmavě zelené čočkami.",
+        "pl": "Okrągłee oprawy z złoty metal i ciemnozielone soczewkami."
       },
       "specs": {
         "frame": {
-          "ar": "TR-90 رياضي",
-          "en": "TR-90 sport",
-          "ru": "TR-90 спорт",
-          "de": "TR-90 Sport",
-          "cs": "TR-90 sport",
-          "pl": "TR-90 sport"
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
         },
         "lens": {
-          "ar": "بولي كربونات مستقطبة",
-          "en": "Polarized polycarbonate",
-          "ru": "Поляризованный поликарбонат",
-          "de": "Polarisiertes Polycarbonat",
-          "cs": "Polarizovaný polykarbonát",
-          "pl": "Polaryzowany polikarbonat"
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
         },
         "tint": {
-          "ar": "أزرق مرايا",
-          "en": "Blue mirror",
-          "ru": "Синее зеркало",
-          "de": "Blau verspiegelt",
-          "cs": "Modré zrcadlo",
-          "pl": "Niebieskie lustro"
+          "ar": "أخضر داكن",
+          "en": "dark green",
+          "ru": "тёмно-зелёные",
+          "de": "dunkelgrün",
+          "cs": "tmavě zelené",
+          "pl": "ciemnozielone"
         },
         "uv": {
           "ar": "UV400",
@@ -456,30 +536,1869 @@
           "pl": "UV400"
         },
         "size": {
-          "ar": "60-12-135",
-          "en": "60-12-135",
-          "ru": "60-12-135",
-          "de": "60-12-135",
-          "cs": "60-12-135",
-          "pl": "60-12-135"
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
         }
       },
-      "tryon": "/tryon/red-sea-sport.png",
+      "tryon": "/tryon/persol-round.png",
       "look": {
-        "shape": "sport",
-        "finish": "tr90",
-        "frameColor": "#16233a",
-        "lensColor": "#2a6fd6",
-        "mirror": true
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#1d4a33",
+        "mirror": false
       },
       "prices": {
-        "usd": 33,
-        "eur": 30
+        "usd": 189,
+        "eur": 175
       },
       "model": {
         "kind": "procedural"
+      }
+    },
+    {
+      "id": "persol-square",
+      "brand": "persol",
+      "img": "p2-cat-eye",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Icon",
+        "en": "Square Icon",
+        "ru": "Square Icon",
+        "de": "Square Icon",
+        "cs": "Square Icon",
+        "pl": "Square Icon"
       },
-      "brand": "oakley"
+      "desc": {
+        "ar": "نظارة مربع بإطار أسيتات داكن وعدسات أزرق داكن.",
+        "en": "Square frame in dark acetate with deep blue lenses.",
+        "ru": "Оправа «Квадратные» из тёмный ацетат с тёмно-синие линзами.",
+        "de": "Eckige Fassung aus dunkles Acetat mit dunkelblau Gläsern.",
+        "cs": "Hranaté obroučka z tmavý acetát s tmavě modré čočkami.",
+        "pl": "Kwadratowee oprawy z ciemny acetat i ciemnoniebieskie soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات داكن",
+          "en": "dark acetate",
+          "ru": "тёмный ацетат",
+          "de": "dunkles Acetat",
+          "cs": "tmavý acetát",
+          "pl": "ciemny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أزرق داكن",
+          "en": "deep blue",
+          "ru": "тёмно-синие",
+          "de": "dunkelblau",
+          "cs": "tmavě modré",
+          "pl": "ciemnoniebieskie"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/persol-square.png",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#2b3a4a",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 199,
+        "eur": 184
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "persol-cat-eye",
+      "brand": "persol",
+      "img": "p3-aviator",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-Eye Muse",
+        "en": "Cat-Eye Muse",
+        "ru": "Cat-Eye Muse",
+        "de": "Cat-Eye Muse",
+        "cs": "Cat-Eye Muse",
+        "pl": "Cat-Eye Muse"
+      },
+      "desc": {
+        "ar": "نظارة كات آي بإطار أسيتات عنابي وعدسات عنابي.",
+        "en": "Cat-eye frame in burgundy acetate with burgundy lenses.",
+        "ru": "Оправа ««Кошачий глаз»» из бордовый ацетат с бордовые линзами.",
+        "de": "Cat-Eyee Fassung aus burgunder Acetat mit burgund Gläsern.",
+        "cs": "Kočičí obroučka z bordó acetát s bordó čočkami.",
+        "pl": "Kociee oprawy z bordowy acetat i bordowe soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات عنابي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunder Acetat",
+          "cs": "bordó acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "عنابي",
+          "en": "burgundy",
+          "ru": "бордовые",
+          "de": "burgund",
+          "cs": "bordó",
+          "pl": "bordowe"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/persol-cat-eye.png",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a2a",
+        "lensColor": "#3a2226",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 209,
+        "eur": 193
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "prada-round",
+      "brand": "prada",
+      "img": "p1-round-gold",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Aviator Legend",
+        "en": "Aviator Legend",
+        "ru": "Aviator Legend",
+        "de": "Aviator Legend",
+        "cs": "Aviator Legend",
+        "pl": "Aviator Legend"
+      },
+      "desc": {
+        "ar": "نظارة مدور بإطار معدن دهبي وعدسات أخضر داكن.",
+        "en": "Round frame in gold metal with dark green lenses.",
+        "ru": "Оправа «Круглые» из золотой металл с тёмно-зелёные линзами.",
+        "de": "Runde Fassung aus Goldmetall mit dunkelgrün Gläsern.",
+        "cs": "Kulaté obroučka z zlatý kov s tmavě zelené čočkami.",
+        "pl": "Okrągłee oprawy z złoty metal i ciemnozielone soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أخضر داكن",
+          "en": "dark green",
+          "ru": "тёмно-зелёные",
+          "de": "dunkelgrün",
+          "cs": "tmavě zelené",
+          "pl": "ciemnozielone"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/prada-round.png",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#1d4a33",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 279,
+        "eur": 259
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "prada-square",
+      "brand": "prada",
+      "img": "p2-cat-eye",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Icon",
+        "en": "Square Icon",
+        "ru": "Square Icon",
+        "de": "Square Icon",
+        "cs": "Square Icon",
+        "pl": "Square Icon"
+      },
+      "desc": {
+        "ar": "نظارة مربع بإطار أسيتات داكن وعدسات أزرق داكن.",
+        "en": "Square frame in dark acetate with deep blue lenses.",
+        "ru": "Оправа «Квадратные» из тёмный ацетат с тёмно-синие линзами.",
+        "de": "Eckige Fassung aus dunkles Acetat mit dunkelblau Gläsern.",
+        "cs": "Hranaté obroučka z tmavý acetát s tmavě modré čočkami.",
+        "pl": "Kwadratowee oprawy z ciemny acetat i ciemnoniebieskie soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات داكن",
+          "en": "dark acetate",
+          "ru": "тёмный ацетат",
+          "de": "dunkles Acetat",
+          "cs": "tmavý acetát",
+          "pl": "ciemny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أزرق داكن",
+          "en": "deep blue",
+          "ru": "тёмно-синие",
+          "de": "dunkelblau",
+          "cs": "tmavě modré",
+          "pl": "ciemnoniebieskie"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/prada-square.png",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#2b3a4a",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 289,
+        "eur": 268
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "prada-cat-eye",
+      "brand": "prada",
+      "img": "p3-aviator",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-Eye Muse",
+        "en": "Cat-Eye Muse",
+        "ru": "Cat-Eye Muse",
+        "de": "Cat-Eye Muse",
+        "cs": "Cat-Eye Muse",
+        "pl": "Cat-Eye Muse"
+      },
+      "desc": {
+        "ar": "نظارة كات آي بإطار أسيتات عنابي وعدسات عنابي.",
+        "en": "Cat-eye frame in burgundy acetate with burgundy lenses.",
+        "ru": "Оправа ««Кошачий глаз»» из бордовый ацетат с бордовые линзами.",
+        "de": "Cat-Eyee Fassung aus burgunder Acetat mit burgund Gläsern.",
+        "cs": "Kočičí obroučka z bordó acetát s bordó čočkami.",
+        "pl": "Kociee oprawy z bordowy acetat i bordowe soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات عنابي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunder Acetat",
+          "cs": "bordó acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "عنابي",
+          "en": "burgundy",
+          "ru": "бордовые",
+          "de": "burgund",
+          "cs": "bordó",
+          "pl": "bordowe"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/prada-cat-eye.png",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a2a",
+        "lensColor": "#3a2226",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 299,
+        "eur": 277
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "gucci-round",
+      "brand": "gucci",
+      "img": "p1-round-gold",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Aviator Legend",
+        "en": "Aviator Legend",
+        "ru": "Aviator Legend",
+        "de": "Aviator Legend",
+        "cs": "Aviator Legend",
+        "pl": "Aviator Legend"
+      },
+      "desc": {
+        "ar": "نظارة مدور بإطار معدن دهبي وعدسات أخضر داكن.",
+        "en": "Round frame in gold metal with dark green lenses.",
+        "ru": "Оправа «Круглые» из золотой металл с тёмно-зелёные линзами.",
+        "de": "Runde Fassung aus Goldmetall mit dunkelgrün Gläsern.",
+        "cs": "Kulaté obroučka z zlatý kov s tmavě zelené čočkami.",
+        "pl": "Okrągłee oprawy z złoty metal i ciemnozielone soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أخضر داكن",
+          "en": "dark green",
+          "ru": "тёмно-зелёные",
+          "de": "dunkelgrün",
+          "cs": "tmavě zelené",
+          "pl": "ciemnozielone"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/gucci-round.png",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#1d4a33",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 289,
+        "eur": 269
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "gucci-square",
+      "brand": "gucci",
+      "img": "p2-cat-eye",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Icon",
+        "en": "Square Icon",
+        "ru": "Square Icon",
+        "de": "Square Icon",
+        "cs": "Square Icon",
+        "pl": "Square Icon"
+      },
+      "desc": {
+        "ar": "نظارة مربع بإطار أسيتات داكن وعدسات أزرق داكن.",
+        "en": "Square frame in dark acetate with deep blue lenses.",
+        "ru": "Оправа «Квадратные» из тёмный ацетат с тёмно-синие линзами.",
+        "de": "Eckige Fassung aus dunkles Acetat mit dunkelblau Gläsern.",
+        "cs": "Hranaté obroučka z tmavý acetát s tmavě modré čočkami.",
+        "pl": "Kwadratowee oprawy z ciemny acetat i ciemnoniebieskie soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات داكن",
+          "en": "dark acetate",
+          "ru": "тёмный ацетат",
+          "de": "dunkles Acetat",
+          "cs": "tmavý acetát",
+          "pl": "ciemny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أزرق داكن",
+          "en": "deep blue",
+          "ru": "тёмно-синие",
+          "de": "dunkelblau",
+          "cs": "tmavě modré",
+          "pl": "ciemnoniebieskie"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/gucci-square.png",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#2b3a4a",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 299,
+        "eur": 278
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "gucci-cat-eye",
+      "brand": "gucci",
+      "img": "p3-aviator",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-Eye Muse",
+        "en": "Cat-Eye Muse",
+        "ru": "Cat-Eye Muse",
+        "de": "Cat-Eye Muse",
+        "cs": "Cat-Eye Muse",
+        "pl": "Cat-Eye Muse"
+      },
+      "desc": {
+        "ar": "نظارة كات آي بإطار أسيتات عنابي وعدسات عنابي.",
+        "en": "Cat-eye frame in burgundy acetate with burgundy lenses.",
+        "ru": "Оправа ««Кошачий глаз»» из бордовый ацетат с бордовые линзами.",
+        "de": "Cat-Eyee Fassung aus burgunder Acetat mit burgund Gläsern.",
+        "cs": "Kočičí obroučka z bordó acetát s bordó čočkami.",
+        "pl": "Kociee oprawy z bordowy acetat i bordowe soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات عنابي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunder Acetat",
+          "cs": "bordó acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "عنابي",
+          "en": "burgundy",
+          "ru": "бордовые",
+          "de": "burgund",
+          "cs": "bordó",
+          "pl": "bordowe"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/gucci-cat-eye.png",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a2a",
+        "lensColor": "#3a2226",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 309,
+        "eur": 287
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "versace-round",
+      "brand": "versace",
+      "img": "p1-round-gold",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Aviator Legend",
+        "en": "Aviator Legend",
+        "ru": "Aviator Legend",
+        "de": "Aviator Legend",
+        "cs": "Aviator Legend",
+        "pl": "Aviator Legend"
+      },
+      "desc": {
+        "ar": "نظارة مدور بإطار معدن دهبي وعدسات أخضر داكن.",
+        "en": "Round frame in gold metal with dark green lenses.",
+        "ru": "Оправа «Круглые» из золотой металл с тёмно-зелёные линзами.",
+        "de": "Runde Fassung aus Goldmetall mit dunkelgrün Gläsern.",
+        "cs": "Kulaté obroučka z zlatý kov s tmavě zelené čočkami.",
+        "pl": "Okrągłee oprawy z złoty metal i ciemnozielone soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أخضر داكن",
+          "en": "dark green",
+          "ru": "тёмно-зелёные",
+          "de": "dunkelgrün",
+          "cs": "tmavě zelené",
+          "pl": "ciemnozielone"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/versace-round.png",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#1d4a33",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 269,
+        "eur": 249
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "versace-square",
+      "brand": "versace",
+      "img": "p2-cat-eye",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Icon",
+        "en": "Square Icon",
+        "ru": "Square Icon",
+        "de": "Square Icon",
+        "cs": "Square Icon",
+        "pl": "Square Icon"
+      },
+      "desc": {
+        "ar": "نظارة مربع بإطار أسيتات داكن وعدسات أزرق داكن.",
+        "en": "Square frame in dark acetate with deep blue lenses.",
+        "ru": "Оправа «Квадратные» из тёмный ацетат с тёмно-синие линзами.",
+        "de": "Eckige Fassung aus dunkles Acetat mit dunkelblau Gläsern.",
+        "cs": "Hranaté obroučka z tmavý acetát s tmavě modré čočkami.",
+        "pl": "Kwadratowee oprawy z ciemny acetat i ciemnoniebieskie soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات داكن",
+          "en": "dark acetate",
+          "ru": "тёмный ацетат",
+          "de": "dunkles Acetat",
+          "cs": "tmavý acetát",
+          "pl": "ciemny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أزرق داكن",
+          "en": "deep blue",
+          "ru": "тёмно-синие",
+          "de": "dunkelblau",
+          "cs": "tmavě modré",
+          "pl": "ciemnoniebieskie"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/versace-square.png",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#2b3a4a",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 279,
+        "eur": 258
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "versace-cat-eye",
+      "brand": "versace",
+      "img": "p3-aviator",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-Eye Muse",
+        "en": "Cat-Eye Muse",
+        "ru": "Cat-Eye Muse",
+        "de": "Cat-Eye Muse",
+        "cs": "Cat-Eye Muse",
+        "pl": "Cat-Eye Muse"
+      },
+      "desc": {
+        "ar": "نظارة كات آي بإطار أسيتات عنابي وعدسات عنابي.",
+        "en": "Cat-eye frame in burgundy acetate with burgundy lenses.",
+        "ru": "Оправа ««Кошачий глаз»» из бордовый ацетат с бордовые линзами.",
+        "de": "Cat-Eyee Fassung aus burgunder Acetat mit burgund Gläsern.",
+        "cs": "Kočičí obroučka z bordó acetát s bordó čočkami.",
+        "pl": "Kociee oprawy z bordowy acetat i bordowe soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات عنابي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunder Acetat",
+          "cs": "bordó acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "عنابي",
+          "en": "burgundy",
+          "ru": "бордовые",
+          "de": "burgund",
+          "cs": "bordó",
+          "pl": "bordowe"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/versace-cat-eye.png",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a2a",
+        "lensColor": "#3a2226",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 289,
+        "eur": 267
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "carrera-round",
+      "brand": "carrera",
+      "img": "p1-round-gold",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Aviator Legend",
+        "en": "Aviator Legend",
+        "ru": "Aviator Legend",
+        "de": "Aviator Legend",
+        "cs": "Aviator Legend",
+        "pl": "Aviator Legend"
+      },
+      "desc": {
+        "ar": "نظارة مدور بإطار معدن دهبي وعدسات أخضر داكن.",
+        "en": "Round frame in gold metal with dark green lenses.",
+        "ru": "Оправа «Круглые» из золотой металл с тёмно-зелёные линзами.",
+        "de": "Runde Fassung aus Goldmetall mit dunkelgrün Gläsern.",
+        "cs": "Kulaté obroučka z zlatý kov s tmavě zelené čočkami.",
+        "pl": "Okrągłee oprawy z złoty metal i ciemnozielone soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أخضر داكن",
+          "en": "dark green",
+          "ru": "тёмно-зелёные",
+          "de": "dunkelgrün",
+          "cs": "tmavě zelené",
+          "pl": "ciemnozielone"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/carrera-round.png",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#1d4a33",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 139,
+        "eur": 129
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "carrera-square",
+      "brand": "carrera",
+      "img": "p2-cat-eye",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Icon",
+        "en": "Square Icon",
+        "ru": "Square Icon",
+        "de": "Square Icon",
+        "cs": "Square Icon",
+        "pl": "Square Icon"
+      },
+      "desc": {
+        "ar": "نظارة مربع بإطار أسيتات داكن وعدسات أزرق داكن.",
+        "en": "Square frame in dark acetate with deep blue lenses.",
+        "ru": "Оправа «Квадратные» из тёмный ацетат с тёмно-синие линзами.",
+        "de": "Eckige Fassung aus dunkles Acetat mit dunkelblau Gläsern.",
+        "cs": "Hranaté obroučka z tmavý acetát s tmavě modré čočkami.",
+        "pl": "Kwadratowee oprawy z ciemny acetat i ciemnoniebieskie soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات داكن",
+          "en": "dark acetate",
+          "ru": "тёмный ацетат",
+          "de": "dunkles Acetat",
+          "cs": "tmavý acetát",
+          "pl": "ciemny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أزرق داكن",
+          "en": "deep blue",
+          "ru": "тёмно-синие",
+          "de": "dunkelblau",
+          "cs": "tmavě modré",
+          "pl": "ciemnoniebieskie"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/carrera-square.png",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#2b3a4a",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 149,
+        "eur": 138
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "carrera-cat-eye",
+      "brand": "carrera",
+      "img": "p3-aviator",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-Eye Muse",
+        "en": "Cat-Eye Muse",
+        "ru": "Cat-Eye Muse",
+        "de": "Cat-Eye Muse",
+        "cs": "Cat-Eye Muse",
+        "pl": "Cat-Eye Muse"
+      },
+      "desc": {
+        "ar": "نظارة كات آي بإطار أسيتات عنابي وعدسات عنابي.",
+        "en": "Cat-eye frame in burgundy acetate with burgundy lenses.",
+        "ru": "Оправа ««Кошачий глаз»» из бордовый ацетат с бордовые линзами.",
+        "de": "Cat-Eyee Fassung aus burgunder Acetat mit burgund Gläsern.",
+        "cs": "Kočičí obroučka z bordó acetát s bordó čočkami.",
+        "pl": "Kociee oprawy z bordowy acetat i bordowe soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات عنابي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunder Acetat",
+          "cs": "bordó acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "عنابي",
+          "en": "burgundy",
+          "ru": "бордовые",
+          "de": "burgund",
+          "cs": "bordó",
+          "pl": "bordowe"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/carrera-cat-eye.png",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a2a",
+        "lensColor": "#3a2226",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 159,
+        "eur": 147
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "police-round",
+      "brand": "police",
+      "img": "p1-round-gold",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Aviator Legend",
+        "en": "Aviator Legend",
+        "ru": "Aviator Legend",
+        "de": "Aviator Legend",
+        "cs": "Aviator Legend",
+        "pl": "Aviator Legend"
+      },
+      "desc": {
+        "ar": "نظارة مدور بإطار معدن دهبي وعدسات أخضر داكن.",
+        "en": "Round frame in gold metal with dark green lenses.",
+        "ru": "Оправа «Круглые» из золотой металл с тёмно-зелёные линзами.",
+        "de": "Runde Fassung aus Goldmetall mit dunkelgrün Gläsern.",
+        "cs": "Kulaté obroučka z zlatý kov s tmavě zelené čočkami.",
+        "pl": "Okrągłee oprawy z złoty metal i ciemnozielone soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أخضر داكن",
+          "en": "dark green",
+          "ru": "тёмно-зелёные",
+          "de": "dunkelgrün",
+          "cs": "tmavě zelené",
+          "pl": "ciemnozielone"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/police-round.png",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#1d4a33",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 119,
+        "eur": 109
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "police-square",
+      "brand": "police",
+      "img": "p2-cat-eye",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Icon",
+        "en": "Square Icon",
+        "ru": "Square Icon",
+        "de": "Square Icon",
+        "cs": "Square Icon",
+        "pl": "Square Icon"
+      },
+      "desc": {
+        "ar": "نظارة مربع بإطار أسيتات داكن وعدسات أزرق داكن.",
+        "en": "Square frame in dark acetate with deep blue lenses.",
+        "ru": "Оправа «Квадратные» из тёмный ацетат с тёмно-синие линзами.",
+        "de": "Eckige Fassung aus dunkles Acetat mit dunkelblau Gläsern.",
+        "cs": "Hranaté obroučka z tmavý acetát s tmavě modré čočkami.",
+        "pl": "Kwadratowee oprawy z ciemny acetat i ciemnoniebieskie soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات داكن",
+          "en": "dark acetate",
+          "ru": "тёмный ацетат",
+          "de": "dunkles Acetat",
+          "cs": "tmavý acetát",
+          "pl": "ciemny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أزرق داكن",
+          "en": "deep blue",
+          "ru": "тёмно-синие",
+          "de": "dunkelblau",
+          "cs": "tmavě modré",
+          "pl": "ciemnoniebieskie"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/police-square.png",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#2b3a4a",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 129,
+        "eur": 118
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "police-cat-eye",
+      "brand": "police",
+      "img": "p3-aviator",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-Eye Muse",
+        "en": "Cat-Eye Muse",
+        "ru": "Cat-Eye Muse",
+        "de": "Cat-Eye Muse",
+        "cs": "Cat-Eye Muse",
+        "pl": "Cat-Eye Muse"
+      },
+      "desc": {
+        "ar": "نظارة كات آي بإطار أسيتات عنابي وعدسات عنابي.",
+        "en": "Cat-eye frame in burgundy acetate with burgundy lenses.",
+        "ru": "Оправа ««Кошачий глаз»» из бордовый ацетат с бордовые линзами.",
+        "de": "Cat-Eyee Fassung aus burgunder Acetat mit burgund Gläsern.",
+        "cs": "Kočičí obroučka z bordó acetát s bordó čočkami.",
+        "pl": "Kociee oprawy z bordowy acetat i bordowe soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات عنابي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunder Acetat",
+          "cs": "bordó acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "عنابي",
+          "en": "burgundy",
+          "ru": "бордовые",
+          "de": "burgund",
+          "cs": "bordó",
+          "pl": "bordowe"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/police-cat-eye.png",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a2a",
+        "lensColor": "#3a2226",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 139,
+        "eur": 127
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "tom-ford-round",
+      "brand": "tom-ford",
+      "img": "p1-round-gold",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Aviator Legend",
+        "en": "Aviator Legend",
+        "ru": "Aviator Legend",
+        "de": "Aviator Legend",
+        "cs": "Aviator Legend",
+        "pl": "Aviator Legend"
+      },
+      "desc": {
+        "ar": "نظارة مدور بإطار معدن دهبي وعدسات أخضر داكن.",
+        "en": "Round frame in gold metal with dark green lenses.",
+        "ru": "Оправа «Круглые» из золотой металл с тёмно-зелёные линзами.",
+        "de": "Runde Fassung aus Goldmetall mit dunkelgrün Gläsern.",
+        "cs": "Kulaté obroučka z zlatý kov s tmavě zelené čočkami.",
+        "pl": "Okrągłee oprawy z złoty metal i ciemnozielone soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أخضر داكن",
+          "en": "dark green",
+          "ru": "тёмно-зелёные",
+          "de": "dunkelgrün",
+          "cs": "tmavě zelené",
+          "pl": "ciemnozielone"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/tom-ford-round.png",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#1d4a33",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 299,
+        "eur": 279
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "tom-ford-square",
+      "brand": "tom-ford",
+      "img": "p2-cat-eye",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Icon",
+        "en": "Square Icon",
+        "ru": "Square Icon",
+        "de": "Square Icon",
+        "cs": "Square Icon",
+        "pl": "Square Icon"
+      },
+      "desc": {
+        "ar": "نظارة مربع بإطار أسيتات داكن وعدسات أزرق داكن.",
+        "en": "Square frame in dark acetate with deep blue lenses.",
+        "ru": "Оправа «Квадратные» из тёмный ацетат с тёмно-синие линзами.",
+        "de": "Eckige Fassung aus dunkles Acetat mit dunkelblau Gläsern.",
+        "cs": "Hranaté obroučka z tmavý acetát s tmavě modré čočkami.",
+        "pl": "Kwadratowee oprawy z ciemny acetat i ciemnoniebieskie soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات داكن",
+          "en": "dark acetate",
+          "ru": "тёмный ацетат",
+          "de": "dunkles Acetat",
+          "cs": "tmavý acetát",
+          "pl": "ciemny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أزرق داكن",
+          "en": "deep blue",
+          "ru": "тёмно-синие",
+          "de": "dunkelblau",
+          "cs": "tmavě modré",
+          "pl": "ciemnoniebieskie"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/tom-ford-square.png",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#2b3a4a",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 309,
+        "eur": 288
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "tom-ford-cat-eye",
+      "brand": "tom-ford",
+      "img": "p3-aviator",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-Eye Muse",
+        "en": "Cat-Eye Muse",
+        "ru": "Cat-Eye Muse",
+        "de": "Cat-Eye Muse",
+        "cs": "Cat-Eye Muse",
+        "pl": "Cat-Eye Muse"
+      },
+      "desc": {
+        "ar": "نظارة كات آي بإطار أسيتات عنابي وعدسات عنابي.",
+        "en": "Cat-eye frame in burgundy acetate with burgundy lenses.",
+        "ru": "Оправа ««Кошачий глаз»» из бордовый ацетат с бордовые линзами.",
+        "de": "Cat-Eyee Fassung aus burgunder Acetat mit burgund Gläsern.",
+        "cs": "Kočičí obroučka z bordó acetát s bordó čočkami.",
+        "pl": "Kociee oprawy z bordowy acetat i bordowe soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات عنابي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunder Acetat",
+          "cs": "bordó acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "عنابي",
+          "en": "burgundy",
+          "ru": "бордовые",
+          "de": "burgund",
+          "cs": "bordó",
+          "pl": "bordowe"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/tom-ford-cat-eye.png",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a2a",
+        "lensColor": "#3a2226",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 319,
+        "eur": 297
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "emporio-armani-round",
+      "brand": "emporio-armani",
+      "img": "p1-round-gold",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Aviator Legend",
+        "en": "Aviator Legend",
+        "ru": "Aviator Legend",
+        "de": "Aviator Legend",
+        "cs": "Aviator Legend",
+        "pl": "Aviator Legend"
+      },
+      "desc": {
+        "ar": "نظارة مدور بإطار معدن دهبي وعدسات أخضر داكن.",
+        "en": "Round frame in gold metal with dark green lenses.",
+        "ru": "Оправа «Круглые» из золотой металл с тёмно-зелёные линзами.",
+        "de": "Runde Fassung aus Goldmetall mit dunkelgrün Gläsern.",
+        "cs": "Kulaté obroučka z zlatý kov s tmavě zelené čočkami.",
+        "pl": "Okrągłee oprawy z złoty metal i ciemnozielone soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أخضر داكن",
+          "en": "dark green",
+          "ru": "тёмно-зелёные",
+          "de": "dunkelgrün",
+          "cs": "tmavě zelené",
+          "pl": "ciemnozielone"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/emporio-armani-round.png",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#1d4a33",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 149,
+        "eur": 139
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "emporio-armani-square",
+      "brand": "emporio-armani",
+      "img": "p2-cat-eye",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Icon",
+        "en": "Square Icon",
+        "ru": "Square Icon",
+        "de": "Square Icon",
+        "cs": "Square Icon",
+        "pl": "Square Icon"
+      },
+      "desc": {
+        "ar": "نظارة مربع بإطار أسيتات داكن وعدسات أزرق داكن.",
+        "en": "Square frame in dark acetate with deep blue lenses.",
+        "ru": "Оправа «Квадратные» из тёмный ацетат с тёмно-синие линзами.",
+        "de": "Eckige Fassung aus dunkles Acetat mit dunkelblau Gläsern.",
+        "cs": "Hranaté obroučka z tmavý acetát s tmavě modré čočkami.",
+        "pl": "Kwadratowee oprawy z ciemny acetat i ciemnoniebieskie soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات داكن",
+          "en": "dark acetate",
+          "ru": "тёмный ацетат",
+          "de": "dunkles Acetat",
+          "cs": "tmavý acetát",
+          "pl": "ciemny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أزرق داكن",
+          "en": "deep blue",
+          "ru": "тёмно-синие",
+          "de": "dunkelblau",
+          "cs": "tmavě modré",
+          "pl": "ciemnoniebieskie"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/emporio-armani-square.png",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#2b3a4a",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 159,
+        "eur": 148
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "emporio-armani-cat-eye",
+      "brand": "emporio-armani",
+      "img": "p3-aviator",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-Eye Muse",
+        "en": "Cat-Eye Muse",
+        "ru": "Cat-Eye Muse",
+        "de": "Cat-Eye Muse",
+        "cs": "Cat-Eye Muse",
+        "pl": "Cat-Eye Muse"
+      },
+      "desc": {
+        "ar": "نظارة كات آي بإطار أسيتات عنابي وعدسات عنابي.",
+        "en": "Cat-eye frame in burgundy acetate with burgundy lenses.",
+        "ru": "Оправа ««Кошачий глаз»» из бордовый ацетат с бордовые линзами.",
+        "de": "Cat-Eyee Fassung aus burgunder Acetat mit burgund Gläsern.",
+        "cs": "Kočičí obroučka z bordó acetát s bordó čočkami.",
+        "pl": "Kociee oprawy z bordowy acetat i bordowe soczewkami."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات عنابي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunder Acetat",
+          "cs": "bordó acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "عنابي",
+          "en": "burgundy",
+          "ru": "бордовые",
+          "de": "burgund",
+          "cs": "bordó",
+          "pl": "bordowe"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-20-145",
+          "en": "52-20-145",
+          "ru": "52-20-145",
+          "de": "52-20-145",
+          "cs": "52-20-145",
+          "pl": "52-20-145"
+        }
+      },
+      "tryon": "/tryon/emporio-armani-cat-eye.png",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a2a",
+        "lensColor": "#3a2226",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 169,
+        "eur": 157
+      },
+      "model": {
+        "kind": "procedural"
+      }
     }
   ]
 }
