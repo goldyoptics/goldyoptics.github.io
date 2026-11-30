@@ -1,5 +1,5 @@
 /* Goldy Optics service worker — offline shell + installable PWA. */
-const CACHE = 'goldy-optics-v3';
+const CACHE = 'goldy-optics-v4';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -42,17 +42,20 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Assets: cache first, then network (and remember it).
+    // Assets: serve the cached copy at once, then refresh it in the background,
+    // so a replaced photo or drawing reaches the phone on the next visit instead
+    // of being pinned forever by a stable file name.
     event.respondWith((async () => {
         const cache = await caches.open(CACHE);
         const hit = await cache.match(req);
-        if (hit) return hit;
-        try {
-            const fresh = await fetch(req);
+        const network = fetch(req).then((fresh) => {
             if (fresh && fresh.status === 200 && fresh.type === 'basic') cache.put(req, fresh.clone()).catch(() => {});
             return fresh;
-        } catch {
-            return hit || Response.error();
+        }).catch(() => null);
+        if (hit) {
+            event.waitUntil(network);
+            return hit;
         }
+        return (await network) || Response.error();
     })());
 });
