@@ -1,8 +1,8 @@
 {
   "_comment": "PLACEHOLDER CONTENT — DEMO ONLY. Store identity, contact details and services. Single source for everything the admin panel's settings screen edits. whatsapp must be international format without + (used in wa.me links). mapsUrl: replace with the store's real Google Maps pin.",
   "storeName": "Goldy Optics",
-  "whatsapp": "201002621614",
-  "phone": "+20 10 02621614",
+  "whatsapp": "201000000000",
+  "phone": "+20 100 000 0000",
   "address": {
     "ar": "طريق شيراتون، الغردقة، البحر الأحمر",
     "en": "Sheraton Road, Hurghada, Red Sea",
@@ -12,12 +12,12 @@
     "pl": "Sheraton Road, Hurghada, Morze Czerwone"
   },
   "hours": {
-    "ar": "مفتوح 24 ساعة، طول الأسبوع",
-    "en": "Open 24 hours, every day",
-    "ru": "Открыто круглосуточно, каждый день",
-    "de": "Rund um die Uhr geöffnet, jeden Tag",
-    "cs": "Otevřeno 24 hodin denně",
-    "pl": "Otwarte 24 godziny, codziennie"
+    "ar": "يوميًا من 10 صباحًا حتى 11 مساءً",
+    "en": "يوميًا من 10 صباحًا حتى 11 مساءً",
+    "ru": "يوميًا من 10 صباحًا حتى 11 مساءً",
+    "de": "يوميًا من 10 صباحًا حتى 11 مساءً",
+    "cs": "يوميًا من 10 صباحًا حتى 11 مساءً",
+    "pl": "يوميًا من 10 صباحًا حتى 11 مساءً"
   },
   "mapsUrl": "https://www.google.com/maps/search/Sheraton+Road+Hurghada",
   "services": [
@@ -126,67 +126,49 @@
         "pl": "Soczewki korekcyjne"
       },
       "desc": {
-        "ar": "كل أنواع العدسات الطبية بمقاسك، تُقص وتُركب في المحل.",
-        "en": "Every kind of prescription lens, cut and fitted in store.",
-        "ru": "Все виды линз по вашему рецепту, с обработкой в магазине.",
-        "de": "Alle Glasarten nach Ihren Werten, im Laden geschliffen.",
-        "cs": "Všechny druhy čoček na míru, broušené v obchodě.",
-        "pl": "Wszystkie soczewki na receptę, szlifowane na miejscu."
+        "ar": "تركيب عدسات طبية في أي إطار تختاره.",
+        "en": "Prescription lenses fitted into any frame you choose.",
+        "ru": "Изготовление линз по рецепту в любую выбранную оправу.",
+        "de": "Ihre Sehstärke in jedem Gestell Ihrer Wahl.",
+        "cs": "Dioptrické čočky zabudované do jakékoli obroučky dle výběru.",
+        "pl": "Soczewki korekcyjne montowane w dowolnej wybranej oprawie."
       },
       "id": "prescription-lenses",
       "items": [
         {
           "name": {
-            "ar": "عدسة نظر واحدة",
+            "ar": "أحادية البؤرة",
             "en": "Single vision",
             "ru": "Однофокальные",
-            "de": "Einstärken",
+            "de": "Einstärkengläser",
             "cs": "Jednoohniskové",
             "pl": "Jednoogniskowe"
           },
           "desc": {
-            "ar": "قياس واحد لكل مسافة، للقراءة أو للقيادة.",
-            "en": "One prescription for one distance, for reading or driving.",
-            "ru": "Один рецепт на одну дистанцию: для чтения или вождения.",
-            "de": "Eine Stärke für eine Entfernung, zum Lesen oder Fahren.",
-            "cs": "Jedna dioptrie na jednu vzdálenost, na čtení nebo řízení.",
-            "pl": "Jedna moc na jedną odległość, do czytania lub jazdy."
+            "ar": "بؤرة واحدة للقراءة أو للرؤية البعيدة.",
+            "en": "One focus for reading or for distance.",
+            "ru": "Один фокус — для чтения или для дали.",
+            "de": "Ein Brennpunkt — zum Lesen oder für die Ferne.",
+            "cs": "Jedno ohnisko — na čtení nebo na dálku.",
+            "pl": "Jedno ognisko — do czytania lub do dali."
           }
         },
         {
           "name": {
-            "ar": "ثنائية البؤرة",
-            "en": "Bifocal",
-            "ru": "Бифокальные",
-            "de": "Bifokal",
-            "cs": "Bifokální",
-            "pl": "Dwuogniskowe"
-          },
-          "desc": {
-            "ar": "خطان في عدسة واحدة: بعيد وقريب.",
-            "en": "Two zones in one lens: distance and near.",
-            "ru": "Две зоны в одной линзе: даль и близь.",
-            "de": "Zwei Zonen in einer Linse: Fern und Nah.",
-            "cs": "Dvě zóny v jedné čočce: dálka a blízko.",
-            "pl": "Dwie strefy w jednej soczewce: dal i blisko."
-          }
-        },
-        {
-          "name": {
-            "ar": "متعددة البؤرة (بروجريسيف)",
-            "en": "Progressive (multifocal)",
+            "ar": "متعددة البؤرة",
+            "en": "Progressive",
             "ru": "Прогрессивные",
             "de": "Gleitsicht",
             "cs": "Progresivní",
             "pl": "Progresywne"
           },
           "desc": {
-            "ar": "انتقال سلس بين القريب والبعيد بدون خط فاصل.",
-            "en": "Smooth focus from near to far with no visible line.",
-            "ru": "Плавный переход от близи к дали без видимой линии.",
-            "de": "Fließender Übergang von Nah zu Fern ohne sichtbare Linie.",
-            "cs": "Plynulý přechod od blízka do dálky bez viditelné linie.",
-            "pl": "Płynne przejście od bliży do dali bez widocznej linii."
+            "ar": "ثلاث درجات في عدسة واحدة بدون خط فاصل.",
+            "en": "Three zones in one lens, with no visible line.",
+            "ru": "Три зоны в одной линзе, без видимой линии.",
+            "de": "Drei Zonen in einem Glas, ohne sichtbare Linie.",
+            "cs": "Tři zóny v jedné čočce, bez viditelné linie.",
+            "pl": "Trzy strefy w jednej soczewce, bez widocznej linii."
           }
         },
         {
@@ -194,107 +176,53 @@
             "ar": "فلتر الضوء الأزرق",
             "en": "Blue-light filter",
             "ru": "Фильтр синего света",
-            "de": "Blaulichtfilter",
+            "de": "Blaufilter",
             "cs": "Filtr modrého světla",
             "pl": "Filtr niebieskiego światła"
           },
           "desc": {
-            "ar": "تقلل الضوء الأزرق من الشاشات وتريح العين.",
-            "en": "Cuts blue light from screens and eases tired eyes.",
-            "ru": "Снижает синий свет экранов и усталость глаз.",
-            "de": "Reduziert Blaulicht von Bildschirmen und entlastet die Augen.",
-            "cs": "Omezuje modré světlo z obrazovek a šetří oči.",
-            "pl": "Ogranicza niebieskie światło ekranów i męczy oczy mniej."
+            "ar": "تقلل الضوء الأزرق من الشاشات والموبايل.",
+            "en": "Cuts the blue light from screens and phones.",
+            "ru": "Снижает синий свет от экранов и телефонов.",
+            "de": "Reduziert blaues Licht von Bildschirmen und Handys.",
+            "cs": "Snižuje modré světlo z obrazovek a telefonů.",
+            "pl": "Ogranicza niebieskie światło z ekranów i telefonów."
           }
         },
         {
           "name": {
-            "ar": "فوتوكروميك متغيرة اللون",
+            "ar": "متغيرة اللون",
             "en": "Photochromic",
             "ru": "Фотохромные",
-            "de": "Photochrom",
-            "cs": "Fotochromové",
+            "de": "Selbsttönend",
+            "cs": "Fotochromní",
             "pl": "Fotochromowe"
           },
           "desc": {
             "ar": "تغمق في الشمس وترجع شفافة في البيت.",
-            "en": "Darkens in the sun, clear again indoors.",
-            "ru": "Темнеют на солнце и снова прозрачны в помещении.",
-            "de": "Dunkel in der Sonne, wieder klar im Haus.",
-            "cs": "Tmavnou na slunci a uvnitř jsou zase čiré.",
-            "pl": "Ciemnieją w słońcu, w pomieszczeniu znów są jasne."
+            "en": "Darkens in the sun, clears again indoors.",
+            "ru": "Темнеют на солнце и светлеют в помещении.",
+            "de": "Dunkeln in der Sonne und klaren drinnen auf.",
+            "cs": "Ztmavnou na slunci a uvnitř vyblednou.",
+            "pl": "Ciemnieją w słońcu i jaśnieją w pomieszczeniu."
           }
         },
         {
           "name": {
-            "ar": "مستقطبة (بولارايزد)",
-            "en": "Polarized",
-            "ru": "Поляризационные",
-            "de": "Polarisierend",
-            "cs": "Polarizační",
-            "pl": "Polaryzacyjne"
-          },
-          "desc": {
-            "ar": "تشيل الوهج من البحر والرصيف.",
-            "en": "Cuts glare from the sea and the pavement.",
-            "ru": "Убирают блики от моря и асфальта.",
-            "de": "Nimmt Blendung von Meer und Straße.",
-            "cs": "Odstraňují odlesky z moře i dlažby.",
-            "pl": "Usuwają odblaski od morza i chodnika."
-          }
-        },
-        {
-          "name": {
-            "ar": "عالية الانكسار رفيعة",
+            "ar": "عدسات رفيعة",
             "en": "High-index thin",
-            "ru": "Тонкие с высоким показателем",
-            "de": "Hochbrechend dünn",
-            "cs": "Vysoceindexové tenké",
-            "pl": "Wysokoindeksowe cienkie"
+            "ru": "Тонкие High-Index",
+            "de": "High-Index dünn",
+            "cs": "Tenké high-index",
+            "pl": "Cienkie high-index"
           },
           "desc": {
-            "ar": "نفس المقاس بسمك أقل، مناسبة للمقاسات العالية.",
-            "en": "Same prescription in a thinner lens, good for strong prescriptions.",
-            "ru": "Тот же рецепт, но тоньше, для сильных диоптрий.",
-            "de": "Gleiche Werte, dünner, gut bei starken Stärken.",
-            "cs": "Stejné dioptrie v tenčí čočce, vhodné pro silné hodnoty.",
-            "pl": "Ta sama moc w cieńszej soczewce, dobra przy dużych mocach."
-          }
-        },
-        {
-          "name": {
-            "ar": "توريك للاستجماتيزم",
-            "en": "Toric (astigmatism)",
-            "ru": "Торические (астигматизм)",
-            "de": "Torisch (Astigmatismus)",
-            "cs": "Torické (astigmatismus)",
-            "pl": "Toryczne (astygmatyzm)"
-          },
-          "desc": {
-            "ar": "تصحيح الاستجماتيزم بدقة، للعين الأسطوانية.",
-            "en": "Corrects astigmatism precisely.",
-            "ru": "Точно корректируют астигматизм.",
-            "de": "Korrigiert Astigmatismus genau.",
-            "cs": "Přesně korigují astigmatismus.",
-            "pl": "Dokładnie korygują astygmatyzm."
-          }
-        },
-        {
-          "name": {
-            "ar": "طبقة مضادة للانعكاس",
-            "en": "Anti-reflective coating",
-            "ru": "Антибликовое покрытие",
-            "de": "Entspiegelung",
-            "cs": "Antireflexní vrstva",
-            "pl": "Powłoka antyrefleksyjna"
-          },
-          "desc": {
-            "ar": "طبقة تقلل الانعكاس على العدسة، خصوصًا بالليل.",
-            "en": "A coating that cuts reflections on the lens, especially at night.",
-            "ru": "Покрытие снижает отражения, особенно ночью.",
-            "de": "Beschichtung gegen Reflexe, besonders nachts.",
-            "cs": "Vrstva omezující odlesky, hlavně v noci.",
-            "pl": "Powłoka ograniczająca odbicia, zwłaszcza nocą."
+            "ar": "رفيعة وخفيفة للدرجات العالية.",
+            "en": "Thin, light lenses for strong prescriptions.",
+            "ru": "Тонкие и лёгкие линзы для высоких диоптрий.",
+            "de": "Dünne, leichte Gläser für starke Werte.",
+            "cs": "Tenké a lehké čočky pro vysoké dioptrie.",
+            "pl": "Cienkie i lekkie soczewki przy wysokich mocach."
           }
         }
       ]
@@ -310,12 +238,12 @@
         "pl": "Okulary przeciwsłoneczne"
       },
       "desc": {
-        "ar": "تشكيلة نظارات شمس بحماية UV كاملة، خفيفة ومريحة طول اليوم.",
-        "en": "Full UV-protection sunglasses, light and comfortable all day.",
-        "ru": "Солнцезащитные очки с полной UV-защитой, лёгкие и удобные на весь день.",
-        "de": "Sonnenbrillen mit vollem UV-Schutz, leicht und bequem den ganzen Tag.",
-        "cs": "Sluneční brýle s plnou UV ochranou, lehké a pohodlné celý den.",
-        "pl": "Okulary przeciwsłoneczne z pełną ochroną UV, lekkie i wygodne na cały dzień."
+        "ar": "تشكيلة نظارات شمس بحماية UV كاملة، مناسبة لشمس الغردقة.",
+        "en": "Full UV-protection sunglasses, made for Hurghada sun.",
+        "ru": "Очки с полной UV-защитой, идеальные для солнца Хургады.",
+        "de": "Sonnenbrillen mit vollem UV-Schutz für die Sonne Hurghadas.",
+        "cs": "Brýle s plnou UV ochranou, stvořené pro hurghadské slunce.",
+        "pl": "Okulary z pełną ochroną UV, stworzone na słońce Hurghady."
       },
       "id": "sunglasses",
       "items": [
@@ -506,94 +434,57 @@
       ]
     }
   ],
-  "owner": {
-    "ar": "محمد ابوالدهب",
-    "en": "Mohamed Abu El-Dahab",
-    "ru": "Мохамед Абу Эль-Дахаб",
-    "de": "Mohamed Abu El-Dahab",
-    "cs": "Mohamed Abu El-Dahab",
-    "pl": "Mohamed Abu El-Dahab"
-  },
+  "owner": {},
   "brands": [
     {
       "id": "ray-ban",
       "name": "Ray-Ban",
-      "order": 1,
-      "bg": "#111111",
-      "fg": "#ffffff",
-      "style": "wide"
+      "order": 0
     },
     {
       "id": "oakley",
       "name": "Oakley",
-      "order": 2,
-      "bg": "#0a0a0a",
-      "fg": "#ffffff",
-      "style": "bold"
+      "order": 1
     },
     {
       "id": "persol",
       "name": "Persol",
-      "order": 3,
-      "bg": "#3b2a1c",
-      "fg": "#f2e7d5",
-      "style": "serif"
+      "order": 2
     },
     {
       "id": "prada",
       "name": "Prada",
-      "order": 4,
-      "bg": "#101010",
-      "fg": "#f5f5f5",
-      "style": "wide"
+      "order": 3
     },
     {
       "id": "gucci",
       "name": "Gucci",
-      "order": 5,
-      "bg": "#0b3d2c",
-      "fg": "#f0e6cf",
-      "style": "serif"
+      "order": 4
     },
     {
       "id": "versace",
       "name": "Versace",
-      "order": 6,
-      "bg": "#0a0a0a",
-      "fg": "#d4af37",
-      "style": "serif"
+      "order": 5
     },
     {
       "id": "carrera",
       "name": "Carrera",
-      "order": 7,
-      "bg": "#121212",
-      "fg": "#ffffff",
-      "style": "bold"
+      "order": 6
     },
     {
       "id": "police",
       "name": "Police",
-      "order": 8,
-      "bg": "#0d1b2a",
-      "fg": "#ffffff",
-      "style": "bold"
+      "order": 7
     },
     {
       "id": "tom-ford",
       "name": "Tom Ford",
-      "order": 9,
-      "bg": "#141414",
-      "fg": "#efe6d8",
-      "style": "wide"
+      "order": 8
     },
     {
       "id": "emporio-armani",
       "name": "Emporio Armani",
-      "order": 10,
-      "bg": "#151515",
-      "fg": "#f2f2f2",
-      "style": "sans"
+      "order": 9
     }
   ],
   "branches": [
