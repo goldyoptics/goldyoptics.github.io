@@ -590,6 +590,7 @@ html[lang='ar'] .seab-owner { letter-spacing: 0; }
 /* ---------- Light / dark theme ---------- */
 html[data-theme='dark'] { background: #0b1214; }
 html[data-theme='dark'] body { background: #0b1214; }
+html[data-theme='dark'] .seab-root,
 [data-theme='dark'].seab-root { background: #0b1214; color: #e8efec; }
 [data-theme='dark'] .seab-langs { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
 [data-theme='dark'] .seab-lang { color: #dbe8e5; }
