@@ -116,7 +116,7 @@ function lensMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
         metalness: look.mirror ? 0.92 : 0.0,
         roughness: look.mirror ? 0.06 : 0.03,
         transparent: true,
-        opacity: look.mirror ? 0.62 : 0.4,
+        opacity: look.mirror ? 0.66 : 0.5,
         envMapIntensity: 2.4,
         clearcoat: 1,
         clearcoatRoughness: 0.03,
@@ -133,7 +133,7 @@ export function buildGlasses(look: GlassesLook, opts: { temples?: boolean } = {}
     const lensMat = lensMaterial(look);
     const padMat = new THREE.MeshPhysicalMaterial({ color: '#e9e6df', roughness: 0.65, metalness: 0, clearcoat: 0.2 });
     const acetate = look.finish === 'acetate';
-    const rimThickness = acetate ? 0.22 : 0.12;
+    const rimThickness = acetate ? 0.17 : 0.07;
     const depth = acetate ? 0.26 : 0.16;
 
     const outer = outline(look.shape, 1);
@@ -168,19 +168,19 @@ export function buildGlasses(look: GlassesLook, opts: { temples?: boolean } = {}
         lensGeo.computeVertexNormals();
         lensGroup.add(new THREE.Mesh(lensGeo, lensMat));
 
-        // Nose pad + arm.
-        const pad = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), padMat);
-        pad.scale.set(0.7, 1.05, 0.55);
-        pad.position.set(side * -0.02, -0.34, 0.1);
+        // Nose pad + arm, on the inner lower corner of the rim.
+        const pad = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12), padMat);
+        pad.scale.set(0.65, 1.15, 0.5);
+        pad.position.set(side * -(LENS_A - 0.2), -0.42, 0.12);
         lensGroup.add(pad);
         const padArm = new THREE.Mesh(
             new THREE.TubeGeometry(
                 new THREE.CatmullRomCurve3([
-                    new THREE.Vector3(side * 0.5, -0.22, 0.02),
-                    new THREE.Vector3(side * 0.22, -0.32, 0.06),
-                    new THREE.Vector3(side * 0.04, -0.34, 0.09),
+                    new THREE.Vector3(side * -(LENS_A - 0.32), -0.18, 0.02),
+                    new THREE.Vector3(side * -(LENS_A - 0.26), -0.34, 0.07),
+                    new THREE.Vector3(side * -(LENS_A - 0.2), -0.42, 0.11),
                 ]),
-                12, 0.022, 8, false,
+                12, 0.018, 8, false,
             ),
             metal,
         );
