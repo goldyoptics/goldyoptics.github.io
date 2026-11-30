@@ -143,6 +143,90 @@ export const STRINGS: Record<string, L> = {
         ar: 'التفاصيل', en: 'Details', ru: 'Подробнее',
         de: 'Details', cs: 'Podrobnosti', pl: 'Szczegóły',
     },
+    specsTitle: {
+        ar: 'المواصفات', en: 'Specs', ru: 'Характеристики',
+        de: 'Technische Daten', cs: 'Parametry', pl: 'Dane techniczne',
+    },
+    specFrame: {
+        ar: 'الإطار', en: 'Frame', ru: 'Оправа',
+        de: 'Gestell', cs: 'Obroučka', pl: 'Oprawa',
+    },
+    specLens: {
+        ar: 'العدسة', en: 'Lens', ru: 'Линзы',
+        de: 'Gläser', cs: 'Čočky', pl: 'Soczewki',
+    },
+    specTint: {
+        ar: 'لون العدسة', en: 'Lens tint', ru: 'Тонировка',
+        de: 'Tönung', cs: 'Tónování', pl: 'Przyciemnienie',
+    },
+    specUV: {
+        ar: 'الحماية', en: 'Protection', ru: 'Защита',
+        de: 'Schutz', cs: 'Ochrana', pl: 'Ochrona',
+    },
+    specSize: {
+        ar: 'المقاس', en: 'Size', ru: 'Размер',
+        de: 'Größe', cs: 'Velikost', pl: 'Rozmiar',
+    },
+    tryOn: {
+        ar: 'جربها بالكاميرا', en: 'Try on', ru: 'Примерить',
+        de: 'Anprobieren', cs: 'Vyzkoušet', pl: 'Przymierz',
+    },
+    tryOnLoading: {
+        ar: 'جاري تحميل تجربة النظارة…', en: 'Loading try-on…', ru: 'Загрузка примерки…',
+        de: 'Anprobe wird geladen…', cs: 'Načítání zkoušení…', pl: 'Ładowanie przymiarki…',
+    },
+    tryOnHint: {
+        ar: 'قف قدام النور وخلّي وشك في الكادر',
+        en: 'Face the light and keep your face in frame',
+        ru: 'Встаньте к свету и держите лицо в кадре',
+        de: 'Stellen Sie sich ins Licht und halten Sie Ihr Gesicht in den Rahmen',
+        cs: 'Postavte se ke světlu a držte obličej v záběru',
+        pl: 'Stań w świetle i trzymaj twarz w kadrze',
+    },
+    tryOnPrivacy: {
+        ar: 'الكاميرا شغالة على جهازك بس — مفيش صور بتترفع أو بتتخزن.',
+        en: 'The camera runs on your device only — nothing is uploaded or stored.',
+        ru: 'Камера работает только на вашем устройстве — ничего не загружается и не сохраняется.',
+        de: 'Die Kamera läuft nur auf Ihrem Gerät — nichts wird hochgeladen oder gespeichert.',
+        cs: 'Kamera běží jen na vašem zařízení — nic se neodesílá ani neukládá.',
+        pl: 'Kamera działa tylko na Twoim urządzeniu — nic nie jest wysyłane ani zapisywane.',
+    },
+    tryOnDenied: {
+        ar: 'لازم تسمح بالكاميرا عشان تجرب النظارة. من إعدادات المتصفح اسمح بالكاميرا وجرب تاني.',
+        en: 'Camera access is needed to try frames on. Allow the camera in your browser settings and try again.',
+        ru: 'Для примерки нужен доступ к камере. Разрешите камеру в настройках браузера и попробуйте снова.',
+        de: 'Für die Anprobe wird Kamerazugriff benötigt. Erlauben Sie die Kamera in den Browsereinstellungen.',
+        cs: 'Pro zkoušení je potřeba přístup ke kameře. Povolte kameru v nastavení prohlížeče.',
+        pl: 'Do przymiarki potrzebny jest dostęp do kamery. Zezwól na kamerę w ustawieniach przeglądarki.',
+    },
+    tryOnError: {
+        ar: 'تجربة النظارة مش شغالة على المتصفح ده.',
+        en: 'Try-on is not supported in this browser.',
+        ru: 'Примерка не поддерживается в этом браузере.',
+        de: 'Die Anprobe wird in diesem Browser nicht unterstützt.',
+        cs: 'Zkoušení v tomto prohlížeči nefunguje.',
+        pl: 'Przymiarka nie działa w tej przeglądarce.',
+    },
+    tryOnFlip: {
+        ar: 'تبديل الكاميرا', en: 'Flip camera', ru: 'Сменить камеру',
+        de: 'Kamera wechseln', cs: 'Přepnout kameru', pl: 'Przełącz kamerę',
+    },
+    tryOnNoFace: {
+        ar: 'مش لاقيين وش — قرّب من الكاميرا',
+        en: 'No face yet — move closer to the camera',
+        ru: 'Лицо не найдено — подойдите ближе',
+        de: 'Kein Gesicht erkannt — näher an die Kamera',
+        cs: 'Obličej nenalezen — přibližte se',
+        pl: 'Nie wykryto twarzy — podejdź bliżej',
+    },
+    serviceTypes: {
+        ar: 'الأنواع', en: 'Types', ru: 'Виды',
+        de: 'Arten', cs: 'Druhy', pl: 'Rodzaje',
+    },
+    askAboutService: {
+        ar: 'اسأل عن الخدمة', en: 'Ask about this service', ru: 'Спросить об услуге',
+        de: 'Nach dieser Leistung fragen', cs: 'Zeptat se na službu', pl: 'Zapytaj o usługę',
+    },
 };
 
 export function priceLabel(price: number, lang: Lang): string {

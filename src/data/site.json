@@ -23,7 +23,14 @@
   "services": [
     {
       "icon": "◎",
-      "name": { "ar": "فحص نظر", "en": "Eye test", "ru": "Проверка зрения", "de": "Sehtest", "cs": "Vyšetření zraku", "pl": "Badanie wzroku" },
+      "name": {
+        "ar": "فحص نظر",
+        "en": "Eye test",
+        "ru": "Проверка зрения",
+        "de": "Sehtest",
+        "cs": "Vyšetření zraku",
+        "pl": "Badanie wzroku"
+      },
       "desc": {
         "ar": "فحص نظر داخل المحل وتحديث مقاسات عدساتك.",
         "en": "In-store eye test and prescription update.",
@@ -31,11 +38,93 @@
         "de": "Sehtest im Laden und Anpassung Ihrer Werte.",
         "cs": "Vyšetření zraku v obchodě a aktualizace dioptrií.",
         "pl": "Badanie wzroku na miejscu i aktualizacja recepty."
-      }
+      },
+      "id": "eye-test",
+      "items": [
+        {
+          "name": {
+            "ar": "فحص حدة الإبصار",
+            "en": "Vision test",
+            "ru": "Проверка зрения",
+            "de": "Sehtest",
+            "cs": "Vyšetření zraku",
+            "pl": "Badanie wzroku"
+          },
+          "desc": {
+            "ar": "قياس دقيق لقوة الإبصار وتحديد المقاس المناسب لك.",
+            "en": "A careful check of how well you see, and the right correction.",
+            "ru": "Точная проверка зрения и подбор коррекции.",
+            "de": "Genaue Prüfung Ihrer Sehstärke und die passende Korrektur.",
+            "cs": "Pečlivé změření zraku a správná korekce.",
+            "pl": "Dokładne badanie wzroku i dobór korekcji."
+          }
+        },
+        {
+          "name": {
+            "ar": "فحص بالكمبيوتر",
+            "en": "Auto-refraction",
+            "ru": "Авторефрактометрия",
+            "de": "Autorefraktion",
+            "cs": "Autorefrakce",
+            "pl": "Autorefraktometria"
+          },
+          "desc": {
+            "ar": "جهاز كمبيوتر يقيس درجة النظر في دقيقة.",
+            "en": "A computer measures your prescription in about a minute.",
+            "ru": "Компьютер измеряет диоптрии примерно за минуту.",
+            "de": "Ein Computer misst Ihre Werte in etwa einer Minute.",
+            "cs": "Počítač změří dioptrie zhruba za minutu.",
+            "pl": "Komputer mierzy dioptrie w około minutę."
+          }
+        },
+        {
+          "name": {
+            "ar": "قياس ضغط العين",
+            "en": "Eye pressure",
+            "ru": "Глазное давление",
+            "de": "Augendruck",
+            "cs": "Nitrooční tlak",
+            "pl": "Ciśnienie w oku"
+          },
+          "desc": {
+            "ar": "فحص سريع لضغط العين ضمن الفحص الشامل.",
+            "en": "A quick eye-pressure check as part of the full test.",
+            "ru": "Быстрая проверка глазного давления в рамках осмотра.",
+            "de": "Schnelle Augendruckmessung im Rahmen des Sehtests.",
+            "cs": "Rychlé měření nitroočního tlaku v rámci vyšetření.",
+            "pl": "Szybki pomiar ciśnienia w oku w ramach badania."
+          }
+        },
+        {
+          "name": {
+            "ar": "فحص للأطفال",
+            "en": "Children’s test",
+            "ru": "Детская проверка",
+            "de": "Kindersehtest",
+            "cs": "Vyšetření dětí",
+            "pl": "Badanie dzieci"
+          },
+          "desc": {
+            "ar": "فحص مبسط ومريح للأطفال من سن 5 سنوات.",
+            "en": "A simple, gentle test for children from 5 years old.",
+            "ru": "Простая и спокойная проверка для детей с 5 лет.",
+            "de": "Ein einfacher, ruhiger Test für Kinder ab 5 Jahren.",
+            "cs": "Jednoduché a klidné vyšetření pro děti od 5 let.",
+            "pl": "Proste i spokojne badanie dla dzieci od 5 lat."
+          }
+        }
+      ]
     },
     {
       "icon": "◐",
-      "name": { "ar": "عدسات طبية", "en": "Prescription lenses", "ru": "Диоптрийные линзы", "de": "Gläser mit Sehstärke", "cs": "Dioptrické čočky", "pl": "Soczewki korekcyjne" },
+      "name": {
+        "ar": "عدسات طبية",
+        "en": "Prescription lenses",
+        "ru": "Диоптрийные линзы",
+        "de": "Gläser mit Sehstärke",
+        "cs": "Dioptrické čočky",
+        "pl": "Soczewki korekcyjne"
+      },
       "desc": {
         "ar": "تركيب عدسات طبية في أي إطار تختاره.",
         "en": "Prescription lenses fitted into any frame you choose.",
@@ -43,11 +132,111 @@
         "de": "Ihre Sehstärke in jedem Gestell Ihrer Wahl.",
         "cs": "Dioptrické čočky zabudované do jakékoli obroučky dle výběru.",
         "pl": "Soczewki korekcyjne montowane w dowolnej wybranej oprawie."
-      }
+      },
+      "id": "prescription-lenses",
+      "items": [
+        {
+          "name": {
+            "ar": "أحادية البؤرة",
+            "en": "Single vision",
+            "ru": "Однофокальные",
+            "de": "Einstärkengläser",
+            "cs": "Jednoohniskové",
+            "pl": "Jednoogniskowe"
+          },
+          "desc": {
+            "ar": "بؤرة واحدة للقراءة أو للرؤية البعيدة.",
+            "en": "One focus for reading or for distance.",
+            "ru": "Один фокус — для чтения или для дали.",
+            "de": "Ein Brennpunkt — zum Lesen oder für die Ferne.",
+            "cs": "Jedno ohnisko — na čtení nebo na dálku.",
+            "pl": "Jedno ognisko — do czytania lub do dali."
+          }
+        },
+        {
+          "name": {
+            "ar": "متعددة البؤرة",
+            "en": "Progressive",
+            "ru": "Прогрессивные",
+            "de": "Gleitsicht",
+            "cs": "Progresivní",
+            "pl": "Progresywne"
+          },
+          "desc": {
+            "ar": "ثلاث درجات في عدسة واحدة بدون خط فاصل.",
+            "en": "Three zones in one lens, with no visible line.",
+            "ru": "Три зоны в одной линзе, без видимой линии.",
+            "de": "Drei Zonen in einem Glas, ohne sichtbare Linie.",
+            "cs": "Tři zóny v jedné čočce, bez viditelné linie.",
+            "pl": "Trzy strefy w jednej soczewce, bez widocznej linii."
+          }
+        },
+        {
+          "name": {
+            "ar": "فلتر الضوء الأزرق",
+            "en": "Blue-light filter",
+            "ru": "Фильтр синего света",
+            "de": "Blaufilter",
+            "cs": "Filtr modrého světla",
+            "pl": "Filtr niebieskiego światła"
+          },
+          "desc": {
+            "ar": "تقلل الضوء الأزرق من الشاشات والموبايل.",
+            "en": "Cuts the blue light from screens and phones.",
+            "ru": "Снижает синий свет от экранов и телефонов.",
+            "de": "Reduziert blaues Licht von Bildschirmen und Handys.",
+            "cs": "Snižuje modré světlo z obrazovek a telefonů.",
+            "pl": "Ogranicza niebieskie światło z ekranów i telefonów."
+          }
+        },
+        {
+          "name": {
+            "ar": "متغيرة اللون",
+            "en": "Photochromic",
+            "ru": "Фотохромные",
+            "de": "Selbsttönend",
+            "cs": "Fotochromní",
+            "pl": "Fotochromowe"
+          },
+          "desc": {
+            "ar": "تغمق في الشمس وترجع شفافة في البيت.",
+            "en": "Darkens in the sun, clears again indoors.",
+            "ru": "Темнеют на солнце и светлеют в помещении.",
+            "de": "Dunkeln in der Sonne und klaren drinnen auf.",
+            "cs": "Ztmavnou na slunci a uvnitř vyblednou.",
+            "pl": "Ciemnieją w słońcu i jaśnieją w pomieszczeniu."
+          }
+        },
+        {
+          "name": {
+            "ar": "عدسات رفيعة",
+            "en": "High-index thin",
+            "ru": "Тонкие High-Index",
+            "de": "High-Index dünn",
+            "cs": "Tenké high-index",
+            "pl": "Cienkie high-index"
+          },
+          "desc": {
+            "ar": "رفيعة وخفيفة للدرجات العالية.",
+            "en": "Thin, light lenses for strong prescriptions.",
+            "ru": "Тонкие и лёгкие линзы для высоких диоптрий.",
+            "de": "Dünne, leichte Gläser für starke Werte.",
+            "cs": "Tenké a lehké čočky pro vysoké dioptrie.",
+            "pl": "Cienkie i lekkie soczewki przy wysokich mocach."
+          }
+        }
+      ]
     },
     {
       "icon": "☀",
-      "name": { "ar": "نظارات شمس", "en": "Sunglasses", "ru": "Солнцезащитные очки", "de": "Sonnenbrillen", "cs": "Sluneční brýle", "pl": "Okulary przeciwsłoneczne" },
+      "name": {
+        "ar": "نظارات شمس",
+        "en": "Sunglasses",
+        "ru": "Солнцезащитные очки",
+        "de": "Sonnenbrillen",
+        "cs": "Sluneční brýle",
+        "pl": "Okulary przeciwsłoneczne"
+      },
       "desc": {
         "ar": "تشكيلة نظارات شمس بحماية UV كاملة، مناسبة لشمس الغردقة.",
         "en": "Full UV-protection sunglasses, made for Hurghada sun.",
@@ -55,11 +244,111 @@
         "de": "Sonnenbrillen mit vollem UV-Schutz für die Sonne Hurghadas.",
         "cs": "Brýle s plnou UV ochranou, stvořené pro hurghadské slunce.",
         "pl": "Okulary z pełną ochroną UV, stworzone na słońce Hurghady."
-      }
+      },
+      "id": "sunglasses",
+      "items": [
+        {
+          "name": {
+            "ar": "مستقطبة",
+            "en": "Polarized",
+            "ru": "Поляризованные",
+            "de": "Polarisiert",
+            "cs": "Polarizované",
+            "pl": "Polaryzowane"
+          },
+          "desc": {
+            "ar": "تشيل الانعكاسات من البحر والطريق.",
+            "en": "Cuts glare from the sea and the road.",
+            "ru": "Убирают блики от моря и дороги.",
+            "de": "Nimmt Blendung von Meer und Straße.",
+            "cs": "Odstraňují odlesky z moře i silnice.",
+            "pl": "Usuwają odblaski od morza i drogi."
+          }
+        },
+        {
+          "name": {
+            "ar": "حماية UV400",
+            "en": "UV400",
+            "ru": "UV400",
+            "de": "UV400",
+            "cs": "UV400",
+            "pl": "UV400"
+          },
+          "desc": {
+            "ar": "حماية كاملة من الأشعة فوق البنفسجية.",
+            "en": "Full protection from UV rays.",
+            "ru": "Полная защита от ультрафиолета.",
+            "de": "Voller Schutz vor UV-Strahlen.",
+            "cs": "Plná ochrana před UV zářením.",
+            "pl": "Pełna ochrona przed promieniowaniem UV."
+          }
+        },
+        {
+          "name": {
+            "ar": "مرايا",
+            "en": "Mirrored",
+            "ru": "Зеркальные",
+            "de": "Verspiegelt",
+            "cs": "Zrcadlové",
+            "pl": "Lusterkowe"
+          },
+          "desc": {
+            "ar": "عدسات مرايا بألوان مختلفة.",
+            "en": "Mirrored lenses in several colours.",
+            "ru": "Зеркальные линзы разных цветов.",
+            "de": "Verspiegelte Gläser in mehreren Farben.",
+            "cs": "Zrcadlové čočky v několika barvách.",
+            "pl": "Lusterkowe soczewki w kilku kolorach."
+          }
+        },
+        {
+          "name": {
+            "ar": "متدرجة",
+            "en": "Gradient",
+            "ru": "Градиентные",
+            "de": "Verlaufsgläser",
+            "cs": "Gradientní",
+            "pl": "Gradientowe"
+          },
+          "desc": {
+            "ar": "غامق من فوق وشفاف من تحت.",
+            "en": "Dark at the top, lighter at the bottom.",
+            "ru": "Тёмные сверху, светлее снизу.",
+            "de": "Oben dunkel, unten heller.",
+            "cs": "Nahoře tmavé, dole světlejší.",
+            "pl": "Ciemne u góry, jaśniejsze u dołu."
+          }
+        },
+        {
+          "name": {
+            "ar": "رياضية ملتفة",
+            "en": "Sport wrap",
+            "ru": "Спортивные",
+            "de": "Sport-Wrap",
+            "cs": "Sportovní",
+            "pl": "Sportowe"
+          },
+          "desc": {
+            "ar": "إطار ملتف ثابت أثناء الحركة.",
+            "en": "A wrap frame that stays put while you move.",
+            "ru": "Облегающая оправа, держится при движении.",
+            "de": "Anliegendes Gestell, hält bei Bewegung.",
+            "cs": "Obepínající obroučka, drží při pohybu.",
+            "pl": "Oprawa przylegająca, trzyma się w ruchu."
+          }
+        }
+      ]
     },
     {
       "icon": "⚒",
-      "name": { "ar": "تصليح وضبط", "en": "Repairs & fitting", "ru": "Ремонт и подгонка", "de": "Reparatur & Anpassung", "cs": "Opravy a seřízení", "pl": "Naprawa i dopasowanie" },
+      "name": {
+        "ar": "تصليح وضبط",
+        "en": "Repairs & fitting",
+        "ru": "Ремонт и подгонка",
+        "de": "Reparatur & Anpassung",
+        "cs": "Opravy a seřízení",
+        "pl": "Naprawa i dopasowanie"
+      },
       "desc": {
         "ar": "تصليح سريع وضبط الإطارات على وشك بالظبط.",
         "en": "Quick repairs and frames fitted to your face.",
@@ -67,7 +356,82 @@
         "de": "Schnelle Reparaturen und perfekter Sitz Ihrer Brille.",
         "cs": "Rychlé opravy a přesné seřízení brýlí na obličej.",
         "pl": "Szybkie naprawy i idealne dopasowanie opraw do twarzy."
-      }
+      },
+      "id": "repair-fitting",
+      "items": [
+        {
+          "name": {
+            "ar": "تغيير العدسات",
+            "en": "Lens replacement",
+            "ru": "Замена линз",
+            "de": "Gläserwechsel",
+            "cs": "Výměna čoček",
+            "pl": "Wymiana soczewek"
+          },
+          "desc": {
+            "ar": "نركب عدسات جديدة على إطارك القديم.",
+            "en": "New lenses fitted into your old frame.",
+            "ru": "Новые линзы в вашу старую оправу.",
+            "de": "Neue Gläser in Ihr altes Gestell.",
+            "cs": "Nové čočky do vaší staré obroučky.",
+            "pl": "Nowe soczewki do starej oprawy."
+          }
+        },
+        {
+          "name": {
+            "ar": "ضبط الإطار",
+            "en": "Frame adjustment",
+            "ru": "Регулировка оправы",
+            "de": "Gestellanpassung",
+            "cs": "Nastavení obroučky",
+            "pl": "Dopasowanie oprawy"
+          },
+          "desc": {
+            "ar": "نظبط الإطار على وشك من غير ضغط.",
+            "en": "We adjust the frame to your face, without pressure.",
+            "ru": "Подгоняем оправу по вашему лицу.",
+            "de": "Wir passen das Gestell an Ihr Gesicht an.",
+            "cs": "Nastavíme obroučku přesně na váš obličej.",
+            "pl": "Dopasujemy oprawę do Twojej twarzy."
+          }
+        },
+        {
+          "name": {
+            "ar": "إصلاح المفصل",
+            "en": "Hinge repair",
+            "ru": "Ремонт шарнира",
+            "de": "Scharnierreparatur",
+            "cs": "Oprava pantu",
+            "pl": "Naprawa zawiasu"
+          },
+          "desc": {
+            "ar": "إصلاح ولحام المفصلات والكسر.",
+            "en": "Hinge and frame repairs, including welding.",
+            "ru": "Ремонт шарниров и оправы, включая пайку.",
+            "de": "Scharnier- und Gestellreparatur, auch Löten.",
+            "cs": "Oprava pantů a obroučky, i pájení.",
+            "pl": "Naprawa zawiasów i oprawy, także lutowanie."
+          }
+        },
+        {
+          "name": {
+            "ar": "مسامير ووسائد أنف",
+            "en": "Screws & nose pads",
+            "ru": "Винты и носоупоры",
+            "de": "Schrauben & Nasenpads",
+            "cs": "Šroubky a nosníky",
+            "pl": "Śrubki i noski"
+          },
+          "desc": {
+            "ar": "مسامير جديدة ووسائد أنف مريحة.",
+            "en": "New screws and comfortable nose pads.",
+            "ru": "Новые винты и удобные носоупоры.",
+            "de": "Neue Schrauben und bequeme Nasenpads.",
+            "cs": "Nové šroubky a pohodlné nosníky.",
+            "pl": "Nowe śrubki i wygodne noski."
+          }
+        }
+      ]
     }
   ]
 }

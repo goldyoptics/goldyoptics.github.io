@@ -1,7 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { LANGS, STRINGS, priceLabel, type Lang } from './i18n';
-import { getProducts, getSite, photoUrl, waHref, type Product } from './lib/store';
+import { getProducts, getSite, photoUrl, waHref, type Product, type Service, type SpecKey } from './lib/store';
 import { heroImg } from './photos';
+
+// Try-on pulls ~600 KB of face-tracking code, so it only loads when tapped.
+const TryOn = lazy(() => import('./TryOn'));
 
 const LANG_KEY = 'goldy-lang';
 
@@ -35,6 +38,8 @@ function persistLang(l: Lang) {
 export function App() {
     const [lang, setLangState] = useState<Lang>(initialLang);
     const [openId, setOpenId] = useState<string | null>(null);
+    const [tryOn, setTryOn] = useState(false);
+    const [svcId, setSvcId] = useState<string | null>(null);
 
     const setLang = (l: Lang) => { setLangState(l); persistLang(l); };
 
@@ -44,6 +49,7 @@ export function App() {
     const site = getSite();
     const products = getProducts();
     const open = products.find((p) => p.id === openId) ?? null;
+    const service = site.services.find((s) => s.id === svcId) ?? null;
 
     // SEO: localized title + meta description per active language.
     useEffect(() => {
@@ -163,11 +169,12 @@ export function App() {
                         <h2 className="seab-h2">{t('servicesTitle')}</h2>
                         <div className="seab-svc-grid">
                             {site.services.map((s) => (
-                                <div className="seab-svc" key={s.name.en}>
+                                <button type="button" className="seab-svc" key={s.id} onClick={() => setSvcId(s.id)}>
                                     <span className="seab-svc-icon" aria-hidden>{s.icon}</span>
                                     <h3 className="seab-h3">{s.name[lang]}</h3>
                                     <p className="seab-desc">{s.desc[lang]}</p>
-                                </div>
+                                    <span className="seab-svc-more">{t('detailsLabel')} <span aria-hidden>›</span></span>
+                                </button>
                             ))}
                         </div>
                     </section>
@@ -194,15 +201,31 @@ export function App() {
                 </footer>
 
                 {open && (
-                    <ProductDetail product={open} lang={lang} whatsapp={site.whatsapp} onClose={() => setOpenId(null)} />
+                    <ProductDetail
+                        product={open}
+                        lang={lang}
+                        whatsapp={site.whatsapp}
+                        onClose={() => setOpenId(null)}
+                        onTryOn={() => setTryOn(true)}
+                    />
+                )}
+
+                {service && (
+                    <ServiceSheet service={service} lang={lang} whatsapp={site.whatsapp} onClose={() => setSvcId(null)} />
+                )}
+
+                {tryOn && open && (
+                    <Suspense fallback={<div className="seab-tryon-loading">{t('tryOnLoading')}</div>}>
+                        <TryOn product={open} lang={lang} onClose={() => setTryOn(false)} />
+                    </Suspense>
                 )}
             </div>
         </div>
     );
 }
 
-function ProductDetail({ product, lang, whatsapp, onClose }: {
-    product: Product; lang: Lang; whatsapp: string; onClose: () => void;
+function ProductDetail({ product, lang, whatsapp, onClose, onTryOn }: {
+    product: Product; lang: Lang; whatsapp: string; onClose: () => void; onTryOn: () => void;
 }) {
     const t = (key: string) => STRINGS[key][lang];
     return (
@@ -218,6 +241,21 @@ function ProductDetail({ product, lang, whatsapp, onClose }: {
                         </span>
                     </div>
                     <p className="seab-desc">{product.desc[lang]}</p>
+
+                    <h4 className="seab-specs-title">{t('specsTitle')}</h4>
+                    <dl className="seab-specs">
+                        {SPEC_ROWS.map(([key, labelKey]) => (
+                            <div className="seab-spec-row" key={key}>
+                                <dt>{t(labelKey)}</dt>
+                                <dd>{product.specs[key][lang]}</dd>
+                            </div>
+                        ))}
+                    </dl>
+
+                    <button type="button" className="seab-btn seab-btn-tryon" onClick={onTryOn}>
+                        <span className="seab-tryon-dot" aria-hidden /> {t('tryOn')}
+                    </button>
+
                     <div className="seab-modal-foot">
                         <span className="seab-price seab-price-big">{priceLabel(product.price, lang)}</span>
                         <a
@@ -227,6 +265,50 @@ function ProductDetail({ product, lang, whatsapp, onClose }: {
                             rel="noreferrer"
                         >{t('orderThis')}</a>
                     </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+
+const SPEC_ROWS: [SpecKey, string][] = [
+    ['frame', 'specFrame'],
+    ['lens', 'specLens'],
+    ['tint', 'specTint'],
+    ['uv', 'specUV'],
+    ['size', 'specSize'],
+];
+
+function ServiceSheet({ service, lang, whatsapp, onClose }: {
+    service: Service; lang: Lang; whatsapp: string; onClose: () => void;
+}) {
+    const t = (key: string) => STRINGS[key][lang];
+    return (
+        <div className="seab-modal" role="dialog" aria-modal="true" aria-label={service.name[lang]} onClick={onClose}>
+            <div className="seab-modal-card seab-sheet" onClick={(e) => e.stopPropagation()}>
+                <button type="button" className="seab-modal-close" aria-label={t('closeLabel')} onClick={onClose}>×</button>
+                <div className="seab-modal-body">
+                    <div className="seab-sheet-head">
+                        <span className="seab-svc-icon" aria-hidden>{service.icon}</span>
+                        <h3 className="seab-h2">{service.name[lang]}</h3>
+                    </div>
+                    <p className="seab-desc">{service.desc[lang]}</p>
+                    <h4 className="seab-specs-title">{t('serviceTypes')}</h4>
+                    <ul className="seab-svc-items">
+                        {service.items.map((it) => (
+                            <li key={it.name.en}>
+                                <b>{it.name[lang]}</b>
+                                <span>{it.desc[lang]}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <a
+                        className="seab-btn seab-btn-teal seab-btn-block"
+                        href={waHref(whatsapp, `${t('askAboutService')}: ${service.name[lang]}`)}
+                        target="_blank"
+                        rel="noreferrer"
+                    >{t('askAboutService')}</a>
                 </div>
             </div>
         </div>

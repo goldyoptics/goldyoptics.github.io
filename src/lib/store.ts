@@ -16,6 +16,8 @@ import { PHOTOS } from '../photos';
 
 export interface LocalText { ar: string; en: string; ru: string; de: string; cs: string; pl: string }
 
+export type SpecKey = 'frame' | 'lens' | 'tint' | 'uv' | 'size';
+
 export interface Product {
     id: string;
     price: number;
@@ -24,9 +26,13 @@ export interface Product {
     hidden: boolean;
     name: LocalText;
     desc: LocalText;
+    specs: Record<SpecKey, LocalText>;
+    /** Transparent cut-out used by the camera try-on (placeholder art today). */
+    tryon: string;
 }
 
-export interface Service { icon: string; name: LocalText; desc: LocalText }
+export interface ServiceItem { name: LocalText; desc: LocalText }
+export interface Service { id: string; icon: string; name: LocalText; desc: LocalText; items: ServiceItem[] }
 
 export interface SiteInfo {
     storeName: string;

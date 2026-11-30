@@ -1,5 +1,5 @@
 {
-  "_comment": "PLACEHOLDER CONTENT — DEMO ONLY. Imagined products and prices. This file is the single product data source for the site; the admin panel backend will later write this same shape through an API. img keys map to files in src/photos/ (real system: uploaded photo URLs). hidden=true products are not shown on the site; inStock shows the availability badge.",
+  "_comment": "PLACEHOLDER CONTENT (specs and try-on cut-outs are invented too) — DEMO ONLY. Imagined products and prices. This file is the single product data source for the site; the admin panel backend will later write this same shape through an API. img keys map to files in src/photos/ (real system: uploaded photo URLs). hidden=true products are not shown on the site; inStock shows the availability badge.",
   "products": [
     {
       "id": "round-gold",
@@ -22,7 +22,50 @@
         "de": "Runde Sonnenbrille mit goldenem Metallgestell und dunkelgrünen Gläsern.",
         "cs": "Kulaté sluneční brýle ve zlaté kovové obroučce s tmavě zelenými čočkami.",
         "pl": "Okrągłe okulary przeciwsłoneczne w złotej metalowej oprawie z ciemnozielonymi soczewkami."
-      }
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "Gold metal",
+          "ru": "Золотой металл",
+          "de": "Goldmetall",
+          "cs": "Zlatý kov",
+          "pl": "Złoty metal"
+        },
+        "lens": {
+          "ar": "عدسات CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "أخضر داكن",
+          "en": "Dark green",
+          "ru": "Тёмно-зелёный",
+          "de": "Dunkelgrün",
+          "cs": "Tmavě zelený",
+          "pl": "Ciemnozielony"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "49-21-145",
+          "en": "49-21-145",
+          "ru": "49-21-145",
+          "de": "49-21-145",
+          "cs": "49-21-145",
+          "pl": "49-21-145"
+        }
+      },
+      "tryon": "/tryon/round-gold.png"
     },
     {
       "id": "cat-eye",
@@ -45,7 +88,50 @@
         "de": "Cat-Eye aus Schildpatt-Acetat mit braunen Verlaufsgläsern.",
         "cs": "Cat-eye z želvovinového acetátu s hnědými přechodovými čočkami.",
         "pl": "Oprawa kocie oko z acetatu w kolorze żółwim z brązowymi soczewkami gradientowymi."
-      }
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات تورتويز",
+          "en": "Acetate, tortoise",
+          "ru": "Ацетат, черепаха",
+          "de": "Acetat, Havanna",
+          "cs": "Acetát, želvovina",
+          "pl": "Acetat, żółw"
+        },
+        "lens": {
+          "ar": "عدسات CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "بني متدرج",
+          "en": "Brown gradient",
+          "ru": "Коричневый градиент",
+          "de": "Brauner Verlauf",
+          "cs": "Hnědý gradient",
+          "pl": "Brązowy gradient"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "/tryon/cat-eye.png"
     },
     {
       "id": "aviator",
@@ -68,7 +154,50 @@
         "de": "Aviator mit goldenem Gestell und dunklen Gläsern. Ein zeitloser Klassiker.",
         "cs": "Aviator ve zlaté obroučce s tmavými čočkami. Nadčasový tvar.",
         "pl": "Aviator w złotej oprawie z ciemnymi soczewkami. Ponadczasový tvar."
-      }
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "Gold metal",
+          "ru": "Золотой металл",
+          "de": "Goldmetall",
+          "cs": "Zlatý kov",
+          "pl": "Złoty metal"
+        },
+        "lens": {
+          "ar": "زجاج",
+          "en": "Glass",
+          "ru": "Стекло",
+          "de": "Glas",
+          "cs": "Sklo",
+          "pl": "Szkło"
+        },
+        "tint": {
+          "ar": "رمادي داكن",
+          "en": "Dark grey",
+          "ru": "Тёмно-серый",
+          "de": "Dunkelgrau",
+          "cs": "Tmavě šedá",
+          "pl": "Ciemnoszary"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "58-14-140",
+          "en": "58-14-140",
+          "ru": "58-14-140",
+          "de": "58-14-140",
+          "cs": "58-14-140",
+          "pl": "58-14-140"
+        }
+      },
+      "tryon": "/tryon/aviator.png"
     },
     {
       "id": "navy-square",
@@ -91,7 +220,50 @@
         "de": "Dunkelblaues eckiges Acetatgestell für Sehstärken.",
         "cs": "Tmavě modrá hranatá acetátová obroučka pro dioptrické čočky.",
         "pl": "Głęboka granatowa kwadratowa oprawa z acetatu pod szkła korekcyjne."
-      }
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات كحلي",
+          "en": "Acetate, navy",
+          "ru": "Ацетат, тёмно-синий",
+          "de": "Acetat, navy",
+          "cs": "Acetát, námořnická",
+          "pl": "Acetat, granatowy"
+        },
+        "lens": {
+          "ar": "عدسات CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "Clear",
+          "ru": "Прозрачный",
+          "de": "Klar",
+          "cs": "Čirý",
+          "pl": "Przezroczysty"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "53-19-145",
+          "en": "53-19-145",
+          "ru": "53-19-145",
+          "de": "53-19-145",
+          "cs": "53-19-145",
+          "pl": "53-19-145"
+        }
+      },
+      "tryon": "/tryon/navy-square.png"
     },
     {
       "id": "rimless-gold",
@@ -114,7 +286,50 @@
         "de": "Federleichte randlose Brille mit goldenen Titanbügeln.",
         "cs": "Peřově lehká bezobrúčková brýle se zlatými titanovými stranicemi.",
         "pl": "Piórkowo lekka oprawa bezoprawkowa ze złotými tytanovými zausznikami."
-      }
+      },
+      "specs": {
+        "frame": {
+          "ar": "تيتانيوم دهبي",
+          "en": "Gold titanium",
+          "ru": "Золотой титан",
+          "de": "Gold-Titan",
+          "cs": "Zlatý titan",
+          "pl": "Złoty tytan"
+        },
+        "lens": {
+          "ar": "بولي كربونات",
+          "en": "Polycarbonate",
+          "ru": "Поликарбонат",
+          "de": "Polycarbonat",
+          "cs": "Polykarbonát",
+          "pl": "Polikarbonat"
+        },
+        "tint": {
+          "ar": "أزرق فاتح",
+          "en": "Light blue",
+          "ru": "Светло-синий",
+          "de": "Hellblau",
+          "cs": "Světle modrý",
+          "pl": "Jasnoniebieski"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "54-17-140",
+          "en": "54-17-140",
+          "ru": "54-17-140",
+          "de": "54-17-140",
+          "cs": "54-17-140",
+          "pl": "54-17-140"
+        }
+      },
+      "tryon": "/tryon/rimless-gold.png"
     },
     {
       "id": "red-sea-sport",
@@ -137,7 +352,50 @@
         "de": "Polarisierte Sportbrille mit blauen Spiegelgläsern, gemacht für den Strand.",
         "cs": "Polarizované sportovní brýle s modrými zrcadlovými čočkami, ideální na pláž.",
         "pl": "Spolaryzowane okulary sportowe z niebieskimi soczewkami lustrzanymi, idealne na plażę."
-      }
+      },
+      "specs": {
+        "frame": {
+          "ar": "TR-90 رياضي",
+          "en": "TR-90 sport",
+          "ru": "TR-90 спорт",
+          "de": "TR-90 Sport",
+          "cs": "TR-90 sport",
+          "pl": "TR-90 sport"
+        },
+        "lens": {
+          "ar": "بولي كربونات مستقطبة",
+          "en": "Polarized polycarbonate",
+          "ru": "Поляризованный поликарбонат",
+          "de": "Polarisiertes Polycarbonat",
+          "cs": "Polarizovaný polykarbonát",
+          "pl": "Polaryzowany polikarbonat"
+        },
+        "tint": {
+          "ar": "أزرق مرايا",
+          "en": "Blue mirror",
+          "ru": "Синее зеркало",
+          "de": "Blau verspiegelt",
+          "cs": "Modré zrcadlo",
+          "pl": "Niebieskie lustro"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "60-12-135",
+          "en": "60-12-135",
+          "ru": "60-12-135",
+          "de": "60-12-135",
+          "cs": "60-12-135",
+          "pl": "60-12-135"
+        }
+      },
+      "tryon": "/tryon/red-sea-sport.png"
     }
   ]
 }
