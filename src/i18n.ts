@@ -18,20 +18,20 @@ interface L { ar: string; en: string; ru: string; de: string; cs: string; pl: st
 
 export const STRINGS: Record<string, L> = {
     siteTitle: {
-        ar: 'جولدي أوبتيكس | نظارات شمسية وطبية في الغردقة',
-        en: 'Goldy Optics | Sunglasses & Optical Frames in Hurghada',
-        ru: 'Goldy Optics | Солнцезащитные и оптические очки в Хургаде',
-        de: 'Goldy Optics | Sonnenbrillen & Fassungen in Hurghada',
-        cs: 'Goldy Optics | Sluneční a dioptrické brýle v Hurghadě',
-        pl: 'Goldy Optics | Okulary przeciwsłoneczne i korekcyjne w Hurghadzie',
+        ar: 'جولدي أوبتيكس | نظارات شمسية وطبية',
+        en: 'Goldy Optics | Sunglasses & Optical Frames',
+        ru: 'Goldy Optics | Солнечные и оптические очки',
+        de: 'Goldy Optics | Sonnenbrillen & Fassungen',
+        cs: 'Goldy Optics | Sluneční a dioptrické brýle',
+        pl: 'Goldy Optics | Okulary przeciwsłoneczne i korekcyjne',
     },
     metaDesc: {
-        ar: 'محل نظارات في الغردقة: نظارات شمسية وطبية، فحص نظر داخل المحل، وتركيب عدسات. اطلب عبر واتساب.',
-        en: 'Optics store in Hurghada: sunglasses and prescription frames, in-store eye tests and lens fitting. Order via WhatsApp.',
-        ru: 'Оптика в Хургаде: солнцезащитные и диоптрийные очки, проверка зрения, изготовление линз. Заказ через WhatsApp.',
-        de: 'Optiker in Hurghada: Sonnenbrillen und Korrekturfassungen, Sehtest im Laden, Glasanfertigung. Bestellung per WhatsApp.',
-        cs: 'Optika v Hurghadě: sluneční a dioptrické brýle, vyšetření zraku v obchodě, výroba čoček. Objednávka přes WhatsApp.',
-        pl: 'Optyk w Hurghadzie: okulary przeciwsłoneczne i korekcyjne, badanie wzroku na miejscu, montaż soczewek. Zamów przez WhatsApp.',
+        ar: 'نظارات شمسية وطبية بإطارات فاخرة، عدسات مضبوطة على مقاسك، وفحص نظر داخل المحل. اطلب عبر واتساب.',
+        en: 'Sunglasses and prescription frames in fine materials, lenses cut to your prescription, eye tests in store. Order via WhatsApp.',
+        ru: 'Солнцезащитные и диоптрийные очки в благородных оправах, линзы по рецепту, проверка зрения в магазине. Заказ через WhatsApp.',
+        de: 'Sonnenbrillen und Korrektionsfassungen aus feinen Materialien, Gläser nach Ihren Werten, Sehtest im Laden. Bestellung per WhatsApp.',
+        cs: 'Sluneční a dioptrické brýle v ušlechtilých obroučkách, čočky na míru, vyšetření zraku v obchodě. Objednávka přes WhatsApp.',
+        pl: 'Okulary przeciwsłoneczne i korekcyjne w szlachetnych oprawach, soczewki na receptę, badanie wzroku na miejscu. Zamów przez WhatsApp.',
     },
     tagline: {
         ar: 'نظارات مختارة بعناية، لرؤية أوضح وإطلالة أرقى',
@@ -105,6 +105,12 @@ export const STRINGS: Record<string, L> = {
     brandAll: {
         ar: 'كل الماركات', en: 'All brands', ru: 'Все бренды',
         de: 'Alle Marken', cs: 'Všechny značky', pl: 'Wszystkie marki',
+    },
+    modelsLabel: {
+        ar: 'موديل', en: 'models', ru: 'моделей', de: 'Modelle', cs: 'modelů', pl: 'modeli',
+    },
+    close: {
+        ar: 'إغلاق', en: 'Close', ru: 'Закрыть', de: 'Schließen', cs: 'Zavřít', pl: 'Zamknij',
     },
     brandEmpty: {
         ar: 'مفيش موديلات لهذه الماركة معروضة حاليًا. اسألنا على واتساب.',

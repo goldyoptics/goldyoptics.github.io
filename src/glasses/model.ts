@@ -137,7 +137,7 @@ function gradientTexture(): THREE.CanvasTexture {
     return lensGradient;
 }
 
-function lensMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
+function lensMaterial(look: GlassesLook, soft = false): THREE.MeshPhysicalMaterial {
     return new THREE.MeshPhysicalMaterial({
         map: gradientTexture(),
         color: new THREE.Color(look.lensColor || '#23372c'),
@@ -145,8 +145,8 @@ function lensMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
         roughness: look.mirror ? 0.06 : 0.03,
         transparent: true,
         opacity: look.mirror ? 0.78 : 0.62,
-        envMapIntensity: 2.4,
-        clearcoat: 1,
+        envMapIntensity: soft ? 0.85 : 2.4,
+        clearcoat: soft ? 0.35 : 1,
         clearcoatRoughness: 0.03,
         side: THREE.DoubleSide,
         depthWrite: false,
@@ -233,11 +233,11 @@ function wrapGeometry(geo: THREE.BufferGeometry, side: number, R: number) {
 }
 
 /** Build one complete pair of glasses. Caller owns disposal. */
-export function buildGlasses(look: GlassesLook, opts: { temples?: boolean } = {}): THREE.Group {
+export function buildGlasses(look: GlassesLook, opts: { temples?: boolean; softLights?: boolean } = {}): THREE.Group {
     const withTemples = opts.temples !== false;
     const group = new THREE.Group();
     const metal = frameMaterial(look);
-    const lensMat = lensMaterial(look);
+    const lensMat = lensMaterial(look, opts.softLights === true);
     const padMat = new THREE.MeshPhysicalMaterial({ color: '#e9e6df', roughness: 0.65, metalness: 0, clearcoat: 0.2 });
     const acetate = look.finish === 'acetate';
     const rimT = acetate ? 0.2 : 0.075;

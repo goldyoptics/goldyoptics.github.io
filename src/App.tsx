@@ -39,7 +39,8 @@ function persistLang(l: Lang) {
 export function App() {
     const [lang, setLangState] = useState<Lang>(initialLang);
     const [openId, setOpenId] = useState<string | null>(null);
-    const [brandId, setBrandId] = useState<string | null>(null);
+    const [brandSheetId, setBrandSheetId] = useState<string | null>(null);
+    const [openedFromBrand, setOpenedFromBrand] = useState<string | null>(null);
     const [tryOn, setTryOn] = useState(false);
     const [svcId, setSvcId] = useState<string | null>(null);
 
@@ -50,9 +51,11 @@ export function App() {
 
     const site = getSite();
     const allProducts = getProducts();
-    const products = brandId ? allProducts.filter((p) => p.brand === brandId) : allProducts;
+    const products = allProducts;
     const shown = products;
     const open = products.find((p) => p.id === openId) ?? null;
+    const brandSheet = brandSheetId ? (site.brands ?? []).find((b) => b.id === brandSheetId) ?? null : null;
+    const brandList = brandSheetId ? products.filter((p) => p.brand === brandSheetId) : [];
     const service = site.services.find((s) => s.id === svcId) ?? null;
 
     // SEO: localized title + meta description per active language.
@@ -189,13 +192,9 @@ export function App() {
                                 <button
                                     type="button"
                                     key={b.id}
-                                    className={`seab-brandcard is-${b.style || 'serif'}${b.id === brandId ? ' is-active' : ''}`}
+                                    className={`seab-brandcard is-${b.style || 'serif'}`}
                                     style={{ background: b.bg || undefined, color: b.fg || undefined }}
-                                    aria-pressed={b.id === brandId}
-                                    onClick={() => {
-                                        setBrandId(b.id === brandId ? null : b.id);
-                                        document.getElementById('seab-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                                    }}
+                                    onClick={() => setBrandSheetId(b.id)}
                                 >
                                     {b.logo ? <img src={b.logo} alt={b.name} loading="lazy" /> : <span className="seab-brandmark" style={{ color: b.fg || undefined }}>{b.name}</span>}
                                 </button>
@@ -206,13 +205,7 @@ export function App() {
                     <section className="seab-section" id="seab-catalog">
                         <div className="seab-section-head">
                             <h2 className="seab-h2">{t('catalogTitle')}</h2>
-                            {brandId ? (
-                                <button type="button" className="seab-chip" onClick={() => setBrandId(null)}>
-                                    {(site.brands ?? []).find((b) => b.id === brandId)?.name} <span aria-hidden>×</span>
-                                </button>
-                            ) : (
-                                <span className="seab-hint">{t('swipeHint')}</span>
-                            )}
+                            <span className="seab-hint">{t('swipeHint')}</span>
                         </div>
                         {shown.length === 0 && <p className="seab-desc">{t('brandEmpty')}</p>}
                         <div className="seab-track">
@@ -293,12 +286,45 @@ export function App() {
                     <p className="seab-footnote">{t('footerNote')}</p>
                 </footer>
 
+                {brandSheet && (
+                    <div className="seab-modal" role="dialog" aria-modal="true" aria-label={brandSheet.name} onClick={() => setBrandSheetId(null)}>
+                        <div className="seab-modal-card" onClick={(e) => e.stopPropagation()}>
+                            <button type="button" className="seab-modal-close" onClick={() => setBrandSheetId(null)} aria-label={t('close')}>×</button>
+                            <div className="seab-brandsheet-head">
+                                <span className="seab-brandmark" style={{ color: 'inherit' }}>{brandSheet.name}</span>
+                                <span className="seab-hint">{brandList.length} {t('modelsLabel')}</span>
+                            </div>
+                            <div className="seab-brandlist">
+                                {brandList.map((p) => (
+                                    <button
+                                        type="button"
+                                        key={p.id}
+                                        className="seab-brandrow"
+                                        onClick={() => { setOpenedFromBrand(brandSheet.id); setOpenId(p.id); setBrandSheetId(null); }}
+                                    >
+                                        <img src={photoUrl(p.img)} alt={p.name[lang]} loading="lazy" />
+                                        <span className="seab-brandrow-text">
+                                            <b>{p.name[lang]}</b>
+                                            <small>{p.desc[lang]}</small>
+                                        </span>
+                                        <span className="seab-price">{priceLabel(p.prices, lang)}</span>
+                                    </button>
+                                ))}
+                            </div>
+                            <button type="button" className="seab-btn seab-btn-teal seab-btn-block" onClick={() => setBrandSheetId(null)}>{t('brandAll')}</button>
+                        </div>
+                    </div>
+                )}
+
                 {open && (
                     <ProductDetail
                         product={open}
                         lang={lang}
                         whatsapp={site.whatsapp}
-                        onClose={() => setOpenId(null)}
+                        onClose={() => {
+                            setOpenId(null);
+                            if (openedFromBrand) { setBrandSheetId(openedFromBrand); setOpenedFromBrand(null); }
+                        }}
                         onTryOn={() => setTryOn(true)}
                     />
                 )}
