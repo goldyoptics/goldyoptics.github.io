@@ -298,11 +298,11 @@ img { display: block; }
     width: 14px; height: 14px;
     border-radius: 50%;
     background: #fff;
-    transition: transform 0.2s ease;
+    transition: inset-inline-start 0.2s ease;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 .adm-switch input:checked + .adm-slider { background: var(--teal2); }
-.adm-switch input:checked + .adm-slider::after { transform: translateX(-14px); }
+.adm-switch input:checked + .adm-slider::after { inset-inline-start: 17px; }
 .adm-switch em { font-style: normal; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
 
 .adm-switch-row { margin: 16px 0 4px; }
@@ -420,7 +420,7 @@ img { display: block; }
     max-width: 430px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     background: #fff;
     border-top: 1px solid var(--line);
     padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
@@ -504,3 +504,165 @@ img { display: block; }
     padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0)); max-height: 88dvh; overflow-y: auto;
 }
 .adm-steps { margin: 8px 0 12px; padding-inline-start: 20px; line-height: 1.9; color: #14484b; }
+
+/* ---------- language switch ---------- */
+
+.adm-topright { display: flex; align-items: center; gap: 8px; }
+
+.adm-langtoggle {
+    display: flex;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+}
+.adm-langtoggle button {
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    opacity: 0.8;
+}
+.adm-langtoggle button.on { background: #fff; color: var(--teal); opacity: 1; }
+
+/* the login card's switch sits on ivory, not on teal */
+.adm-login-top { display: flex; justify-content: flex-end; }
+.adm-login-top .adm-langtoggle { background: var(--ivory); }
+.adm-login-top .adm-langtoggle button { color: var(--muted); }
+.adm-login-top .adm-langtoggle button.on { background: var(--teal); color: #fff; }
+
+/* ---------- PIN ---------- */
+
+.adm-dots { display: flex; justify-content: center; gap: 14px; margin: 4px 0 2px; }
+.adm-dots span {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid #cfd8d8;
+    background: transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.adm-dots span.on { background: var(--teal); border-color: var(--teal); }
+.adm-dots.shake { animation: admshake 0.32s ease; }
+@keyframes admshake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+.adm-pinmsg { text-align: center; font-size: 0.8rem; color: #c2452a; font-weight: 600; min-height: 18px; }
+
+.adm-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+.adm-keypad button {
+    background: #fbfaf7;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    min-height: 58px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+.adm-keypad button:active { background: #eef4f4; }
+.adm-keypad button:disabled { opacity: 0.4; }
+.adm-keypad .adm-key-alt { font-size: 1.1rem; color: var(--muted); }
+.adm-keypad .adm-key-ok { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+.adm-link {
+    background: none;
+    color: var(--teal2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: underline;
+    padding: 6px;
+}
+
+.adm-resetbox {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #fbfaf7;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+}
+.adm-resetbox input {
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    background: #fff;
+    width: 100%;
+}
+.adm-resetbox .adm-viewrow { justify-content: space-between; }
+.adm-resetbox .adm-btn { padding: 10px 18px; font-size: 0.85rem; }
+
+/* ---------- big tiles ---------- */
+
+.adm-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+
+.adm-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-height: 96px;
+    text-align: start;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease;
+}
+.adm-tile:active { transform: scale(0.98); }
+.adm-tile i {
+    font-style: normal;
+    font-size: 1.15rem;
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    background: rgba(14, 131, 136, 0.12);
+    color: var(--teal);
+    border-radius: 12px;
+    margin-bottom: 4px;
+}
+.adm-tile b { font-size: 0.95rem; }
+.adm-tile small { color: var(--muted); font-size: 0.7rem; line-height: 1.35; }
+.adm-tile-link i { background: rgba(255, 107, 74, 0.14); color: var(--coral); }
+
+.adm-installwrap { margin-top: 18px; }
+
+/* ---------- bigger buttons ---------- */
+
+.adm-btn-big { padding: 15px 22px; font-size: 1rem; }
+.adm-btn-huge { padding: 20px 22px; font-size: 1.1rem; margin-top: 0; }
+.adm-btn-ghost {
+    background: transparent;
+    border: 1.5px solid var(--line);
+    color: var(--teal);
+}
+
+/* ---------- search ---------- */
+
+.adm-search {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    background: #fff;
+    margin-bottom: 12px;
+}
+.adm-search:focus { outline: 2px solid var(--teal2); border-color: transparent; }
+
+/* ---------- setup details ---------- */
+
+.adm-details { margin: 10px 0; }
+.adm-details summary {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--teal2);
+    cursor: pointer;
+    padding: 6px 0;
+}
+.adm-details .adm-steps { font-size: 0.78rem; }

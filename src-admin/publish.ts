@@ -128,3 +128,21 @@ export async function publishAll(input: PublishInput): Promise<{ commit: string;
     const commit = await putFile('src/data/site.json', JSON.stringify(nextSite, null, 2) + '\n', message);
     return { commit: commit.slice(0, 7), products: products.length };
 }
+
+/** Check a typed token against GitHub before trusting it (used to reset the PIN). */
+export async function verifyToken(token: string): Promise<boolean> {
+    const clean = token.trim();
+    if (clean.length < 20) return false;
+    try {
+        const r = await fetch(`https://api.github.com/repos/${REPO}`, {
+            headers: {
+                Authorization: `Bearer ${clean}`,
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+            },
+        });
+        return r.ok;
+    } catch {
+        return false;
+    }
+}

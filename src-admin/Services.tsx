@@ -2,6 +2,7 @@
 // Edits live in this browser only until the backend exists.
 import { useState } from 'react';
 import { LANGS, type DemoService, type Lang } from './content';
+import { useT } from './i18n';
 
 const EMPTY = { ar: '', en: '', ru: '', de: '', cs: '', pl: '' } as Record<Lang, string>;
 
@@ -9,6 +10,7 @@ export function Services({ data, mutate }: {
     data: { services: DemoService[] };
     mutate: (fn: (d: any) => any) => void;
 }) {
+    const { t } = useT();
     const [openId, setOpenId] = useState<string | null>(null);
     const [lang, setLang] = useState<Lang>('ar');
     const active = LANGS.find((l) => l.code === lang) ?? LANGS[0];
@@ -26,16 +28,16 @@ export function Services({ data, mutate }: {
         return (
             <main className="adm-main">
                 <div className="adm-listhead">
-                    <h2 className="adm-h">الخدمات</h2>
+                    <h2 className="adm-h">{t('الخدمات', 'Services')}</h2>
                 </div>
-                <p className="adm-muted">كل خدمة في الموقع بتفتح صفحة بأنواعها. عدّل الاسم والوصف والأنواع من هنا.</p>
+                <p className="adm-muted">{t('كل خدمة في الموقع بتفتح صفحة بأنواعها. عدّل الاسم والوصف والأنواع من هنا.', 'Each service opens a page of types. Edit the name, the description and the types here.')}</p>
                 <div className="adm-svclist">
                     {data.services.map((s) => (
                         <button key={s.id} className="adm-svcrow" onClick={() => setOpenId(s.id)}>
                             <span className="adm-svcicon" aria-hidden>{s.icon}</span>
                             <span className="adm-svcmain">
                                 <b>{s.name.ar}</b>
-                                <small>{s.items.length} أنواع</small>
+                                <small>{t(`${s.items.length} أنواع`, `${s.items.length} types`)}</small>
                             </span>
                             <span aria-hidden>›</span>
                         </button>
@@ -49,7 +51,7 @@ export function Services({ data, mutate }: {
         <main className="adm-main">
             <div className="adm-listhead">
                 <h2 className="adm-h">{service.name.ar}</h2>
-                <button className="adm-mini" onClick={() => setOpenId(null)}>رجوع</button>
+                <button className="adm-mini" onClick={() => setOpenId(null)}>{t('رجوع', 'Back')}</button>
             </div>
 
             <section className="adm-card">
@@ -60,14 +62,14 @@ export function Services({ data, mutate }: {
                         </button>
                     ))}
                 </div>
-                <label className="adm-field">اسم الخدمة
+                <label className="adm-field">{t('اسم الخدمة', 'Service name')}
                     <input
                         dir={active.dir}
                         value={service.name[lang]}
                         onChange={(e) => update((s) => ({ ...s, name: { ...s.name, [lang]: e.target.value } }))}
                     />
                 </label>
-                <label className="adm-field">وصف مختصر
+                <label className="adm-field">{t('وصف مختصر', 'Short description')}
                     <input
                         dir={active.dir}
                         value={service.desc[lang]}
@@ -75,12 +77,12 @@ export function Services({ data, mutate }: {
                     />
                 </label>
 
-                <span className="adm-label">الأنواع</span>
+                <span className="adm-label">{t('الأنواع', 'Types')}</span>
                 {service.items.map((item, i) => (
                     <div className="adm-svcitem" key={`${service.id}-${i}`}>
                         <input
                             dir={active.dir}
-                            placeholder="اسم النوع"
+                            placeholder={t('اسم النوع', 'Type name')}
                             value={item.name[lang]}
                             onChange={(e) => update((s) => ({
                                 ...s,
@@ -89,7 +91,7 @@ export function Services({ data, mutate }: {
                         />
                         <input
                             dir={active.dir}
-                            placeholder="وصف قصير"
+                            placeholder={t('وصف قصير', 'Short description')}
                             value={item.desc[lang]}
                             onChange={(e) => update((s) => ({
                                 ...s,
@@ -99,13 +101,13 @@ export function Services({ data, mutate }: {
                         <button
                             className="adm-mini adm-mini-danger"
                             onClick={() => update((s) => ({ ...s, items: s.items.filter((_, j) => j !== i) }))}
-                        >حذف</button>
+                        >{t('حذف', 'Delete')}</button>
                     </div>
                 ))}
                 <button
                     className="adm-btn adm-btn-block"
                     onClick={() => update((s) => ({ ...s, items: [...s.items, { name: { ...EMPTY }, desc: { ...EMPTY } }] }))}
-                >+ إضافة نوع</button>
+                >+ {t('إضافة نوع', 'Add a type')}</button>
             </section>
         </main>
     );
