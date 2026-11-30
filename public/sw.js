@@ -1,5 +1,5 @@
 /* Goldy Optics service worker — offline shell + installable PWA. */
-const CACHE = 'goldy-optics-v2';
+const CACHE = 'goldy-optics-v3';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -28,7 +28,9 @@ self.addEventListener('fetch', (event) => {
     if (req.mode === 'navigate') {
         event.respondWith((async () => {
             try {
-                const fresh = await fetch(req);
+                // No-store: a new deploy must reach the browser at once, even when
+                // the host sends a long cache lifetime for HTML.
+                const fresh = await fetch(req, { cache: 'no-store' });
                 const cache = await caches.open(CACHE);
                 cache.put('/index.html', fresh.clone()).catch(() => {});
                 return fresh;
