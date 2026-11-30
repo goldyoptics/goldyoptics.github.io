@@ -57,6 +57,14 @@ export const STRINGS: Record<string, L> = {
         cs: 'Sluneční a dioptrické brýle v ušlechtilých obroučkách, čočky na míru, vyšetření zraku v obchodě.',
         pl: 'Okulary przeciwsłoneczne i korekcyjne w szlachetnych oprawach, soczewki na receptę, badanie wzroku na miejscu.',
     },
+    themeDark: {
+        ar: 'الوضع الليلي', en: 'Dark mode', ru: 'Тёмная тема',
+        de: 'Dunkelmodus', cs: 'Tmavý režim', pl: 'Tryb ciemny',
+    },
+    themeLight: {
+        ar: 'الوضع النهاري', en: 'Light mode', ru: 'Светлая тема',
+        de: 'Hellmodus', cs: 'Světlý režim', pl: 'Tryb jasny',
+    },
     ctaWhatsApp: {
         ar: 'اطلب على واتساب', en: 'Order on WhatsApp', ru: 'Заказать в WhatsApp',
         de: 'Per WhatsApp bestellen', cs: 'Objednat přes WhatsApp', pl: 'Zamów przez WhatsApp',

@@ -586,3 +586,61 @@ html[lang='ar'] .seab-owner { letter-spacing: 0; }
 .seab-turntable { display: grid; place-items: center; overflow: hidden; }
 .seab-turntable img { max-width: 92%; max-height: 92%; object-fit: contain; cursor: grab; touch-action: none; transition: transform 0.08s linear; }
 .seab-turntable img:active { cursor: grabbing; }
+
+/* ---------- Light / dark theme ---------- */
+html[data-theme='dark'] { background: #0b1214; }
+html[data-theme='dark'] body { background: #0b1214; }
+[data-theme='dark'].seab-root { background: #0b1214; color: #e8efec; }
+[data-theme='dark'] .seab-langs { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); }
+[data-theme='dark'] .seab-lang { color: #dbe8e5; }
+[data-theme='dark'] .seab-lang:hover { background: rgba(255, 255, 255, 0.1); }
+[data-theme='dark'] .seab-lang.is-active { background: #17a7ab; color: #04191a; }
+[data-theme='dark'] .seab-h2 { color: #8fe3e0; }
+[data-theme='dark'] .seab-h3,
+[data-theme='dark'] .seab-value { color: #eaf2ef; }
+[data-theme='dark'] .seab-desc,
+[data-theme='dark'] .seab-hint,
+[data-theme='dark'] .seab-viewer-hint,
+[data-theme='dark'] .seab-viewer-loading span { color: #a5b5b1; }
+[data-theme='dark'] .seab-card,
+[data-theme='dark'] .seab-svc,
+[data-theme='dark'] .seab-visit-card,
+[data-theme='dark'] .seab-modal-card { background: #142024; border-color: rgba(255, 255, 255, 0.08); }
+[data-theme='dark'] .seab-card { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45); }
+[data-theme='dark'] .seab-spec-row { background: #1a282c; }
+[data-theme='dark'] .seab-spec-row dt { color: #9db0ac; }
+[data-theme='dark'] .seab-spec-row dd { color: #eaf2ef; }
+[data-theme='dark'] .seab-price { background: #103037; color: #8fe3e0; }
+[data-theme='dark'] .seab-svc-icon { background: #103037; color: #7fe0dd; }
+[data-theme='dark'] .seab-modal-close { background: rgba(20, 32, 36, 0.92); color: #dff4f3; }
+[data-theme='dark'] .seab-badge.is-in { background: #0e3223; color: #6ee7a8; }
+[data-theme='dark'] .seab-badge.is-out { background: #3a1d17; color: #ffb4a2; }
+[data-theme='dark'] .seab-demo { background: #3a1d17; border-color: #5a2c22; color: #ffc2ae; }
+[data-theme='dark'] .seab-more { color: #7fe0dd; }
+[data-theme='dark'] .seab-footer { background: #0a3235; }
+[data-theme='dark'] .seab-viewer-stage { background: #101a1e; }
+[data-theme='dark'] .seab-viewer::after { background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); }
+[data-theme='dark'] .seab-turntable { background: #101a1e; }
+[data-theme='dark'] .seab-sheet,
+[data-theme='dark'] .seab-detail { color: #e8efec; }
+[data-theme='dark'] .seab-cta-row .seab-btn-teal { background: #17a7ab; color: #04191a !important; }
+
+.seab-theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #e4ddcf;
+    background: #ffffff;
+    color: #0e5f63;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.seab-theme:hover { background: #eef7f6; }
+[data-theme='dark'] .seab-theme { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); color: #ffd79a; }
+[data-theme='dark'] .seab-theme:hover { background: rgba(255, 255, 255, 0.13); }
+.seab-topbar-tools { display: flex; align-items: center; gap: 8px; }

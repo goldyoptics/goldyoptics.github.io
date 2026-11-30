@@ -89,6 +89,37 @@ export function App() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
+    // Light / dark theme: follows the system until the visitor picks one.
+    const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+        try {
+            const saved = localStorage.getItem('goldy-theme');
+            if (saved === 'light' || saved === 'dark') return saved;
+        } catch { /* private mode */ }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    });
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1214' : '#0e5f63');
+    }, [theme]);
+    useEffect(() => {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onChange = (e: MediaQueryListEvent) => {
+            let saved: string | null = null;
+            try { saved = localStorage.getItem('goldy-theme'); } catch { /* private mode */ }
+            if (!saved) setTheme(e.matches ? 'dark' : 'light');
+        };
+        mq.addEventListener('change', onChange);
+        return () => mq.removeEventListener('change', onChange);
+    }, []);
+    const toggleTheme = () => {
+        setTheme((prev) => {
+            const next = prev === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('goldy-theme', next); } catch { /* private mode */ }
+            return next;
+        });
+    };
+
     // Lock background scroll while the product detail is open.
     useEffect(() => {
         document.body.style.overflow = open ? 'hidden' : '';
@@ -107,16 +138,25 @@ export function App() {
             <div className="seab-root">
                 <header className="seab-topbar">
                     <span className="seab-brand">Goldy <em>Optics</em></span>
-                    <nav className="seab-langs" aria-label="Language" dir="ltr">
-                        {LANGS.map((l) => (
-                            <button
-                                key={l.code}
-                                type="button"
-                                className={l.code === lang ? 'seab-lang is-active' : 'seab-lang'}
-                                onClick={() => setLang(l.code)}
-                            >{l.label}</button>
-                        ))}
-                    </nav>
+                    <div className="seab-topbar-tools">
+                        <button
+                            type="button"
+                            className="seab-theme"
+                            onClick={toggleTheme}
+                            aria-label={theme === 'dark' ? t('themeLight') : t('themeDark')}
+                            title={theme === 'dark' ? t('themeLight') : t('themeDark')}
+                        >{theme === 'dark' ? '☀' : '☾'}</button>
+                        <nav className="seab-langs" aria-label="Language" dir="ltr">
+                            {LANGS.map((l) => (
+                                <button
+                                    key={l.code}
+                                    type="button"
+                                    className={l.code === lang ? 'seab-lang is-active' : 'seab-lang'}
+                                    onClick={() => setLang(l.code)}
+                                >{l.label}</button>
+                            ))}
+                        </nav>
+                    </div>
                 </header>
 
                 <main>
