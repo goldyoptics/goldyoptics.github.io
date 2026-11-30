@@ -1,0 +1,448 @@
+// Goldy Optics — لوحة تحكم تجريبية (front-end demo, no real backend)
+// All state lives in the browser (localStorage). Nothing is sent anywhere.
+import { useEffect, useMemo, useState } from 'react';
+import {
+    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES,
+    type DemoProduct, type Lang, type StoreSettings,
+} from './content';
+
+type Screen = 'login' | 'dashboard' | 'products' | 'editor' | 'settings';
+
+interface PubState { pending: number; lastPublished: string }
+
+interface Persisted {
+    products: DemoProduct[];
+    settings: StoreSettings;
+    pub: PubState;
+}
+
+const STORE_KEY = 'goldy-admin-demo-v1';
+
+function defaults(): Persisted {
+    return {
+        products: DEFAULT_PRODUCTS,
+        settings: DEFAULT_SETTINGS,
+        pub: { pending: 0, lastPublished: new Date().toISOString() },
+    };
+}
+
+// The demo host can sandbox storage, so every access is guarded;
+// without storage the demo still works for the session (in-memory).
+const storage = {
+    get(): string | null {
+        try { return localStorage.getItem(STORE_KEY); } catch { return null; }
+    },
+    set(v: string) {
+        try { localStorage.setItem(STORE_KEY, v); } catch { /* storage unavailable */ }
+    },
+};
+
+function load(): Persisted {
+    try {
+        const raw = storage.get();
+        if (raw) return JSON.parse(raw) as Persisted;
+    } catch { /* fall through to defaults */ }
+    return defaults();
+}
+
+const fmtPrice = (n: number) => `${n.toLocaleString('en-EG')} ج.م`;
+const fmtDate = (iso: string) =>
+    new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+
+export function App() {
+    const [data, setData] = useState<Persisted>(load);
+    const [screen, setScreen] = useState<Screen>('login');
+    const [authed, setAuthed] = useState(false);
+    const [editingId, setEditingId] = useState<string | 'new' | null>(null);
+
+    useEffect(() => {
+        storage.set(JSON.stringify(data));
+    }, [data]);
+
+    // Every mutation marks unpublished changes, like a real CMS draft flow.
+    const mutate = (fn: (d: Persisted) => Persisted) =>
+        setData((d) => { const next = fn(d); return { ...next, pub: { ...next.pub, pending: next.pub.pending + 1 } }; });
+
+    const publish = () =>
+        setData((d) => ({ ...d, pub: { pending: 0, lastPublished: new Date().toISOString() } }));
+
+    const go = (s: Screen) => { setScreen(s); window.scrollTo({ top: 0 }); };
+
+    const openEditor = (id: string | 'new') => { setEditingId(id); go('editor'); };
+
+    if (!authed || screen === 'login') {
+        return <Login onEnter={() => { setAuthed(true); go('dashboard'); }} />;
+    }
+
+    return (
+        <div className="adm-shell">
+            <header className="adm-top">
+                <div className="adm-brand">
+                    <span className="adm-logo">Goldy <b>Optics</b></span>
+                    <span className="adm-sub">لوحة التحكم</span>
+                </div>
+                <button className="adm-logout" onClick={() => { setAuthed(false); go('login'); }}>خروج</button>
+            </header>
+
+            <div className="adm-demobar">نسخة تجريبية — التعديلات تُحفظ في هذا المتصفح فقط ولا تغيّر موقعًا حقيقيًا.</div>
+
+            {screen === 'dashboard' && (
+                <Dashboard data={data} publish={publish} go={go} openEditor={openEditor} />
+            )}
+            {screen === 'products' && (
+                <Products data={data} mutate={mutate} openEditor={openEditor} />
+            )}
+            {screen === 'editor' && editingId !== null && (
+                <Editor
+                    key={String(editingId)}
+                    productId={editingId}
+                    data={data}
+                    mutate={mutate}
+                    done={() => go('products')}
+                />
+            )}
+            {screen === 'settings' && (
+                <Settings data={data} mutate={mutate} reset={() => setData(defaults())} />
+            )}
+
+            <nav className="adm-nav">
+                <button className={screen === 'dashboard' ? 'on' : ''} onClick={() => go('dashboard')}>
+                    <i>⌂</i>الرئيسية
+                </button>
+                <button className={screen === 'products' || screen === 'editor' ? 'on' : ''} onClick={() => go('products')}>
+                    <i>◫</i>المنتجات
+                </button>
+                <button className={screen === 'settings' ? 'on' : ''} onClick={() => go('settings')}>
+                    <i>⚙</i>الإعدادات
+                </button>
+            </nav>
+        </div>
+    );
+}
+
+/* ------------------------------ Login ------------------------------ */
+
+function Login({ onEnter }: { onEnter: () => void }) {
+    const [user, setUser] = useState('manager');
+    const [pass, setPass] = useState('demo1234');
+    return (
+        <div className="adm-login">
+            <div className="adm-login-card">
+                <span className="adm-login-logo">Goldy <b>Optics</b></span>
+                <h1>لوحة تحكم المتجر</h1>
+                <p className="adm-login-note">
+                    شاشة دخول تجريبية: أي اسم مستخدم وكلمة مرور تعمل هنا.
+                </p>
+                <label>اسم المستخدم
+                    <input value={user} onChange={(e) => setUser(e.target.value)} dir="ltr" />
+                </label>
+                <label>كلمة المرور
+                    <input type="password" value={pass} onChange={(e) => setPass(e.target.value)} dir="ltr" />
+                </label>
+                <button className="adm-btn adm-btn-coral adm-btn-block" onClick={onEnter}>دخول</button>
+                <span className="adm-login-demo">عرض تجريبي — لا توجد قاعدة بيانات حقيقية</span>
+            </div>
+        </div>
+    );
+}
+
+/* ---------------------------- Dashboard ---------------------------- */
+
+function Dashboard({ data, publish, go, openEditor }: {
+    data: Persisted; publish: () => void;
+    go: (s: Screen) => void; openEditor: (id: string | 'new') => void;
+}) {
+    const total = data.products.length;
+    const available = data.products.filter((p) => p.inStock && !p.hidden).length;
+    const hidden = data.products.filter((p) => p.hidden).length;
+    const pending = data.pub.pending;
+
+    return (
+        <main className="adm-main">
+            <h2 className="adm-h">أهلًا بك 👋</h2>
+            <p className="adm-muted">نظرة سريعة على حالة متجرك اليوم.</p>
+
+            <section className={`adm-pub ${pending ? 'is-pending' : 'is-live'}`}>
+                <div className="adm-pub-row">
+                    <span className="adm-dot" />
+                    <div>
+                        {pending === 0 ? (
+                            <>
+                                <b>الموقع منشور</b>
+                                <small>آخر نشر: {fmtDate(data.pub.lastPublished)}</small>
+                            </>
+                        ) : (
+                            <>
+                                <b>لديك {pending} {pending === 1 ? 'تغيير' : 'تغييرات'} بانتظار النشر</b>
+                                <small>لن تظهر على الموقع حتى تنشرها</small>
+                            </>
+                        )}
+                    </div>
+                </div>
+                {pending > 0 && (
+                    <button className="adm-btn adm-btn-coral adm-btn-block" onClick={publish}>
+                        انشر التغييرات الآن
+                    </button>
+                )}
+            </section>
+
+            <section className="adm-stats">
+                <div className="adm-stat"><b>{total}</b><span>منتج</span></div>
+                <div className="adm-stat"><b>{available}</b><span>متوفر</span></div>
+                <div className="adm-stat"><b>{hidden}</b><span>مخفي</span></div>
+            </section>
+
+            <section className="adm-actions">
+                <button className="adm-action" onClick={() => go('products')}>
+                    <i>◫</i>
+                    <b>إدارة المنتجات</b>
+                    <small>تعديل، إخفاء، حذف، إضافة</small>
+                </button>
+                <button className="adm-action" onClick={() => go('settings')}>
+                    <i>⚙</i>
+                    <b>بيانات التواصل</b>
+                    <small>واتساب، الهاتف، العنوان، المواعيد</small>
+                </button>
+                <button className="adm-action" onClick={() => openEditor('new')}>
+                    <i>＋</i>
+                    <b>أضف منتجًا جديدًا</b>
+                    <small>صورة وسعر واسم بست لغات</small>
+                </button>
+                <a className="adm-action" href="/" target="_blank" rel="noreferrer">
+                    <i>↗</i>
+                    <b>معاينة موقع المتجر</b>
+                    <small>النسخة التجريبية كما يراها الزائر</small>
+                </a>
+            </section>
+        </main>
+    );
+}
+
+/* ---------------------------- Products ----------------------------- */
+
+function Products({ data, mutate, openEditor }: {
+    data: Persisted;
+    mutate: (fn: (d: Persisted) => Persisted) => void;
+    openEditor: (id: string | 'new') => void;
+}) {
+    const [confirmId, setConfirmId] = useState<string | null>(null);
+
+    const toggle = (id: string, key: 'inStock' | 'hidden') =>
+        mutate((d) => ({
+            ...d,
+            products: d.products.map((p) => (p.id === id ? { ...p, [key]: !p[key] } : p)),
+        }));
+
+    const remove = (id: string) =>
+        mutate((d) => ({ ...d, products: d.products.filter((p) => p.id !== id) }));
+
+    return (
+        <main className="adm-main">
+            <div className="adm-listhead">
+                <div>
+                    <h2 className="adm-h">المنتجات</h2>
+                    <p className="adm-muted">{data.products.length} منتجات في الكتالوج</p>
+                </div>
+                <button className="adm-btn adm-btn-coral" onClick={() => openEditor('new')}>＋ منتج جديد</button>
+            </div>
+
+            <div className="adm-plist">
+                {data.products.map((p) => (
+                    <article key={p.id} className={`adm-prow ${p.hidden ? 'is-hidden' : ''}`}>
+                        <img src={p.img} alt={p.name.ar} />
+                        <div className="adm-pinfo">
+                            <b>{p.name.ar}</b>
+                            <span className="adm-price">{fmtPrice(p.price)}</span>
+                            <div className="adm-toggles">
+                                <label className="adm-switch">
+                                    <input type="checkbox" checked={p.inStock} onChange={() => toggle(p.id, 'inStock')} />
+                                    <span className="adm-slider" />
+                                    <em>متوفر</em>
+                                </label>
+                                <label className="adm-switch">
+                                    <input type="checkbox" checked={!p.hidden} onChange={() => toggle(p.id, 'hidden')} />
+                                    <span className="adm-slider" />
+                                    <em>ظاهر</em>
+                                </label>
+                            </div>
+                        </div>
+                        <div className="adm-pbtns">
+                            <button className="adm-mini" onClick={() => openEditor(p.id)}>تعديل</button>
+                            {confirmId === p.id ? (
+                                <>
+                                    <button className="adm-mini adm-mini-danger" onClick={() => { remove(p.id); setConfirmId(null); }}>تأكيد الحذف</button>
+                                    <button className="adm-mini" onClick={() => setConfirmId(null)}>تراجع</button>
+                                </>
+                            ) : (
+                                <button className="adm-mini adm-mini-outline" onClick={() => setConfirmId(p.id)}>حذف</button>
+                            )}
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </main>
+    );
+}
+
+/* ----------------------------- Editor ------------------------------ */
+
+function Editor({ productId, data, mutate, done }: {
+    productId: string | 'new';
+    data: Persisted;
+    mutate: (fn: (d: Persisted) => Persisted) => void;
+    done: () => void;
+}) {
+    const isNew = productId === 'new';
+    const existing = !isNew ? data.products.find((p) => p.id === productId) : undefined;
+
+    const [img, setImg] = useState(existing?.img ?? PHOTO_CHOICES[0].src);
+    const [price, setPrice] = useState(existing ? String(existing.price) : '');
+    const [name, setName] = useState<Record<Lang, string>>(
+        existing ? { ...existing.name } : { ar: '', en: '', ru: '', de: '', cs: '', pl: '' },
+    );
+    const [inStock, setInStock] = useState(existing?.inStock ?? true);
+    const [lang, setLang] = useState<Lang>('ar');
+    const [pickerOpen, setPickerOpen] = useState(false);
+
+    const valid = name.ar.trim().length > 0 && Number(price) > 0;
+
+    const save = () => {
+        if (!valid) return;
+        mutate((d) => {
+            if (isNew) {
+                const id = `p-${Date.now()}`;
+                return {
+                    ...d,
+                    products: [{ id, img, price: Number(price), name: { ...name }, inStock, hidden: false }, ...d.products],
+                };
+            }
+            return {
+                ...d,
+                products: d.products.map((p) =>
+                    p.id === productId ? { ...p, img, price: Number(price), name: { ...name }, inStock } : p),
+            };
+        });
+        done();
+    };
+
+    const active = LANGS.find((l) => l.code === lang)!;
+
+    return (
+        <main className="adm-main">
+            <div className="adm-listhead">
+                <h2 className="adm-h">{isNew ? 'منتج جديد' : 'تعديل المنتج'}</h2>
+                <button className="adm-mini" onClick={done}>إلغاء</button>
+            </div>
+
+            <section className="adm-card">
+                <span className="adm-label">صورة المنتج</span>
+                <div className="adm-photo" onClick={() => setPickerOpen(true)}>
+                    <img src={img} alt="الصورة المختارة" />
+                    <span className="adm-photo-cta">اضغط لتغيير الصورة</span>
+                </div>
+
+                <label className="adm-field">السعر (جنيه مصري)
+                    <input inputMode="numeric" dir="ltr" placeholder="مثال: 2450"
+                        value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9]/g, ''))} />
+                </label>
+
+                <span className="adm-label">اسم المنتج بكل اللغات</span>
+                <div className="adm-langtabs">
+                    {LANGS.map((l) => (
+                        <button key={l.code}
+                            className={`${lang === l.code ? 'on' : ''} ${name[l.code].trim() ? 'has' : ''}`}
+                            onClick={() => setLang(l.code)}>
+                            {l.label}
+                        </button>
+                    ))}
+                </div>
+                <input
+                    className="adm-langinput"
+                    dir={active.dir}
+                    placeholder={active.code === 'ar' ? 'الاسم بالعربية (مطلوب)' : `Name (${active.label})`}
+                    value={name[lang]}
+                    onChange={(e) => setName({ ...name, [lang]: e.target.value })}
+                />
+                <small className="adm-muted">اللغات ذات النقطة الخضراء لها اسم بالفعل.</small>
+
+                <label className="adm-switch adm-switch-row">
+                    <input type="checkbox" checked={inStock} onChange={() => setInStock(!inStock)} />
+                    <span className="adm-slider" />
+                    <em>متوفر في المخزون</em>
+                </label>
+
+                <button className="adm-btn adm-btn-coral adm-btn-block" disabled={!valid} onClick={save}>
+                    {isNew ? 'إضافة المنتج' : 'حفظ التعديلات'}
+                </button>
+                {!valid && <small className="adm-muted">أدخل الاسم بالعربية والسعر أولًا.</small>}
+            </section>
+
+            {pickerOpen && (
+                <div className="adm-modal" onClick={() => setPickerOpen(false)}>
+                    <div className="adm-modal-card" onClick={(e) => e.stopPropagation()}>
+                        <b>اختر صورة</b>
+                        <small className="adm-muted">في النظام الحقيقي يرفع المالك صورًا من هاتفه.</small>
+                        <div className="adm-photogrid">
+                            {PHOTO_CHOICES.map((c) => (
+                                <button key={c.src} className={img === c.src ? 'on' : ''}
+                                    onClick={() => { setImg(c.src); setPickerOpen(false); }}>
+                                    <img src={c.src} alt={c.label} />
+                                </button>
+                            ))}
+                        </div>
+                        <button className="adm-mini" onClick={() => setPickerOpen(false)}>إغلاق</button>
+                    </div>
+                </div>
+            )}
+        </main>
+    );
+}
+
+/* ----------------------------- Settings ---------------------------- */
+
+function Settings({ data, mutate, reset }: {
+    data: Persisted;
+    mutate: (fn: (d: Persisted) => Persisted) => void;
+    reset: () => void;
+}) {
+    const [form, setForm] = useState<StoreSettings>({ ...data.settings });
+    const [saved, setSaved] = useState(false);
+
+    const set = (k: keyof StoreSettings) => (e: React.ChangeEvent<HTMLInputElement>) =>
+        { setForm({ ...form, [k]: e.target.value }); setSaved(false); };
+
+    const save = () => {
+        mutate((d) => ({ ...d, settings: { ...form } }));
+        setSaved(true);
+    };
+
+    return (
+        <main className="adm-main">
+            <h2 className="adm-h">بيانات التواصل والمتجر</h2>
+            <p className="adm-muted">تظهر هذه البيانات في قسم «زورونا» وعلى زر واتساب في الموقع.</p>
+
+            <section className="adm-card">
+                <label className="adm-field">رقم واتساب (بصيغة دولية)
+                    <input dir="ltr" value={form.whatsapp} onChange={set('whatsapp')} />
+                </label>
+                <label className="adm-field">رقم الهاتف
+                    <input dir="ltr" value={form.phone} onChange={set('phone')} />
+                </label>
+                <label className="adm-field">العنوان
+                    <input value={form.address} onChange={set('address')} />
+                </label>
+                <label className="adm-field">مواعيد العمل
+                    <input value={form.hours} onChange={set('hours')} />
+                </label>
+                <button className="adm-btn adm-btn-coral adm-btn-block" onClick={save}>حفظ البيانات</button>
+                {saved && <small className="adm-saved">✓ تم الحفظ — بانتظار النشر</small>}
+            </section>
+
+            <section className="adm-card adm-danger">
+                <b>إعادة ضبط العرض التجريبي</b>
+                <p className="adm-muted">ترجع كل المنتجات والبيانات إلى العينة الأصلية.</p>
+                <button className="adm-mini adm-mini-danger" onClick={reset}>إعادة الضبط الآن</button>
+            </section>
+        </main>
+    );
+}

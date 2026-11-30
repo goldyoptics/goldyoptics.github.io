@@ -1,0 +1,4 @@
+/* Standalone site shell (replaces the file-host card wrapper). */
+html, body { margin: 0; padding: 0; background: #f6f3ec; }
+.seab-root { margin: 0 !important; min-height: 100vh; }
+.seab-app { display: block; }

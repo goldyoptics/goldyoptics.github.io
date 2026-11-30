@@ -1,0 +1,73 @@
+{
+  "_comment": "PLACEHOLDER CONTENT — DEMO ONLY. Store identity, contact details and services. Single source for everything the admin panel's settings screen edits. whatsapp must be international format without + (used in wa.me links). mapsUrl: replace with the store's real Google Maps pin.",
+  "storeName": "Goldy Optics",
+  "whatsapp": "201000000000",
+  "phone": "+20 100 000 0000",
+  "address": {
+    "ar": "طريق شيراتون، الغردقة، البحر الأحمر",
+    "en": "Sheraton Road, Hurghada, Red Sea",
+    "ru": "Шератон-роуд, Хургада, Красное море",
+    "de": "Sheraton Road, Hurghada, Rotes Meer",
+    "cs": "Sheraton Road, Hurghada, Rudé moře",
+    "pl": "Sheraton Road, Hurghada, Morze Czerwone"
+  },
+  "hours": {
+    "ar": "يوميًا من 10 صباحًا حتى 11 مساءً",
+    "en": "Daily 10:00 AM to 11:00 PM",
+    "ru": "Ежедневно с 10:00 до 23:00",
+    "de": "Täglich 10:00 bis 23:00 Uhr",
+    "cs": "Denně 10:00 až 23:00",
+    "pl": "Codziennie 10:00 do 23:00"
+  },
+  "mapsUrl": "https://www.google.com/maps/search/Sheraton+Road+Hurghada",
+  "services": [
+    {
+      "icon": "◎",
+      "name": { "ar": "فحص نظر", "en": "Eye test", "ru": "Проверка зрения", "de": "Sehtest", "cs": "Vyšetření zraku", "pl": "Badanie wzroku" },
+      "desc": {
+        "ar": "فحص نظر داخل المحل وتحديث مقاسات عدساتك.",
+        "en": "In-store eye test and prescription update.",
+        "ru": "Проверка зрения в магазине и обновление рецепта.",
+        "de": "Sehtest im Laden und Anpassung Ihrer Werte.",
+        "cs": "Vyšetření zraku v obchodě a aktualizace dioptrií.",
+        "pl": "Badanie wzroku na miejscu i aktualizacja recepty."
+      }
+    },
+    {
+      "icon": "◐",
+      "name": { "ar": "عدسات طبية", "en": "Prescription lenses", "ru": "Диоптрийные линзы", "de": "Gläser mit Sehstärke", "cs": "Dioptrické čočky", "pl": "Soczewki korekcyjne" },
+      "desc": {
+        "ar": "تركيب عدسات طبية في أي إطار تختاره.",
+        "en": "Prescription lenses fitted into any frame you choose.",
+        "ru": "Изготовление линз по рецепту в любую выбранную оправу.",
+        "de": "Ihre Sehstärke in jedem Gestell Ihrer Wahl.",
+        "cs": "Dioptrické čočky zabudované do jakékoli obroučky dle výběru.",
+        "pl": "Soczewki korekcyjne montowane w dowolnej wybranej oprawie."
+      }
+    },
+    {
+      "icon": "☀",
+      "name": { "ar": "نظارات شمس", "en": "Sunglasses", "ru": "Солнцезащитные очки", "de": "Sonnenbrillen", "cs": "Sluneční brýle", "pl": "Okulary przeciwsłoneczne" },
+      "desc": {
+        "ar": "تشكيلة نظارات شمس بحماية UV كاملة، مناسبة لشمس الغردقة.",
+        "en": "Full UV-protection sunglasses, made for Hurghada sun.",
+        "ru": "Очки с полной UV-защитой, идеальные для солнца Хургады.",
+        "de": "Sonnenbrillen mit vollem UV-Schutz für die Sonne Hurghadas.",
+        "cs": "Brýle s plnou UV ochranou, stvořené pro hurghadské slunce.",
+        "pl": "Okulary z pełną ochroną UV, stworzone na słońce Hurghady."
+      }
+    },
+    {
+      "icon": "⚒",
+      "name": { "ar": "تصليح وضبط", "en": "Repairs & fitting", "ru": "Ремонт и подгонка", "de": "Reparatur & Anpassung", "cs": "Opravy a seřízení", "pl": "Naprawa i dopasowanie" },
+      "desc": {
+        "ar": "تصليح سريع وضبط الإطارات على وشك بالظبط.",
+        "en": "Quick repairs and frames fitted to your face.",
+        "ru": "Быстрый ремонт и точная подгонка оправы.",
+        "de": "Schnelle Reparaturen und perfekter Sitz Ihrer Brille.",
+        "cs": "Rychlé opravy a přesné seřízení brýlí na obličej.",
+        "pl": "Szybkie naprawy i idealne dopasowanie opraw do twarzy."
+      }
+    }
+  ]
+}

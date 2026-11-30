@@ -1,0 +1,332 @@
+/* Goldy Optics v2 "sea breeze" — ivory, deep teal, coral. Mobile-first. Classes prefixed seab-. */
+
+.seab-root {
+    margin: -24px;
+    background: #f6f3ec;
+    color: #10383a;
+    font-size: 14px;
+    line-height: 24px;
+    padding-bottom: 8px;
+}
+@media (min-width: 768px) {
+    .seab-root { margin: -36px; }
+}
+
+.seab-root a { color: #0e8388; text-decoration: none; }
+.seab-root a:hover { text-decoration: underline; }
+
+/* Top bar */
+.seab-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+}
+.seab-brand { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+.seab-brand em { font-style: normal; color: #0e8388; }
+.seab-langs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border: 1px solid #e4ddcf;
+    border-radius: 999px;
+    padding: 4px;
+}
+.seab-lang {
+    border: none;
+    background: transparent;
+    color: #10383a;
+    border-radius: 999px;
+    padding: 5px 10px;
+    min-height: 30px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.seab-lang.is-active { background: #0e8388; color: #ffffff; font-weight: 600; }
+
+/* Hero */
+.seab-hero {
+    background: linear-gradient(160deg, #0e5f63 0%, #0e8388 55%, #17a7ab 100%);
+    color: #ffffff;
+    padding: 28px 20px 72px;
+    border-radius: 0 0 36px 36px;
+}
+@media (min-width: 900px) {
+    .seab-hero { padding: 48px 36px 96px; border-radius: 0 0 48px 48px; }
+}
+.seab-kicker { color: #c9efee; font-size: 13px; margin: 0 0 8px; }
+.seab-h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 0 0 12px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+@media (min-width: 768px) { .seab-h1 { font-size: 44px; max-width: 620px; } }
+.seab-sub { margin: 0 0 20px; color: #dff4f3; max-width: 480px; }
+.seab-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Buttons */
+.seab-btn {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 12px 22px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.seab-btn:hover { text-decoration: none; }
+.seab-btn-coral { background: #ff6b4a; color: #ffffff !important; box-shadow: 0 6px 18px rgba(255, 107, 74, 0.35); }
+.seab-btn-coral:hover { background: #ff7d5f; }
+.seab-btn-ghost { border: 1.5px solid rgba(255, 255, 255, 0.75); color: #ffffff !important; }
+.seab-btn-teal { background: #0e8388; color: #ffffff !important; font-size: 13px; padding: 10px 18px; min-height: 40px; }
+.seab-btn-big { font-size: 16px; padding: 15px 34px; }
+
+/* Hero image, pulled up over the gradient */
+.seab-hero-img {
+    margin: -52px 20px 0;
+    position: relative;
+}
+.seab-hero-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(16, 56, 58, 0.25);
+}
+@media (min-width: 900px) {
+    .seab-hero-img { margin: -64px 36px 0; max-width: 720px; margin-inline-start: auto; margin-inline-end: auto; }
+}
+
+/* Demo ribbon */
+.seab-demo {
+    margin: 16px 20px 0;
+    padding: 10px 16px;
+    background: #ffe9e2;
+    border: 1px solid #ffc9b8;
+    color: #b3401f;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+}
+@media (min-width: 900px) { .seab-demo { margin-inline: 36px; } }
+
+/* Sections */
+.seab-section { padding: 32px 0 4px; }
+.seab-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 20px;
+}
+@media (min-width: 900px) { .seab-section-head, .seab-section > .seab-h2 { padding-inline: 36px; } }
+.seab-h2 {
+    font-size: 20px;
+    color: #0e5f63;
+    margin: 0 0 14px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    padding: 0 20px;
+}
+@media (min-width: 900px) { .seab-h2 { padding-inline: 36px; } }
+.seab-section-head .seab-h2 { padding: 0; }
+.seab-hint { font-size: 12px; color: #7d8a86; }
+.seab-h3 { font-size: 15px; margin: 0 0 4px; color: #10383a; font-weight: 700; }
+.seab-desc { font-size: 13px; line-height: 20px; margin: 0 0 10px; color: #5c6b68; }
+
+/* Catalog: snap carousel on mobile, grid on desktop */
+.seab-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 20px 16px;
+    -webkit-overflow-scrolling: touch;
+}
+.seab-card {
+    flex: 0 0 78%;
+    max-width: 320px;
+    scroll-snap-align: start;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(16, 56, 58, 0.10);
+}
+.seab-card img { width: 100%; height: auto; display: block; aspect-ratio: 1 / 1; object-fit: cover; }
+.seab-card-body { padding: 14px 16px 16px; }
+.seab-price {
+    display: inline-block;
+    background: #e3f4f3;
+    color: #0e5f63;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+}
+@media (min-width: 900px) {
+    .seab-track {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        overflow: visible;
+        padding-inline: 36px;
+    }
+    .seab-card { flex: none; max-width: none; }
+    .seab-hint { display: none; }
+}
+
+/* Services */
+.seab-svc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 20px;
+}
+@media (min-width: 900px) { .seab-svc-grid { grid-template-columns: repeat(4, 1fr); padding-inline: 36px; } }
+.seab-svc {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 16px 14px;
+    box-shadow: 0 6px 18px rgba(16, 56, 58, 0.08);
+}
+.seab-svc-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: #e3f4f3;
+    color: #0e8388;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+/* Visit */
+.seab-visit-card {
+    margin: 0 20px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 8px 24px rgba(16, 56, 58, 0.10);
+    display: grid;
+    gap: 12px;
+}
+@media (min-width: 900px) { .seab-visit-card { margin-inline: 36px; grid-template-columns: 1fr 1fr auto; align-items: center; } }
+.seab-visit-row { display: grid; gap: 2px; }
+.seab-label { font-size: 12px; color: #0e8388; font-weight: 700; }
+.seab-value { font-size: 15px; color: #10383a; }
+
+/* Footer */
+.seab-footer {
+    margin: 32px 20px 8px;
+    background: #0e5f63;
+    border-radius: 28px;
+    padding: 28px 20px;
+    text-align: center;
+}
+@media (min-width: 900px) { .seab-footer { margin-inline: 36px; } }
+.seab-footnote { margin: 14px 0 0; font-size: 12px; color: #bfe3e1; }
+
+/* ---------- final polish: detail view, stock badge ---------- */
+
+.seab-card { cursor: pointer; }
+.seab-card:focus-visible { outline: 3px solid #0e8388; outline-offset: 2px; }
+
+.seab-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.seab-more {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0e8388;
+}
+
+.seab-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 40, 45, 0.55);
+    display: grid;
+    place-items: end center;
+    z-index: 60;
+}
+.seab-modal-card {
+    background: #fff;
+    width: 100%;
+    max-width: 430px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    border-radius: 24px 24px 0 0;
+    position: relative;
+    animation: seab-up 0.22s ease;
+}
+@keyframes seab-up {
+    from { transform: translateY(24px); opacity: 0.6; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.seab-modal-close {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0e5f63;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.seab-modal-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+.seab-modal-body { padding: 18px 20px 26px; }
+.seab-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.seab-modal-head .seab-h2 { margin: 0; }
+
+.seab-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 4px 12px;
+    flex: none;
+}
+.seab-badge.is-in { background: #e7f5ee; color: #157347; }
+.seab-badge.is-out { background: #fdeceb; color: #b3402a; }
+
+.seab-modal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+.seab-price-big { font-size: 1.15rem; }
+
+@media (min-width: 640px) {
+    .seab-modal { place-items: center; }
+    .seab-modal-card {
+        border-radius: 24px;
+        max-width: 480px;
+    }
+    .seab-modal-img { height: 300px; }
+}

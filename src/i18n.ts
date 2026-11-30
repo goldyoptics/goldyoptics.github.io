@@ -1,0 +1,151 @@
+// UI strings (interface copy only). Product/store content lives in
+// src/data/*.json behind src/lib/store.ts.
+// PLACEHOLDER: ru/de/cs/pl are machine translations — have a native
+// speaker review them before launch.
+
+export type Lang = 'ar' | 'en' | 'ru' | 'de' | 'cs' | 'pl';
+
+export const LANGS: { code: Lang; label: string; dir: 'rtl' | 'ltr' }[] = [
+    { code: 'ar', label: 'عربي', dir: 'rtl' },
+    { code: 'en', label: 'EN', dir: 'ltr' },
+    { code: 'ru', label: 'RU', dir: 'ltr' },
+    { code: 'de', label: 'DE', dir: 'ltr' },
+    { code: 'cs', label: 'CS', dir: 'ltr' },
+    { code: 'pl', label: 'PL', dir: 'ltr' },
+];
+
+interface L { ar: string; en: string; ru: string; de: string; cs: string; pl: string }
+
+export const STRINGS: Record<string, L> = {
+    siteTitle: {
+        ar: 'جولدي أوبتيكس | نظارات شمسية وطبية في الغردقة',
+        en: 'Goldy Optics | Sunglasses & Optical Frames in Hurghada',
+        ru: 'Goldy Optics | Солнцезащитные и оптические очки в Хургаде',
+        de: 'Goldy Optics | Sonnenbrillen & Fassungen in Hurghada',
+        cs: 'Goldy Optics | Sluneční a dioptrické brýle v Hurghadě',
+        pl: 'Goldy Optics | Okulary przeciwsłoneczne i korekcyjne w Hurghadzie',
+    },
+    metaDesc: {
+        ar: 'محل نظارات في الغردقة: نظارات شمسية وطبية، فحص نظر داخل المحل، وتركيب عدسات. اطلب عبر واتساب.',
+        en: 'Optics store in Hurghada: sunglasses and prescription frames, in-store eye tests and lens fitting. Order via WhatsApp.',
+        ru: 'Оптика в Хургаде: солнцезащитные и диоптрийные очки, проверка зрения, изготовление линз. Заказ через WhatsApp.',
+        de: 'Optiker in Hurghada: Sonnenbrillen und Korrekturfassungen, Sehtest im Laden, Glasanfertigung. Bestellung per WhatsApp.',
+        cs: 'Optika v Hurghadě: sluneční a dioptrické brýle, vyšetření zraku v obchodě, výroba čoček. Objednávka přes WhatsApp.',
+        pl: 'Optyk w Hurghadzie: okulary przeciwsłoneczne i korekcyjne, badanie wzroku na miejscu, montaż soczewek. Zamów przez WhatsApp.',
+    },
+    tagline: {
+        ar: 'نظارات شمس وطبية فاخرة في قلب الغردقة',
+        en: 'Premium sunglasses and optical frames in the heart of Hurghada',
+        ru: 'Солнцезащитные и оптические очки премиум-класса в центре Хургады',
+        de: 'Premium-Sonnenbrillen und Fassungen im Herzen von Hurghada',
+        cs: 'Prémiové sluneční a dioptrické brýle v srdci Hurghady',
+        pl: 'Premium okulary przeciwsłoneczne i korekcyjne w sercu Hurghady',
+    },
+    heroTitle: {
+        ar: 'نظارة تليق بشمس البحر الأحمر',
+        en: 'Eyewear worthy of the Red Sea sun',
+        ru: 'Очки, достойные солнца Красного моря',
+        de: 'Brillen, die der Sonne des Roten Meeres würdig sind',
+        cs: 'Brýle hodné slunce Rudého moře',
+        pl: 'Okulary godne słońca Morza Czerwonego',
+    },
+    heroSub: {
+        ar: 'تشكيلة مختارة من النظارات الشمسية والطبية، وفحص نظر داخل المحل.',
+        en: 'A curated selection of sunglasses and optical frames, with eye tests in store.',
+        ru: 'Отобранная коллекция солнцезащитных и оптических оправ, проверка зрения в магазине.',
+        de: 'Eine kuratierte Auswahl an Sonnenbrillen und Fassungen, mit Sehtest im Laden.',
+        cs: 'Pečlivě vybrané sluneční a dioptrické brýle, vyšetření zraku v obchodě.',
+        pl: 'Starannie wybrane okulary przeciwsłoneczne i oprawy korekcyjne, z badaniem wzroku na miejscu.',
+    },
+    ctaWhatsApp: {
+        ar: 'اطلب على واتساب', en: 'Order on WhatsApp', ru: 'Заказать в WhatsApp',
+        de: 'Per WhatsApp bestellen', cs: 'Objednat přes WhatsApp', pl: 'Zamów przez WhatsApp',
+    },
+    ctaCatalog: {
+        ar: 'شوف التشكيلة', en: 'Browse the collection', ru: 'Смотреть коллекцию',
+        de: 'Kollektion ansehen', cs: 'Prohlédnout kolekci', pl: 'Zobacz kolekcję',
+    },
+    catalogTitle: {
+        ar: 'التشكيلة', en: 'The collection', ru: 'Коллекция',
+        de: 'Die Kollektion', cs: 'Kolekce', pl: 'Kolekcja',
+    },
+    servicesTitle: {
+        ar: 'خدماتنا', en: 'What we do', ru: 'Наши услуги',
+        de: 'Unsere Leistungen', cs: 'Naše služby', pl: 'Nasze usługi',
+    },
+    visitTitle: {
+        ar: 'زورونا', en: 'Visit us', ru: 'Как нас найти',
+        de: 'Besuchen Sie uns', cs: 'Navštivte nás', pl: 'Odwiedź nas',
+    },
+    addressLabel: {
+        ar: 'العنوان', en: 'Address', ru: 'Адрес', de: 'Adresse', cs: 'Adresa', pl: 'Adres',
+    },
+    hoursLabel: {
+        ar: 'مواعيد العمل', en: 'Opening hours', ru: 'Часы работы', de: 'Öffnungszeiten', cs: 'Otevírací doba', pl: 'Godziny otwarcia',
+    },
+    mapsLink: {
+        ar: 'افتح على الخريطة', en: 'Open in Maps', ru: 'Открыть на карте',
+        de: 'In Karten öffnen', cs: 'Otevřít v Mapách', pl: 'Otwórz w mapach',
+    },
+    demoBanner: {
+        ar: 'نسخة تجريبية: كل الصور والأسعار والبيانات placeholders لحين اعتماد المحتوى الحقيقي.',
+        en: 'Demo version: all photos, prices and details are placeholders until the real content is approved.',
+        ru: 'Демо-версия: все фото, цены и данные являются временными до утверждения реального контента.',
+        de: 'Demo-Version: Alle Fotos, Preise und Angaben sind Platzhalter bis zur Freigabe der echten Inhalte.',
+        cs: 'Demo verze: všechny fotky, ceny a údaje jsou zástupné, dokud nebude schválen skutečný obsah.',
+        pl: 'Wersja demo: wszystkie zdjęcia, ceny i dane są tymczasowe do czasu zatwierdzenia prawdziwych treści.',
+    },
+    footerNote: {
+        ar: 'عرض تجريبي لاعتماد الفكرة فقط، مش الموقع النهائي.',
+        en: 'A concept demo for approval only, not the final website.',
+        ru: 'Демо концепции для согласования, не финальный сайт.',
+        de: 'Konzept-Demo zur Freigabe, nicht die finale Website.',
+        cs: 'Koncept demo ke schválení, ne finální web.',
+        pl: 'Demo koncepcji do akceptacji, nie finalna strona.',
+    },
+    swipeHint: {
+        ar: 'اسحب لعرض باقي الموديلات', en: 'Swipe to see more frames', ru: 'Листайте, чтобы увидеть больше',
+        de: 'Wischen für mehr Modelle', cs: 'Potáhněte pro další modely', pl: 'Przesuń, aby zobaczyć więcej',
+    },
+    waMessage: {
+        ar: 'أهلاً جولدي أوبتيكس، عايز أسأل عن نظارة',
+        en: 'Hello Goldy Optics, I would like to ask about a pair of glasses',
+        ru: 'Здравствуйте, Goldy Optics! Хочу спросить про очки',
+        de: 'Hallo Goldy Optics, ich habe eine Frage zu einer Brille',
+        cs: 'Dobrý den Goldy Optics, chci se zeptat na brýle',
+        pl: 'Dzień dobry Goldy Optics, chcę zapytać o okulary',
+    },
+    orderThis: {
+        ar: 'اطلب هذا الموديل', en: 'Order this frame', ru: 'Заказать эту модель',
+        de: 'Dieses Modell bestellen', cs: 'Objednat tento model', pl: 'Zamów ten model',
+    },
+    waOrderPrefix: {
+        ar: 'أهلاً جولدي أوبتيكس، عايز أسأل عن موديل: ',
+        en: 'Hello Goldy Optics, I would like to ask about this frame: ',
+        ru: 'Здравствуйте, Goldy Optics! Интересует модель: ',
+        de: 'Hallo Goldy Optics, ich interessiere mich für dieses Modell: ',
+        cs: 'Dobrý den Goldy Optics, zajímá mě tento model: ',
+        pl: 'Dzień dobry Goldy Optics, interesuje mnie ten model: ',
+    },
+    inStock: {
+        ar: 'متوفر', en: 'In stock', ru: 'В наличии',
+        de: 'Auf Lager', cs: 'Skladem', pl: 'Dostępne',
+    },
+    outOfStock: {
+        ar: 'غير متوفر حاليًا', en: 'Out of stock', ru: 'Нет в наличии',
+        de: 'Nicht vorrätig', cs: 'Není skladem', pl: 'Niedostępne',
+    },
+    closeLabel: {
+        ar: 'إغلاق', en: 'Close', ru: 'Закрыть',
+        de: 'Schließen', cs: 'Zavřít', pl: 'Zamknij',
+    },
+    detailsLabel: {
+        ar: 'التفاصيل', en: 'Details', ru: 'Подробнее',
+        de: 'Details', cs: 'Podrobnosti', pl: 'Szczegóły',
+    },
+};
+
+export function priceLabel(price: number, lang: Lang): string {
+    const n = price.toLocaleString('en-US');
+    return lang === 'ar' ? `${n} ج.م` : `EGP ${n}`;
+}

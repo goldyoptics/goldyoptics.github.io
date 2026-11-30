@@ -1,0 +1,59 @@
+// ============================================================
+// SINGLE DATA SOURCE — the whole site reads products and store
+// info ONLY through this module.
+//
+// Today: imports two JSON files bundled with the site
+// (src/data/products.json, src/data/site.json).
+//
+// When the admin panel backend is ready, replace the bodies of
+// getProducts() and getSite() below with fetch() calls to the
+// API (same shapes) — no other file in the site changes.
+// ============================================================
+
+import productsJson from '../data/products.json';
+import siteJson from '../data/site.json';
+import { PHOTOS } from '../photos';
+
+export interface LocalText { ar: string; en: string; ru: string; de: string; cs: string; pl: string }
+
+export interface Product {
+    id: string;
+    price: number;
+    img: string;
+    inStock: boolean;
+    hidden: boolean;
+    name: LocalText;
+    desc: LocalText;
+}
+
+export interface Service { icon: string; name: LocalText; desc: LocalText }
+
+export interface SiteInfo {
+    storeName: string;
+    whatsapp: string;
+    phone: string;
+    address: LocalText;
+    hours: LocalText;
+    mapsUrl: string;
+    services: Service[];
+}
+
+/** Products visible on the public site (hidden ones are kept in the data for the admin). */
+export function getProducts(): Product[] {
+    const all = (productsJson as { products: Product[] }).products;
+    return all.filter((p) => !p.hidden);
+}
+
+export function getSite(): SiteInfo {
+    return siteJson as unknown as SiteInfo;
+}
+
+/** Resolve a product's photo: registry key today, plain URL in the backend future. */
+export function photoUrl(img: string): string {
+    return PHOTOS[img] ?? img;
+}
+
+/** WhatsApp deep link with a prefilled message. */
+export function waHref(whatsapp: string, message: string): string {
+    return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+}
