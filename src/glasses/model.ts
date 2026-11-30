@@ -349,11 +349,11 @@ export function buildGlasses(look: GlassesLook, opts: { temples?: boolean } = {}
         const hz = anchor.z - 0.1;
         const curve = new THREE.CatmullRomCurve3([
             new THREE.Vector3(hx, hy, hz),
-            new THREE.Vector3(hx + side * 0.08, hy - 0.01, hz - 0.6),
-            new THREE.Vector3(hx + side * 0.07, hy - 0.04, hz - 1.5),
-            new THREE.Vector3(hx, hy - 0.09, hz - 2.35),
-            new THREE.Vector3(hx - side * 0.07, hy - 0.34, hz - 2.72),
-            new THREE.Vector3(hx - side * 0.12, hy - 0.72, hz - 2.66),
+            new THREE.Vector3(hx + side * 0.07, hy - 0.03, hz - 0.7),
+            new THREE.Vector3(hx + side * 0.06, hy - 0.08, hz - 1.6),
+            new THREE.Vector3(hx, hy - 0.16, hz - 2.3),
+            new THREE.Vector3(hx - side * 0.05, hy - 0.34, hz - 2.72),
+            new THREE.Vector3(hx - side * 0.09, hy - 0.62, hz - 2.86),
         ]);
         const segs = 44;
         const pts: THREE.Vector3[] = [];
