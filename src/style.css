@@ -737,7 +737,7 @@ html[data-theme='dark'] .seab-root,
 }
 
 /* Brand sheet: the brand's whole line, then the model's own page. */
-.seab-brandsheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.seab-brandsheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 10px 0 12px; padding-inline-end: 46px; }
 .seab-brandsheet-head .seab-brandmark { font-size: 18px; }
 .seab-brandlist { display: flex; flex-direction: column; gap: 8px; max-height: 58vh; overflow-y: auto; margin-bottom: 14px; }
 .seab-brandrow {
