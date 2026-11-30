@@ -62,7 +62,6 @@ export async function createEngine(): Promise<Engine> {
             const eyeMidX = (eyeA.x + eyeB.x) / 2;
             const eyeMidY = (eyeA.y + eyeB.y) / 2;
             const eyeDist = Math.hypot(eyeB.x - eyeA.x, eyeB.y - eyeA.y) || 1;
-            const boxWidth = result.detection?.box?.width ?? 0;
             // Temple width tracks the jaw width and the eye spacing; the larger
             // of the two keeps the frame from shrinking on a turned head.
             const jawWidth = Math.hypot(jawB.x - jawA.x, jawB.y - jawA.y);
@@ -74,7 +73,7 @@ export async function createEngine(): Promise<Engine> {
             // A frame front is about 2.3 interpupillary distances wide. The face
             // box and the jaw keep it from shrinking as the head turns, and the
             // cosine term undoes the foreshortening of a turned head.
-            const faceWidth = (Math.max(boxWidth, jawWidth * 1.16, eyeDist * 2.3) / Math.max(0.72, Math.cos(yaw))) * 1.02;
+            const faceWidth = Math.max(jawWidth * 1.16, eyeDist * 2.4) / Math.max(0.78, Math.pow(Math.cos(yaw), 0.6));
 
             return { eyeA, eyeB, bridge: { x: bridge.x, y: bridge.y }, noseTip: { x: noseTip.x, y: noseTip.y }, faceWidth, roll, yaw, pitch };
         },
