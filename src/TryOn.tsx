@@ -25,29 +25,6 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
     const [facing, setFacing] = useState<'user' | 'environment'>('user');
     const [noFace, setNoFace] = useState(false);
     const fit = useRef({ cx: 0, cy: 0, w: 0, roll: 0, yaw: 0, pitch: 0, bridgeY: 0, has: false });
-    // The customer can nudge the fit to their own face; the shop's phones vary
-    // a lot, so this is kept between visits.
-    const [adjust, setAdjust] = useState<{ dy: number; ds: number }>(() => {
-        try {
-            const raw = localStorage.getItem('goldy-tryon-adjust');
-            if (raw) {
-                const v = JSON.parse(raw);
-                if (typeof v?.dy === 'number' && typeof v?.ds === 'number') return { dy: v.dy, ds: v.ds };
-            }
-        } catch { /* private mode */ }
-        return { dy: 0, ds: 1 };
-    });
-    const adjustRef = useRef(adjust);
-    adjustRef.current = adjust;
-    const bump = (key: 'dy' | 'ds', by: number) => {
-        setAdjust((a) => {
-            const next = { ...a, [key]: Math.round((a[key] + by) * 100) / 100 };
-            next.dy = Math.max(-1.5, Math.min(1.5, next.dy));
-            next.ds = Math.max(0.75, Math.min(1.35, next.ds));
-            try { localStorage.setItem('goldy-tryon-adjust', JSON.stringify(next)); } catch { /* private mode */ }
-            return next;
-        });
-    };
     const raw = useRef<{ ax: number; ay: number; bx: number; by: number; bridge: { x: number; y: number } } | null>(null);
 
     useEffect(() => {
@@ -124,7 +101,7 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                 // Mild perspective: the frame is a real object in front of the face,
                 // so it foreshortens when the head turns instead of staying flat.
                 camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 2000);
-                model = buildGlasses(product.look, { softLights: true });
+                model = buildGlasses(product.look);
                 scene.add(model);
 
                 // An invisible head volume: it writes depth only, so the temple
@@ -166,8 +143,8 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                             const f = fit.current;
                             const k = f.has ? 0.35 : 1;
                             const lerp = (from: number, to: number) => from + (to - from) * k;
-                            f.cx = lerp(f.cx, face.origin.x);
-                            f.cy = lerp(f.cy, face.origin.y);
+                            f.cx = lerp(f.cx, (face.eyeA.x + face.eyeB.x) / 2);
+                            f.cy = lerp(f.cy, (face.eyeA.y + face.eyeB.y) / 2 + face.faceWidth * 0.04);
                             f.w = lerp(f.w, face.faceWidth);
                             let dRoll = face.roll - f.roll;
                             while (dRoll > Math.PI) dRoll -= Math.PI * 2;
@@ -218,6 +195,24 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                     }
 
                     const f = fit.current;
+                    if (ctx && window.location.search.includes('fitdebug') && raw.current) {
+                        const r = raw.current;
+                        const mark = (x: number, y: number, color: string) => {
+                            ctx.beginPath();
+                            ctx.arc(dx + (vw - x) * cover, dy + y * cover, 5, 0, Math.PI * 2);
+                            ctx.fillStyle = color;
+                            ctx.fill();
+                        };
+                        mark(r.ax, r.ay, '#00ff66');
+                        mark(r.bx, r.by, '#00ff66');
+                        mark(r.bridge.x, r.bridge.y, '#33aaff');
+                        ctx.strokeStyle = '#ff3355';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(0, dy + f.cy * cover);
+                        ctx.lineTo(cssW, dy + f.cy * cover);
+                        ctx.stroke();
+                    }
                     if (renderer && scene && camera && model) {
                         if (f.has) {
                             // Mirrored selfie view: video x maps to the other side.
@@ -226,16 +221,14 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                             // Rest on the nose bridge, but never above the eye line.
                             // Lens centres just below the pupils: the brow line of the
                             // frame lands on the eyebrows, the bridge on the nose.
-                            const adj = adjustRef.current;
-                            const py = dy + f.cy * cover + adj.dy * s2pre;
-                            const faceW = f.w * cover * adj.ds;
+                            const py = dy + f.cy * cover + 0.12 * s2pre;
+                            const faceW = f.w * cover;
                             const s2 = faceW / FRONT_WIDTH || 1;
                             model.visible = true;
                             model.scale.setScalar(1);
                             model.position.set((px - cssW / 2) / s2, (cssH / 2 - py) / s2, 0);
                             // Level with the eye line, turned and pitched with the head.
-                            // Mirrored selfie view: roll and yaw flip with the mirror.
-                            model.rotation.set(f.pitch, -f.yaw, -f.roll, 'ZYX');
+                            model.rotation.set(f.pitch, -f.yaw, -f.roll);
                             const dist = (cssH / 2) / (Math.tan((FOV * Math.PI) / 360) * s2);
                             camera.position.set(0, 0, dist);
                             camera.lookAt(0, 0, 0);
@@ -274,14 +267,6 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
             </div>
             <div className="seab-tryon-bar">
                 <span className="seab-tryon-name">{product.name[lang]}</span>
-                <div className="seab-tryon-adjust" dir="ltr">
-                    <span className="seab-tryon-adjust-label">{t('tryOnSize')}</span>
-                    <button type="button" onClick={() => bump('ds', -0.03)} aria-label={t('tryOnSmaller')}>−</button>
-                    <button type="button" onClick={() => bump('ds', 0.03)} aria-label={t('tryOnBigger')}>+</button>
-                    <span className="seab-tryon-adjust-label">{t('tryOnHeight')}</span>
-                    <button type="button" onClick={() => bump('dy', -0.06)} aria-label={t('tryOnUp')}>↑</button>
-                    <button type="button" onClick={() => bump('dy', 0.06)} aria-label={t('tryOnDown')}>↓</button>
-                </div>
                 <div className="seab-tryon-actions">
                     <button type="button" className="seab-btn seab-btn-ghost seab-btn-sm" onClick={() => setFacing((f) => (f === 'user' ? 'environment' : 'user'))}>
                         {t('tryOnFlip')}
