@@ -123,6 +123,7 @@ function Shell() {
                     <span className="adm-sub">{t('لوحة التحكم', 'Control panel')}</span>
                 </div>
                 <div className="adm-topright">
+                    <AdminInstall lang={lang} variant="chip" />
                     <LangToggle />
                     <button className="adm-logout" onClick={() => { setAuthed(false); go('login'); }}>
                         {t('خروج', 'Exit')}
@@ -287,6 +288,8 @@ function Login({ onEnter }: { onEnter: () => void }) {
                 <h1>{title}</h1>
                 <p className="adm-login-note">{note}</p>
 
+                <AdminInstall lang={lang} />
+
                 <div className={`adm-dots ${wrong ? 'shake' : ''}`} key={wrong}>
                     {Array.from({ length: PIN_LENGTH }).map((_, i) => (
                         <span key={i} className={i < pin.length ? 'on' : ''} />
@@ -329,7 +332,6 @@ function Login({ onEnter }: { onEnter: () => void }) {
                     </div>
                 )}
 
-                <AdminInstall lang={lang} />
                 <span className="adm-login-demo">{t('الرقم بيتحفظ على الجهاز ده بس.', 'The PIN stays on this device only.')}</span>
             </div>
         </div>

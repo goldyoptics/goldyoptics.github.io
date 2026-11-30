@@ -669,3 +669,24 @@ img { display: block; }
     padding: 6px 0;
 }
 .adm-details .adm-steps { font-size: 0.78rem; }
+
+/* ---------- always-visible install chip ---------- */
+
+.adm-installchip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+    padding: 5px 11px 5px 9px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+}
+.adm-installchip svg { width: 15px; height: 15px; }
+.adm-installchip:active { background: rgba(255, 255, 255, 0.3); }
+
+.adm-installbtn-in { display: inline-flex; align-items: center; gap: 8px; }
+.adm-installbtn svg { width: 18px; height: 18px; }
+.adm-installbtn { background: #fff; border: 1.5px solid var(--line); color: var(--teal); margin-bottom: 12px; }
