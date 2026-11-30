@@ -40,6 +40,16 @@ export interface Product {
 }
 
 export interface Brand { id: string; name: string; order: number; logo?: string }
+export interface Branch {
+    id: string;
+    name: LocalText;
+    address: LocalText;
+    hours: LocalText;
+    mapsUrl: string;
+    whatsapp: string;
+    /** Storefront photo URL; empty until the owner uploads one. */
+    photo?: string;
+}
 export interface ServiceItem { name: LocalText; desc: LocalText }
 export interface Service { id: string; icon: string; name: LocalText; desc: LocalText; items: ServiceItem[] }
 
@@ -53,6 +63,7 @@ export interface SiteInfo {
     mapsUrl: string;
     services: Service[];
     brands: Brand[];
+    branches: Branch[];
 }
 
 /** Products visible on the public site (hidden ones are kept in the data for the admin). */

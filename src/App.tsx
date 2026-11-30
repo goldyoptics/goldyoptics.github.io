@@ -252,6 +252,29 @@ export function App() {
                         </div>
                     </section>
 
+                    <section className="seab-section" id="seab-branches">
+                        <div className="seab-section-head">
+                            <h2 className="seab-h2">{t('branchesTitle')}</h2>
+                            <span className="seab-hint">{t('branchesHint')}</span>
+                        </div>
+                        <div className="seab-branch-grid">
+                            {(site.branches ?? []).map((b) => (
+                                <article className="seab-branch" key={b.id}>
+                                    {b.photo ? <img src={b.photo} alt={b.name[lang]} loading="lazy" /> : <div className="seab-branch-photo-empty" aria-hidden>◎</div>}
+                                    <div className="seab-branch-body">
+                                        <h3 className="seab-h3">{b.name[lang]}</h3>
+                                        <p className="seab-desc">{b.address[lang]}</p>
+                                        <p className="seab-branch-hours">{b.hours[lang]}</p>
+                                        <div className="seab-branch-actions">
+                                            <a className="seab-btn seab-btn-teal seab-btn-sm" href={b.mapsUrl} target="_blank" rel="noreferrer">{t('branchMap')}</a>
+                                            <a className="seab-btn seab-btn-coral seab-btn-sm" href={waHref(b.whatsapp, t('waMessage'))} target="_blank" rel="noreferrer">{t('ctaWhatsApp')}</a>
+                                        </div>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </section>
+
                     <section className="seab-section">
                         <h2 className="seab-h2">{t('visitTitle')}</h2>
                         <div className="seab-visit-card">

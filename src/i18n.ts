@@ -124,6 +124,21 @@ export const STRINGS: Record<string, L> = {
         ar: 'خدماتنا', en: 'What we do', ru: 'Наши услуги',
         de: 'Unsere Leistungen', cs: 'Naše služby', pl: 'Nasze usługi',
     },
+    branchesTitle: {
+        ar: 'فروعنا', en: 'Our branches', ru: 'Наши филиалы',
+        de: 'Unsere Filialen', cs: 'Naše pobočky', pl: 'Nasze salony',
+    },
+    branchesHint: {
+        ar: 'ستة فروع في الغردقة، كلها مفتوحة 24 ساعة.',
+        en: 'Six branches in Hurghada, all open 24 hours.',
+        ru: 'Шесть филиалов в Хургаде, все открыты круглосуточно.',
+        de: 'Sechs Filialen in Hurghada, alle rund um die Uhr geöffnet.',
+        cs: 'Šest poboček v Hurghadě, všechny otevřené 24 hodin.',
+        pl: 'Sześć salonów w Hurghadzie, wszystkie otwarte 24 godziny.',
+    },
+    branchMap: {
+        ar: 'الخريطة', en: 'Map', ru: 'Карта', de: 'Karte', cs: 'Mapa', pl: 'Mapa',
+    },
     visitTitle: {
         ar: 'زورونا', en: 'Visit us', ru: 'Как нас найти',
         de: 'Besuchen Sie uns', cs: 'Navštivte nás', pl: 'Odwiedź nas',

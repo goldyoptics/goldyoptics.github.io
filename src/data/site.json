@@ -595,5 +595,187 @@
       "fg": "#f2f2f2",
       "style": "sans"
     }
+  ],
+  "branches": [
+    {
+      "id": "sahl-hasheesh",
+      "name": {
+        "ar": "فرع سهل حشيش",
+        "en": "Sahl Hasheesh",
+        "ru": "Сахль Хашиш",
+        "de": "Sahl Hasheesh",
+        "cs": "Sahl Hasheesh",
+        "pl": "Sahl Hasheesh"
+      },
+      "address": {
+        "ar": "سهل حشيش، الغردقة",
+        "en": "Sahl Hasheesh, Hurghada",
+        "ru": "Сахль Хашиш, Хургада",
+        "de": "Sahl Hasheesh, Hurghada",
+        "cs": "Sahl Hasheesh, Hurghada",
+        "pl": "Sahl Hasheesh, Hurghada"
+      },
+      "hours": {
+        "ar": "مفتوح 24 ساعة، طول الأسبوع",
+        "en": "Open 24 hours, every day",
+        "ru": "Открыто круглосуточно, каждый день",
+        "de": "Rund um die Uhr geöffnet, jeden Tag",
+        "cs": "Otevřeno 24 hodin denně",
+        "pl": "Otwarte 24 godziny, codziennie"
+      },
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sahl+Hasheesh,+Hurghada+Hurghada",
+      "whatsapp": "201002621614",
+      "photo": "/photos/branch-storefront.jpg"
+    },
+    {
+      "id": "al-qura-1",
+      "name": {
+        "ar": "فرع القري",
+        "en": "Al-Qura",
+        "ru": "Аль-Кура",
+        "de": "Al-Qura",
+        "cs": "Al-Qura",
+        "pl": "Al-Qura"
+      },
+      "address": {
+        "ar": "القري، الغردقة",
+        "en": "Al-Qura, Hurghada",
+        "ru": "Аль-Кура, Хургада",
+        "de": "Al-Qura, Hurghada",
+        "cs": "Al-Qura, Hurghada",
+        "pl": "Al-Qura, Hurghada"
+      },
+      "hours": {
+        "ar": "مفتوح 24 ساعة، طول الأسبوع",
+        "en": "Open 24 hours, every day",
+        "ru": "Открыто круглосуточно, каждый день",
+        "de": "Rund um die Uhr geöffnet, jeden Tag",
+        "cs": "Otevřeno 24 hodin denně",
+        "pl": "Otwarte 24 godziny, codziennie"
+      },
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Al-Qura,+Hurghada+Hurghada",
+      "whatsapp": "201002621614",
+      "photo": ""
+    },
+    {
+      "id": "al-qura-dana",
+      "name": {
+        "ar": "فرع القري (أمام دانا بيتش)",
+        "en": "Al-Qura, opposite Dana Beach",
+        "ru": "Аль-Кура, напротив Dana Beach",
+        "de": "Al-Qura, gegenüber Dana Beach",
+        "cs": "Al-Qura, naproti Dana Beach",
+        "pl": "Al-Qura, naprzeciw Dana Beach"
+      },
+      "address": {
+        "ar": "القري، أمام دانا بيتش",
+        "en": "Al-Qura, opposite Dana Beach",
+        "ru": "Аль-Кура, напротив Dana Beach",
+        "de": "Al-Qura, gegenüber Dana Beach",
+        "cs": "Al-Qura, naproti Dana Beach",
+        "pl": "Al-Qura, naprzeciw Dana Beach"
+      },
+      "hours": {
+        "ar": "مفتوح 24 ساعة، طول الأسبوع",
+        "en": "Open 24 hours, every day",
+        "ru": "Открыто круглосуточно, каждый день",
+        "de": "Rund um die Uhr geöffnet, jeden Tag",
+        "cs": "Otevřeno 24 hodin denně",
+        "pl": "Otwarte 24 godziny, codziennie"
+      },
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Al-Qura,+opposite+Dana+Beach+Hurghada",
+      "whatsapp": "201002621614",
+      "photo": ""
+    },
+    {
+      "id": "sun-city",
+      "name": {
+        "ar": "فرع صن سيتي",
+        "en": "Sun City",
+        "ru": "Сан Сити",
+        "de": "Sun City",
+        "cs": "Sun City",
+        "pl": "Sun City"
+      },
+      "address": {
+        "ar": "صن سيتي، الغردقة",
+        "en": "Sun City, Hurghada",
+        "ru": "Сан Сити, Хургада",
+        "de": "Sun City, Hurghada",
+        "cs": "Sun City, Hurghada",
+        "pl": "Sun City, Hurghada"
+      },
+      "hours": {
+        "ar": "مفتوح 24 ساعة، طول الأسبوع",
+        "en": "Open 24 hours, every day",
+        "ru": "Открыто круглосуточно, каждый день",
+        "de": "Rund um die Uhr geöffnet, jeden Tag",
+        "cs": "Otevřeno 24 hodin denně",
+        "pl": "Otwarte 24 godziny, codziennie"
+      },
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sun+City,+Hurghada+Hurghada",
+      "whatsapp": "201002621614",
+      "photo": ""
+    },
+    {
+      "id": "sheraty",
+      "name": {
+        "ar": "فرع الشيراتون",
+        "en": "Sheraty",
+        "ru": "Шератон",
+        "de": "Sheraty",
+        "cs": "Sheraty",
+        "pl": "Sheraty"
+      },
+      "address": {
+        "ar": "الشيراتون، الغردقة",
+        "en": "Sheraty, Hurghada",
+        "ru": "Шератон, Хургада",
+        "de": "Sheraty, Hurghada",
+        "cs": "Sheraty, Hurghada",
+        "pl": "Sheraty, Hurghada"
+      },
+      "hours": {
+        "ar": "مفتوح 24 ساعة، طول الأسبوع",
+        "en": "Open 24 hours, every day",
+        "ru": "Открыто круглосуточно, каждый день",
+        "de": "Rund um die Uhr geöffnet, jeden Tag",
+        "cs": "Otevřeno 24 hodin denně",
+        "pl": "Otwarte 24 godziny, codziennie"
+      },
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sheraty,+Hurghada+Hurghada",
+      "whatsapp": "201002621614",
+      "photo": ""
+    },
+    {
+      "id": "al-pasha",
+      "name": {
+        "ar": "فرع الباشا",
+        "en": "Al-Pasha",
+        "ru": "Аль-Паша",
+        "de": "Al-Pasha",
+        "cs": "Al-Pasha",
+        "pl": "Al-Pasha"
+      },
+      "address": {
+        "ar": "الباشا، الغردقة",
+        "en": "Al-Pasha, Hurghada",
+        "ru": "Аль-Паша, Хургада",
+        "de": "Al-Pasha, Hurghada",
+        "cs": "Al-Pasha, Hurghada",
+        "pl": "Al-Pasha, Hurghada"
+      },
+      "hours": {
+        "ar": "مفتوح 24 ساعة، طول الأسبوع",
+        "en": "Open 24 hours, every day",
+        "ru": "Открыто круглосуточно, каждый день",
+        "de": "Rund um die Uhr geöffnet, jeden Tag",
+        "cs": "Otevřeno 24 hodin denně",
+        "pl": "Otwarte 24 godziny, codziennie"
+      },
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Al-Pasha,+Hurghada+Hurghada",
+      "whatsapp": "201002621614",
+      "photo": ""
+    }
   ]
 }
