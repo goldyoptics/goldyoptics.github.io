@@ -598,22 +598,22 @@
   ],
   "branches": [
     {
-      "id": "sahl-hasheesh",
+      "id": "sheraty",
       "name": {
-        "ar": "فرع سهل حشيش",
-        "en": "Sahl Hasheesh",
-        "ru": "Сахль Хашиш",
-        "de": "Sahl Hasheesh",
-        "cs": "Sahl Hasheesh",
-        "pl": "Sahl Hasheesh"
+        "ar": "فرع الشيراتون",
+        "en": "Sheraty",
+        "ru": "Шератон",
+        "de": "Sheraty",
+        "cs": "Sheraty",
+        "pl": "Sheraty"
       },
       "address": {
-        "ar": "سهل حشيش، الغردقة",
-        "en": "Sahl Hasheesh, Hurghada",
-        "ru": "Сахль Хашиш, Хургада",
-        "de": "Sahl Hasheesh, Hurghada",
-        "cs": "Sahl Hasheesh, Hurghada",
-        "pl": "Sahl Hasheesh, Hurghada"
+        "ar": "الشيراتون، الغردقة",
+        "en": "Sheraty, Hurghada",
+        "ru": "Шератон, Хургада",
+        "de": "Sheraty, Hurghada",
+        "cs": "Sheraty, Hurghada",
+        "pl": "Sheraty, Hurghada"
       },
       "hours": {
         "ar": "مفتوح 24 ساعة، طول الأسبوع",
@@ -623,27 +623,27 @@
         "cs": "Otevřeno 24 hodin denně",
         "pl": "Otwarte 24 godziny, codziennie"
       },
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sahl+Hasheesh,+Hurghada+Hurghada",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sheraty,+Hurghada+Hurghada",
       "whatsapp": "201002621614",
-      "photo": "/photos/branch-storefront.jpg"
+      "photo": ""
     },
     {
-      "id": "al-qura-1",
+      "id": "al-pasha",
       "name": {
-        "ar": "فرع القري",
-        "en": "Al-Qura",
-        "ru": "Аль-Кура",
-        "de": "Al-Qura",
-        "cs": "Al-Qura",
-        "pl": "Al-Qura"
+        "ar": "فرع الباشا",
+        "en": "Al-Pasha",
+        "ru": "Аль-Паша",
+        "de": "Al-Pasha",
+        "cs": "Al-Pasha",
+        "pl": "Al-Pasha"
       },
       "address": {
-        "ar": "القري، الغردقة",
-        "en": "Al-Qura, Hurghada",
-        "ru": "Аль-Кура, Хургада",
-        "de": "Al-Qura, Hurghada",
-        "cs": "Al-Qura, Hurghada",
-        "pl": "Al-Qura, Hurghada"
+        "ar": "الباشا، الغردقة",
+        "en": "Al-Pasha, Hurghada",
+        "ru": "Аль-Паша, Хургада",
+        "de": "Al-Pasha, Hurghada",
+        "cs": "Al-Pasha, Hurghada",
+        "pl": "Al-Pasha, Hurghada"
       },
       "hours": {
         "ar": "مفتوح 24 ساعة، طول الأسبوع",
@@ -653,7 +653,7 @@
         "cs": "Otevřeno 24 hodin denně",
         "pl": "Otwarte 24 godziny, codziennie"
       },
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Al-Qura,+Hurghada+Hurghada",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Al-Pasha,+Hurghada+Hurghada",
       "whatsapp": "201002621614",
       "photo": ""
     },
@@ -718,22 +718,22 @@
       "photo": ""
     },
     {
-      "id": "sheraty",
+      "id": "sahl-hasheesh",
       "name": {
-        "ar": "فرع الشيراتون",
-        "en": "Sheraty",
-        "ru": "Шератон",
-        "de": "Sheraty",
-        "cs": "Sheraty",
-        "pl": "Sheraty"
+        "ar": "فرع سهل حشيش",
+        "en": "Sahl Hasheesh",
+        "ru": "Сахль Хашиш",
+        "de": "Sahl Hasheesh",
+        "cs": "Sahl Hasheesh",
+        "pl": "Sahl Hasheesh"
       },
       "address": {
-        "ar": "الشيراتون، الغردقة",
-        "en": "Sheraty, Hurghada",
-        "ru": "Шератон, Хургада",
-        "de": "Sheraty, Hurghada",
-        "cs": "Sheraty, Hurghada",
-        "pl": "Sheraty, Hurghada"
+        "ar": "سهل حشيش، الغردقة",
+        "en": "Sahl Hasheesh, Hurghada",
+        "ru": "Сахль Хашиш, Хургада",
+        "de": "Sahl Hasheesh, Hurghada",
+        "cs": "Sahl Hasheesh, Hurghada",
+        "pl": "Sahl Hasheesh, Hurghada"
       },
       "hours": {
         "ar": "مفتوح 24 ساعة، طول الأسبوع",
@@ -743,37 +743,7 @@
         "cs": "Otevřeno 24 hodin denně",
         "pl": "Otwarte 24 godziny, codziennie"
       },
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sheraty,+Hurghada+Hurghada",
-      "whatsapp": "201002621614",
-      "photo": ""
-    },
-    {
-      "id": "al-pasha",
-      "name": {
-        "ar": "فرع الباشا",
-        "en": "Al-Pasha",
-        "ru": "Аль-Паша",
-        "de": "Al-Pasha",
-        "cs": "Al-Pasha",
-        "pl": "Al-Pasha"
-      },
-      "address": {
-        "ar": "الباشا، الغردقة",
-        "en": "Al-Pasha, Hurghada",
-        "ru": "Аль-Паша, Хургада",
-        "de": "Al-Pasha, Hurghada",
-        "cs": "Al-Pasha, Hurghada",
-        "pl": "Al-Pasha, Hurghada"
-      },
-      "hours": {
-        "ar": "مفتوح 24 ساعة، طول الأسبوع",
-        "en": "Open 24 hours, every day",
-        "ru": "Открыто круглосуточно, каждый день",
-        "de": "Rund um die Uhr geöffnet, jeden Tag",
-        "cs": "Otevřeno 24 hodin denně",
-        "pl": "Otwarte 24 godziny, codziennie"
-      },
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Al-Pasha,+Hurghada+Hurghada",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sahl+Hasheesh,+Hurghada+Hurghada",
       "whatsapp": "201002621614",
       "photo": ""
     }

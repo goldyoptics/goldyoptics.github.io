@@ -129,12 +129,12 @@ export const STRINGS: Record<string, L> = {
         de: 'Unsere Filialen', cs: 'Naše pobočky', pl: 'Nasze salony',
     },
     branchesHint: {
-        ar: 'ستة فروع في الغردقة، كلها مفتوحة 24 ساعة.',
-        en: 'Six branches in Hurghada, all open 24 hours.',
-        ru: 'Шесть филиалов в Хургаде, все открыты круглосуточно.',
-        de: 'Sechs Filialen in Hurghada, alle rund um die Uhr geöffnet.',
-        cs: 'Šest poboček v Hurghadě, všechny otevřené 24 hodin.',
-        pl: 'Sześć salonów w Hurghadzie, wszystkie otwarte 24 godziny.',
+        ar: 'خمسة فروع في الغردقة، كلها مفتوحة 24 ساعة.',
+        en: 'Five branches in Hurghada, all open 24 hours.',
+        ru: 'Пять филиалов в Хургаде, все открыты круглосуточно.',
+        de: 'Fünf Filialen in Hurghada, alle rund um die Uhr geöffnet.',
+        cs: 'Pět poboček v Hurghadě, všechny otevřené 24 hodin.',
+        pl: 'Pięć salonów w Hurghadzie, wszystkie otwarte 24 godziny.',
     },
     branchMap: {
         ar: 'الخريطة', en: 'Map', ru: 'Карта', de: 'Karte', cs: 'Mapa', pl: 'Mapa',
