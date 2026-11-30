@@ -67,10 +67,19 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                 const video = videoRef.current!;
                 video.srcObject = stream;
                 await video.play().catch(() => undefined);
-                if (video.videoWidth && canvasRef.current) {
-                    canvasRef.current.width = video.videoWidth;
-                    canvasRef.current.height = video.videoHeight;
-                }
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                let cssW = 0;
+                let cssH = 0;
+                const sizeCanvas = () => {
+                    const canvas = canvasRef.current;
+                    const stageEl = stageRef.current;
+                    if (!canvas || !stageEl) return;
+                    cssW = stageEl.clientWidth || 1;
+                    cssH = stageEl.clientHeight || 1;
+                    canvas.width = Math.round(cssW * dpr);
+                    canvas.height = Math.round(cssH * dpr);
+                };
+                sizeCanvas();
 
                 // ---- 3D overlay --------------------------------------------
                 const stage = stageRef.current!;
@@ -95,6 +104,7 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                 scene.add(model);
 
                 const resize = () => {
+                    sizeCanvas();
                     if (!renderer || !camera) return;
                     const w = stage.clientWidth || 1;
                     const h = stage.clientHeight || 1;
@@ -152,41 +162,45 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                     if (cancelled) return;
                     const canvas = canvasRef.current;
                     const video2 = videoRef.current;
-                    const stage2 = stageRef.current;
-                    if (canvas && video2 && stage2 && canvas.width) {
-                        const ctx = canvas.getContext('2d');
-                        if (ctx) {
-                            ctx.save();
-                            ctx.translate(canvas.width, 0);
-                            ctx.scale(-1, 1);
-                            ctx.drawImage(video2, 0, 0, canvas.width, canvas.height);
-                            ctx.restore();
+                    if (!canvas || !video2 || !cssW || !cssH) return;
+                    const ctx = canvas.getContext('2d');
+                    const vw = video2.videoWidth || cssW;
+                    const vh = video2.videoHeight || cssH;
+                    // The camera fills the stage like object-fit: cover; work out the
+                    // same mapping here so the frame lands exactly on the face.
+                    const cover = Math.max(cssW / vw, cssH / vh);
+                    const dx = (cssW - vw * cover) / 2;
+                    const dy = (cssH - vh * cover) / 2;
+
+                    if (ctx) {
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        ctx.save();
+                        ctx.translate(cssW, 0);
+                        ctx.scale(-1, 1);
+                        ctx.drawImage(video2, dx, dy, vw * cover, vh * cover);
+                        ctx.restore();
+                    }
+
+                    const f = fit.current;
+                    if (renderer && scene && camera && model) {
+                        if (f.has) {
+                            // Mirrored selfie view: video x maps to the other side.
+                            const px = dx + (vw - f.cx) * cover;
+                            const py = dy + f.cy * cover;
+                            const faceW = f.w * cover;
+                            const s2 = faceW / FRONT_WIDTH || 1;
+                            model.visible = true;
+                            model.scale.setScalar(1);
+                            model.position.set((px - cssW / 2) / s2, (cssH / 2 - py) / s2, 0);
+                            // Level with the eye line, turned and pitched with the head.
+                            model.rotation.set(f.pitch, -f.yaw, -f.roll);
+                            const dist = (cssH / 2) / (Math.tan((FOV * Math.PI) / 360) * s2);
+                            camera.position.set(0, 0, dist);
+                            camera.lookAt(0, 0, 0);
+                        } else {
+                            model.visible = false;
                         }
-                        const f = fit.current;
-                        if (renderer && scene && camera && model) {
-                            if (f.has && stage2.clientWidth) {
-                                const W = stage2.clientWidth;
-                                const H = stage2.clientHeight;
-                                const sx = W / (video2.videoWidth || W);
-                                const sy = H / (video2.videoHeight || H);
-                                // Pixels per model unit: the frame front spans the face.
-                                const s2 = (f.w * sx) / FRONT_WIDTH || 1;
-                                // The canvas shows a mirrored selfie view.
-                                const px = W - f.cx * sx;
-                                const py = f.cy * sy + 0.1 * s2;
-                                model.visible = true;
-                                model.scale.setScalar(1);
-                                model.position.set((px - W / 2) / s2, (H / 2 - py) / s2, 0);
-                                // Level with the eye line, turned and pitched with the head.
-                                model.rotation.set(f.pitch, -f.yaw, -f.roll);
-                                const dist = (H / 2) / (Math.tan((FOV * Math.PI) / 360) * s2);
-                                camera.position.set(0, 0, dist);
-                                camera.lookAt(0, 0, 0);
-                            } else {
-                                model.visible = false;
-                            }
-                            renderer.render(scene, camera);
-                        }
+                        renderer.render(scene, camera);
                     }
                 };
                 raf = requestAnimationFrame(draw);
