@@ -1,6 +1,6 @@
 /* Goldy Optics service worker — offline shell + installable PWA. */
-const CACHE = 'goldy-optics-v6';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
+const CACHE = 'goldy-optics-v7';
+const SHELL = ['/', '/index.html', '/store/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
     '/admin/', '/admin/index.html', '/admin-manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
