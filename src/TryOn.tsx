@@ -24,7 +24,7 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
     const [status, setStatus] = useState<Status>('starting');
     const [facing, setFacing] = useState<'user' | 'environment'>('user');
     const [noFace, setNoFace] = useState(false);
-    const fit = useRef({ cx: 0, cy: 0, w: 0, roll: 0, yaw: 0, pitch: 0, has: false });
+    const fit = useRef({ cx: 0, cy: 0, w: 0, roll: 0, yaw: 0, pitch: 0, bridgeY: 0, has: false });
     const raw = useRef<{ ax: number; ay: number; bx: number; by: number; bridge: { x: number; y: number } } | null>(null);
 
     useEffect(() => {
@@ -101,8 +101,18 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                 // Mild perspective: the frame is a real object in front of the face,
                 // so it foreshortens when the head turns instead of staying flat.
                 camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 2000);
-                model = buildGlasses(product.look, { temples: false });
+                model = buildGlasses(product.look);
                 scene.add(model);
+
+                // An invisible head volume: it writes depth only, so the temple
+                // arms disappear behind the face instead of drawing over it.
+                const head = new THREE.Mesh(
+                    new THREE.SphereGeometry(1, 24, 18),
+                    new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true }),
+                );
+                head.scale.set(2.35, 3.0, 2.0);
+                head.position.set(0, -0.2, -1.5);
+                model.add(head);
 
                 const resize = () => {
                     sizeCanvas();
@@ -142,6 +152,7 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                             f.roll += dRoll * k;
                             f.yaw = lerp(f.yaw, face.yaw);
                             f.pitch = lerp(f.pitch, face.pitch);
+                            f.bridgeY = lerp(f.bridgeY, face.bridge.y);
                             f.has = true;
                             if (lastNoFace) {
                                 lastNoFace = false;
@@ -206,7 +217,11 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                         if (f.has) {
                             // Mirrored selfie view: video x maps to the other side.
                             const px = dx + (vw - f.cx) * cover;
-                            const py = dy + f.cy * cover - (0.45 * (f.w * cover)) / FRONT_WIDTH;
+                            const s2pre = (f.w * cover) / FRONT_WIDTH || 1;
+                            // Rest on the nose bridge, but never above the eye line.
+                            const eyeY = dy + f.cy * cover;
+                            const bridgeY = dy + f.bridgeY * cover + 0.56 * s2pre;
+                            const py = Math.max(eyeY + 0.02 * s2pre, bridgeY);
                             const faceW = f.w * cover;
                             const s2 = faceW / FRONT_WIDTH || 1;
                             model.visible = true;
