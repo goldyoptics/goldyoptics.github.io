@@ -810,7 +810,7 @@ html[data-theme='dark'] .seab-root,
 
 /* Sheets: no sideways scroll, ghost buttons readable on white, nothing clipped */
 .seab-modal { overflow: hidden; }
-.seab-modal-card { overflow-x: hidden; box-sizing: border-box; padding-bottom: env(safe-area-inset-bottom, 0); }
+.seab-modal-card { overflow-x: hidden; box-sizing: border-box; padding-bottom: env(safe-area-inset-bottom, 0); width: min(100%, 430px); }
 .seab-modal-body { padding-bottom: calc(26px + env(safe-area-inset-bottom, 0)); }
 .seab-modal-card .seab-btn-ghost {
     background: #f2f6f5; border-color: #cfd8d6; color: #0e5f63 !important;
@@ -823,4 +823,4 @@ html[data-theme='dark'] .seab-root,
 /* Prescription grid: never wider than the sheet */
 .seab-rx-grid { grid-template-columns: minmax(64px, auto) 1fr 1fr 1fr; max-width: 100%; }
 .seab-rx-grid input { box-sizing: border-box; min-width: 0; }
-.seab-modal-card, .seab-modal-body { max-width: 100%; }
+
