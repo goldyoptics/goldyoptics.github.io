@@ -1,6 +1,7 @@
 /* Goldy Optics service worker — offline shell + installable PWA. */
-const CACHE = 'goldy-optics-v5';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'goldy-optics-v6';
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
+    '/admin/', '/admin/index.html', '/admin-manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
@@ -26,17 +27,19 @@ self.addEventListener('fetch', (event) => {
 
     // Pages: network first, cached shell when offline.
     if (req.mode === 'navigate') {
+        const isAdmin = url.pathname === '/admin' || url.pathname.startsWith('/admin/');
+        const key = isAdmin ? '/admin/index.html' : '/index.html';
         event.respondWith((async () => {
             try {
                 // No-store: a new deploy must reach the browser at once, even when
                 // the host sends a long cache lifetime for HTML.
                 const fresh = await fetch(req, { cache: 'no-store' });
                 const cache = await caches.open(CACHE);
-                cache.put('/index.html', fresh.clone()).catch(() => {});
+                if (fresh && fresh.status === 200) cache.put(key, fresh.clone()).catch(() => {});
                 return fresh;
             } catch {
                 const cache = await caches.open(CACHE);
-                return (await cache.match('/index.html')) || (await cache.match('/')) || Response.error();
+                return (await cache.match(key)) || Response.error();
             }
         })());
         return;

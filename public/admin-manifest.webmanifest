@@ -1,7 +1,7 @@
 {
   "id": "/admin/",
-  "name": "Goldy Admin",
-  "short_name": "Goldy Admin",
+  "name": "لوحة جولدي",
+  "short_name": "لوحة جولدي",
   "description": "لوحة تحكم جولدي أوبتيكس — Goldy Optics control panel",
   "lang": "ar",
   "dir": "rtl",
