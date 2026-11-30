@@ -17,7 +17,8 @@ const T = {
         ios3: 'اضغط «إضافة»، وهتلاقي أيقونة Goldy Admin مع تطبيقاتك.',
         android: 'اضغط «تثبيت» في الرسالة اللي هتظهر، أو من قائمة المتصفح اختار «تثبيت التطبيق».',
         note: 'بتفتح على طول من غير شريط المتصفح، وبنفس بياناتك المحفوظة على الجهاز.',
-        done: 'اللوحة مثبتة على هذا الجهاز بالفعل ✓ لو عايزها على جهاز تاني، اعمل الخطوات دي عليه.',
+        done: 'اللوحة فاتحة عندك كتطبيق دلوقتي. لو عايزها على جهاز تاني، اعمل الخطوات دي عليه.',
+        asApp: 'انت فاتح اللوحة كتطبيق من غير شريط المتصفح.',
         close: 'إغلاق',
     },
     en: {
@@ -29,7 +30,8 @@ const T = {
         ios3: 'Tap "Add" and Goldy Admin sits with your apps.',
         android: 'Tap Install in the prompt, or use the browser menu and choose "Install app".',
         note: 'It opens straight from your screen, with the same saved data on this device.',
-        done: 'The panel is already installed on this device ✓ To put it on another device, follow these steps there.',
+        done: 'The panel is open as an app right now. To put it on another device, follow these steps there.',
+        asApp: 'You are viewing the panel as an app, without the browser bar.',
         close: 'Close',
     },
 };
@@ -40,16 +42,23 @@ export function AdminInstall({ lang = 'ar', variant = 'block' }: { lang?: 'ar' |
     const [installed, setInstalled] = useState(false);
     const [guide, setGuide] = useState(false);
     const [ios, setIos] = useState(false);
+    const [standalone, setStandalone] = useState(false);
 
     useEffect(() => {
         const mq = window.matchMedia('(display-mode: standalone)');
-        const check = () => setInstalled(mq.matches || (navigator as unknown as { standalone?: boolean }).standalone === true);
+        const check = () => setStandalone(mq.matches || (navigator as unknown as { standalone?: boolean }).standalone === true);
         check();
         mq.addEventListener?.('change', check);
         const ua = navigator.userAgent;
         setIos(/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && 'ontouchend' in document));
         const onPrompt = (e: Event) => { e.preventDefault(); setPrompt(e as BipEvent); };
-        const onInstalled = () => { setInstalled(true); setPrompt(null); setGuide(false); };
+        try { setInstalled(localStorage.getItem('goldy-admin-installed') === '1'); } catch { /* private mode */ }
+        const onInstalled = () => {
+            setInstalled(true);
+            try { localStorage.setItem('goldy-admin-installed', '1'); } catch { /* private mode */ }
+            setPrompt(null);
+            setGuide(false);
+        };
         window.addEventListener('beforeinstallprompt', onPrompt);
         window.addEventListener('appinstalled', onInstalled);
         return () => {
@@ -86,7 +95,7 @@ export function AdminInstall({ lang = 'ar', variant = 'block' }: { lang?: 'ar' |
                 <div className="adm-sheet-backdrop" role="dialog" aria-modal="true" onClick={() => setGuide(false)}>
                     <div className="adm-sheet" onClick={(e) => e.stopPropagation()}>
                         <h3 className="adm-h" style={{ marginTop: 0 }}>{t.title}</h3>
-                        {installed && <p className="adm-saved">{t.done}</p>}
+                        {installed ? <p className="adm-saved">{t.done}</p> : standalone && <p className="adm-muted">{t.asApp}</p>}
                         {ios ? (
                             <ol className="adm-steps">
                                 <li>{t.ios1}</li>
