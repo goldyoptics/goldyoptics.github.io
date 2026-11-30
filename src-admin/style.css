@@ -503,6 +503,7 @@ img { display: block; }
     display: grid; place-items: end center;
 }
 .adm-sheet {
+    color: var(--ink);
     background: #fff; width: min(100%, 430px); border-radius: 22px 22px 0 0;
     padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0)); max-height: 88dvh; overflow-y: auto;
 }
