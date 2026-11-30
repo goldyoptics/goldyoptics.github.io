@@ -475,6 +475,12 @@ function Settings({ data, mutate, reset }: {
             <p className="adm-muted">تظهر هذه البيانات في قسم «زورونا» وعلى زر واتساب في الموقع.</p>
 
             <section className="adm-card">
+                <label className="adm-field">اسم المالك (عربي)
+                    <input value={form.owner} onChange={set('owner')} />
+                </label>
+                <label className="adm-field">اسم المالك (إنجليزي)
+                    <input dir="ltr" value={form.ownerEn} onChange={set('ownerEn')} />
+                </label>
                 <label className="adm-field">رقم واتساب (بصيغة دولية)
                     <input dir="ltr" value={form.whatsapp} onChange={set('whatsapp')} />
                 </label>

@@ -105,6 +105,8 @@ export const PHOTO_CHOICES: { src: string; label: string }[] = [
 ];
 
 export interface StoreSettings {
+    owner: string;
+    ownerEn: string;
     whatsapp: string;
     phone: string;
     address: string;
@@ -113,6 +115,8 @@ export interface StoreSettings {
 
 // PLACEHOLDER: imagined contact details.
 export const DEFAULT_SETTINGS: StoreSettings = {
+    owner: 'محمد ابوالدهب',
+    ownerEn: 'Mohamed Abu El-Dahab',
     whatsapp: WHATSAPP_NUMBER,
     phone: '+20 100 000 0000',
     address: 'طريق شيراتون، الغردقة، البحر الأحمر',

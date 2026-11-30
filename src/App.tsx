@@ -190,6 +190,10 @@ export function App() {
                                 <span className="seab-label">{t('hoursLabel')}</span>
                                 <span className="seab-value">{site.hours[lang]}</span>
                             </div>
+                            <div className="seab-visit-row">
+                                <span className="seab-label">{t('ownerLabel')}</span>
+                                <span className="seab-value">{site.owner[lang]}</span>
+                            </div>
                             <a className="seab-btn seab-btn-teal" href={site.mapsUrl} target="_blank" rel="noreferrer">{t('mapsLink')}</a>
                         </div>
                     </section>
@@ -197,6 +201,7 @@ export function App() {
 
                 <footer className="seab-footer">
                     <a className="seab-btn seab-btn-coral seab-btn-big" href={waHref(site.whatsapp, t('waMessage'))} target="_blank" rel="noreferrer">{t('ctaWhatsApp')}</a>
+                    <p className="seab-owner">{site.owner[lang]}</p>
                     <p className="seab-footnote">{t('footerNote')}</p>
                 </footer>
 

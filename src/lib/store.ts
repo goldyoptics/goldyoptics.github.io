@@ -38,6 +38,7 @@ export interface Service { id: string; icon: string; name: LocalText; desc: Loca
 
 export interface SiteInfo {
     storeName: string;
+    owner: LocalText;
     whatsapp: string;
     phone: string;
     address: LocalText;

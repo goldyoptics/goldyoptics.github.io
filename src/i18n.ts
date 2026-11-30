@@ -247,6 +247,14 @@ export const STRINGS: Record<string, L> = {
         ar: 'اسحب لتشوف الزوايا', en: 'Swipe for more angles', ru: 'Смахните, чтобы увидеть ракурсы',
         de: 'Wischen für weitere Ansichten', cs: 'Přejeďte pro další pohledy', pl: 'Przesuń, aby zobaczyć inne ujęcia',
     },
+    ownerLabel: {
+        ar: 'المالك', en: 'Owner', ru: 'Владелец',
+        de: 'Inhaber', cs: 'Majitel', pl: 'Właściciel',
+    },
+    aboutTitle: {
+        ar: 'عن المحل', en: 'About the store', ru: 'О магазине',
+        de: 'Über den Laden', cs: 'O obchodě', pl: 'O sklepie',
+    },
 };
 
 export function priceLabel(price: number, lang: Lang): string {

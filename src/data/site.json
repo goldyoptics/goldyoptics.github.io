@@ -433,5 +433,13 @@
         }
       ]
     }
-  ]
+  ],
+  "owner": {
+    "ar": "محمد ابوالدهب",
+    "en": "Mohamed Abu El-Dahab",
+    "ru": "Мохамед Абу Эль-Дахаб",
+    "de": "Mohamed Abu El-Dahab",
+    "cs": "Mohamed Abu El-Dahab",
+    "pl": "Mohamed Abu El-Dahab"
+  }
 }

@@ -584,3 +584,7 @@ html[lang='ar'] .seab-specs-title { text-transform: none; letter-spacing: 0; fon
 }
 .seab-thumb.is-active { background: #0e8388; border-color: #0e8388; color: #ffffff; }
 .seab-ctas .seab-btn { flex: 1 1 45%; padding-inline: 18px; }
+
+/* Owner line in the footer */
+.seab-owner { margin: 14px 0 0; font-size: 14px; font-weight: 800; color: #ffffff; letter-spacing: 0.01em; }
+html[lang='ar'] .seab-owner { letter-spacing: 0; }
