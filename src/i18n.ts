@@ -227,6 +227,26 @@ export const STRINGS: Record<string, L> = {
         ar: 'اسأل عن الخدمة', en: 'Ask about this service', ru: 'Спросить об услуге',
         de: 'Nach dieser Leistung fragen', cs: 'Zeptat se na službu', pl: 'Zapytaj o usługę',
     },
+    viewFront: {
+        ar: 'أمامي', en: 'Front', ru: 'Спереди',
+        de: 'Vorne', cs: 'Přední', pl: 'Przód',
+    },
+    viewSide: {
+        ar: 'جانبي', en: 'Side', ru: 'Сбоку',
+        de: 'Seite', cs: 'Boční', pl: 'Bok',
+    },
+    viewTop: {
+        ar: 'من فوق', en: 'Top', ru: 'Сверху',
+        de: 'Oben', cs: 'Shora', pl: 'Góra',
+    },
+    viewBottom: {
+        ar: 'من تحت', en: 'Bottom', ru: 'Снизу',
+        de: 'Unten', cs: 'Zdola', pl: 'Dół',
+    },
+    viewsHint: {
+        ar: 'اسحب لتشوف الزوايا', en: 'Swipe for more angles', ru: 'Смахните, чтобы увидеть ракурсы',
+        de: 'Wischen für weitere Ansichten', cs: 'Přejeďte pro další pohledy', pl: 'Przesuń, aby zobaczyć inne ujęcia',
+    },
 };
 
 export function priceLabel(price: number, lang: Lang): string {

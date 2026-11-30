@@ -2,16 +2,18 @@
 // All state lives in the browser (localStorage). Nothing is sent anywhere.
 import { useEffect, useMemo, useState } from 'react';
 import {
-    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES,
-    type DemoProduct, type Lang, type StoreSettings,
+    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES, DEFAULT_SERVICES, SPEC_FIELDS, VIEW_SLOTS,
+    type DemoProduct, type DemoService, type Lang, type StoreSettings,
 } from './content';
+import { Services } from './Services';
 
-type Screen = 'login' | 'dashboard' | 'products' | 'editor' | 'settings';
+type Screen = 'login' | 'dashboard' | 'products' | 'editor' | 'services' | 'settings';
 
 interface PubState { pending: number; lastPublished: string }
 
 interface Persisted {
     products: DemoProduct[];
+    services: DemoService[];
     settings: StoreSettings;
     pub: PubState;
 }
@@ -21,6 +23,7 @@ const STORE_KEY = 'goldy-admin-demo-v1';
 function defaults(): Persisted {
     return {
         products: DEFAULT_PRODUCTS,
+        services: DEFAULT_SERVICES,
         settings: DEFAULT_SETTINGS,
         pub: { pending: 0, lastPublished: new Date().toISOString() },
     };
@@ -40,7 +43,11 @@ const storage = {
 function load(): Persisted {
     try {
         const raw = storage.get();
-        if (raw) return JSON.parse(raw) as Persisted;
+        if (raw) {
+            const parsed = JSON.parse(raw) as Persisted;
+            if (!parsed.services) parsed.services = DEFAULT_SERVICES;
+            return parsed;
+        }
     } catch { /* fall through to defaults */ }
     return defaults();
 }
@@ -101,6 +108,9 @@ export function App() {
                     done={() => go('products')}
                 />
             )}
+            {screen === 'services' && (
+                <Services data={data} mutate={mutate} />
+            )}
             {screen === 'settings' && (
                 <Settings data={data} mutate={mutate} reset={() => setData(defaults())} />
             )}
@@ -111,6 +121,9 @@ export function App() {
                 </button>
                 <button className={screen === 'products' || screen === 'editor' ? 'on' : ''} onClick={() => go('products')}>
                     <i>◫</i>المنتجات
+                </button>
+                <button className={screen === 'services' ? 'on' : ''} onClick={() => go('services')}>
+                    <i>◎</i>الخدمات
                 </button>
                 <button className={screen === 'settings' ? 'on' : ''} onClick={() => go('settings')}>
                     <i>⚙</i>الإعدادات
@@ -301,6 +314,18 @@ function Editor({ productId, data, mutate, done }: {
         existing ? { ...existing.name } : { ar: '', en: '', ru: '', de: '', cs: '', pl: '' },
     );
     const [inStock, setInStock] = useState(existing?.inStock ?? true);
+    const [specs, setSpecs] = useState<Record<string, Record<Lang, string>>>(() => {
+        const base: Record<string, Record<Lang, string>> = {};
+        SPEC_FIELDS.forEach((f) => {
+            base[f.key] = (existing?.specs?.[f.key] as Record<Lang, string>) ?? { ar: '', en: '', ru: '', de: '', cs: '', pl: '' };
+        });
+        return base;
+    });
+    const [views, setViews] = useState<Record<string, string>>(() => {
+        const base: Record<string, string> = {};
+        VIEW_SLOTS.forEach((v) => { base[v.key] = existing?.views?.[v.key] ?? ''; });
+        return base;
+    });
     const [lang, setLang] = useState<Lang>('ar');
     const [pickerOpen, setPickerOpen] = useState(false);
 
@@ -313,13 +338,13 @@ function Editor({ productId, data, mutate, done }: {
                 const id = `p-${Date.now()}`;
                 return {
                     ...d,
-                    products: [{ id, img, price: Number(price), name: { ...name }, inStock, hidden: false }, ...d.products],
+                    products: [{ id, img, price: Number(price), name: { ...name }, inStock, hidden: false, specs, views }, ...d.products],
                 };
             }
             return {
                 ...d,
                 products: d.products.map((p) =>
-                    p.id === productId ? { ...p, img, price: Number(price), name: { ...name }, inStock } : p),
+                    p.id === productId ? { ...p, img, price: Number(price), name: { ...name }, inStock, specs, views } : p),
             };
         });
         done();
@@ -364,6 +389,34 @@ function Editor({ productId, data, mutate, done }: {
                     onChange={(e) => setName({ ...name, [lang]: e.target.value })}
                 />
                 <small className="adm-muted">اللغات ذات النقطة الخضراء لها اسم بالفعل.</small>
+
+                <span className="adm-label">مواصفات العدسة والإطار (باللغة المختارة)</span>
+                {SPEC_FIELDS.map((f) => (
+                    <label className="adm-field" key={f.key}>{f.label}
+                        <input
+                            dir={active.dir}
+                            placeholder={f.label}
+                            value={specs[f.key][lang]}
+                            onChange={(e) => setSpecs({ ...specs, [f.key]: { ...specs[f.key], [lang]: e.target.value } })}
+                        />
+                    </label>
+                ))}
+
+                <span className="adm-label">صور الزوايا (أمامي، جانبي، فوق، تحت)</span>
+                {VIEW_SLOTS.map((v) => (
+                    <label className="adm-field" key={v.key}>{v.label}
+                        <div className="adm-viewrow">
+                            {views[v.key] ? <img src={views[v.key]} alt={v.label} /> : <span className="adm-viewempty">—</span>}
+                            <input
+                                dir="ltr"
+                                placeholder="/views/round-gold-front.webp"
+                                value={views[v.key]}
+                                onChange={(e) => setViews({ ...views, [v.key]: e.target.value })}
+                            />
+                        </div>
+                    </label>
+                ))}
+                <small className="adm-muted">في النظام الحقيقي يرفع المالك 4 صور لكل موديل: أمامي، جانبي، من فوق، من تحت — على خلفية نظيفة.</small>
 
                 <label className="adm-switch adm-switch-row">
                     <input type="checkbox" checked={inStock} onChange={() => setInStock(!inStock)} />

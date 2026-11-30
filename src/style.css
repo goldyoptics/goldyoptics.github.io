@@ -544,3 +544,43 @@ html[lang='ar'] .seab-specs-title { text-transform: none; letter-spacing: 0; fon
     padding: 24px;
     text-align: center;
 }
+
+/* Angle gallery */
+.seab-gallery { background: #f7f5ef; }
+.seab-gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    height: 260px;
+}
+.seab-gallery-track::-webkit-scrollbar { display: none; }
+.seab-gallery-track img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    scroll-snap-align: center;
+    background: #f7f5ef;
+}
+@media (min-width: 640px) { .seab-gallery-track { height: 300px; } }
+.seab-gallery-thumbs {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    padding: 10px 12px 4px;
+}
+.seab-thumb {
+    border: 1px solid #e4ddcf;
+    background: #ffffff;
+    color: #4d5f5c;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+.seab-thumb.is-active { background: #0e8388; border-color: #0e8388; color: #ffffff; }
+.seab-ctas .seab-btn { flex: 1 1 45%; padding-inline: 18px; }

@@ -65,7 +65,13 @@
           "pl": "49-21-145"
         }
       },
-      "tryon": "/tryon/round-gold.png"
+      "tryon": "/tryon/round-gold.png",
+      "views": {
+        "front": "/views/round-gold-front.webp",
+        "side": "/views/round-gold-side.webp",
+        "top": "/views/round-gold-top.webp",
+        "bottom": "/views/round-gold-bottom.webp"
+      }
     },
     {
       "id": "cat-eye",
@@ -131,7 +137,13 @@
           "pl": "52-18-140"
         }
       },
-      "tryon": "/tryon/cat-eye.png"
+      "tryon": "/tryon/cat-eye.png",
+      "views": {
+        "front": "/views/cat-eye-front.webp",
+        "side": "/views/cat-eye-side.webp",
+        "top": "/views/cat-eye-top.webp",
+        "bottom": "/views/cat-eye-bottom.webp"
+      }
     },
     {
       "id": "aviator",
@@ -197,7 +209,13 @@
           "pl": "58-14-140"
         }
       },
-      "tryon": "/tryon/aviator.png"
+      "tryon": "/tryon/aviator.png",
+      "views": {
+        "front": "/views/aviator-front.webp",
+        "side": "/views/aviator-side.webp",
+        "top": "/views/aviator-top.webp",
+        "bottom": "/views/aviator-bottom.webp"
+      }
     },
     {
       "id": "navy-square",
@@ -263,7 +281,13 @@
           "pl": "53-19-145"
         }
       },
-      "tryon": "/tryon/navy-square.png"
+      "tryon": "/tryon/navy-square.png",
+      "views": {
+        "front": "/views/navy-square-front.webp",
+        "side": "/views/navy-square-side.webp",
+        "top": "/views/navy-square-top.webp",
+        "bottom": "/views/navy-square-bottom.webp"
+      }
     },
     {
       "id": "rimless-gold",
@@ -329,7 +353,13 @@
           "pl": "54-17-140"
         }
       },
-      "tryon": "/tryon/rimless-gold.png"
+      "tryon": "/tryon/rimless-gold.png",
+      "views": {
+        "front": "/views/rimless-gold-front.webp",
+        "side": "/views/rimless-gold-side.webp",
+        "top": "/views/rimless-gold-top.webp",
+        "bottom": "/views/rimless-gold-bottom.webp"
+      }
     },
     {
       "id": "red-sea-sport",
@@ -395,7 +425,13 @@
           "pl": "60-12-135"
         }
       },
-      "tryon": "/tryon/red-sea-sport.png"
+      "tryon": "/tryon/red-sea-sport.png",
+      "views": {
+        "front": "/views/red-sea-sport-front.webp",
+        "side": "/views/red-sea-sport-side.webp",
+        "top": "/views/red-sea-sport-top.webp",
+        "bottom": "/views/red-sea-sport-bottom.webp"
+      }
     }
   ]
 }

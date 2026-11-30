@@ -37,7 +37,32 @@ export interface DemoProduct {
     name: L;
     inStock: boolean;
     hidden: boolean;
+    /** Lens / frame specs, editable per language. */
+    specs?: Record<string, L>;
+    /** Angle photos: front, side, top, bottom. */
+    views?: Record<string, string>;
 }
+
+export interface DemoServiceItem { name: L; desc: L }
+export interface DemoService { id: string; icon: string; name: L; desc: L; items: DemoServiceItem[] }
+
+/** Services and their types, shared with the public site data. */
+export const DEFAULT_SERVICES = (siteJson as { services: DemoService[] }).services;
+
+export const SPEC_FIELDS: { key: string; label: string }[] = [
+    { key: 'frame', label: 'الإطار' },
+    { key: 'lens', label: 'العدسة' },
+    { key: 'tint', label: 'لون العدسة' },
+    { key: 'uv', label: 'الحماية' },
+    { key: 'size', label: 'المقاس' },
+];
+
+export const VIEW_SLOTS: { key: string; label: string }[] = [
+    { key: 'front', label: 'أمامي' },
+    { key: 'side', label: 'جانبي' },
+    { key: 'top', label: 'من فوق' },
+    { key: 'bottom', label: 'من تحت' },
+];
 
 // PLACEHOLDER: imagined products and prices, not real stock.
 export const DEFAULT_PRODUCTS: DemoProduct[] = [

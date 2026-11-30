@@ -29,6 +29,8 @@ export interface Product {
     specs: Record<SpecKey, LocalText>;
     /** Transparent cut-out used by the camera try-on (placeholder art today). */
     tryon: string;
+    /** Product photos per angle: front, side, top, bottom. */
+    views: { front: string; side: string; top: string; bottom: string };
 }
 
 export interface ServiceItem { name: LocalText; desc: LocalText }
