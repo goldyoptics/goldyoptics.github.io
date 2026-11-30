@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { LANGS, STRINGS, priceLabel, type Lang } from './i18n';
 import { InstallApp } from './InstallApp';
 import { Pickup } from './Pickup';
+import { OrderRx } from './OrderRx';
 import { getProducts, getSite, photoUrl, waHref, type Product, type Service, type SpecKey } from './lib/store';
 import { heroImg } from './photos';
 
@@ -263,7 +264,7 @@ export function App() {
                     <section className="seab-section" id="seab-rx">
                         <div className="seab-section-head">
                             <h2 className="seab-h2">{t('rxTitle')}</h2>
-                            <span className="seab-hint">{t('rxHint')}</span>
+                            <OrderRx lang={lang} frames={rxShown} whatsapp={site.whatsapp} />
                         </div>
                         {rxShown.length === 0 && <p className="seab-desc">{t('brandEmpty')}</p>}
                         <div className="seab-track">
