@@ -154,62 +154,59 @@ function lensMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
 }
 
 
+
 /** How strongly the front wraps around the face (smaller radius = more wrap). */
 function wrapRadius(shape: GlassesShape): number {
-    if (shape === 'sport') return 4.6;
-    if (shape === 'aviator') return 5.2;
-    if (shape === 'cat-eye') return 6.2;
-    if (shape === 'round') return 6.6;
-    return 6.6;
+    if (shape === 'sport') return 4.3;
+    if (shape === 'aviator') return 4.8;
+    if (shape === 'cat-eye') return 5.0;
+    return 5.2;
+}
+
+/** Point on a superellipse: a rounded rectangle section, flat sides. */
+function section(a: number, rx: number, ry: number, e = 3.2): [number, number] {
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    const k = 2 / e;
+    return [Math.sign(c) * Math.pow(Math.abs(c), k) * rx, Math.sign(s) * Math.pow(Math.abs(s), k) * ry];
 }
 
 /**
- * Sweep a rounded (elliptical) section along a path. `radii[i].n` is the
- * half-size along the reference normal, `radii[i].b` the half-size along the
- * binormal, so a section can be thick at the brow and thin at the bottom, or
- * tall at the hinge and thin at the ear.
+ * Sweep a rounded-rectangle section along a path, tapering from (x0, y0) to
+ * (x1, y1). Used for the temple arms: tall and thin at the hinge, thinner and
+ * narrower at the ear.
  */
-function sweep(
+function sweepArm(
     points: THREE.Vector3[],
-    radii: { n: number; b: number }[],
-    upRef: THREE.Vector3,
-    closed: boolean,
-    radial = 14,
+    sizes: { x: number; y: number }[],
+    radial = 16,
 ): THREE.BufferGeometry {
     const count = points.length;
-    const rings = closed ? count : count;
     const positions: number[] = [];
     const indices: number[] = [];
     const T = new THREE.Vector3();
     const N = new THREE.Vector3();
     const B = new THREE.Vector3();
-    const up = upRef.clone().normalize();
-    for (let i = 0; i < rings; i += 1) {
-        const prev = points[(i - 1 + count) % count];
-        const next = points[(i + 1) % count];
-        if (!closed && i === 0) T.copy(points[1]).sub(points[0]);
-        else if (!closed && i === count - 1) T.copy(points[count - 1]).sub(points[count - 2]);
-        else T.copy(next).sub(prev);
-        if (T.lengthSq() < 1e-9) T.set(0, 0, 1);
+    const up = new THREE.Vector3(0, 1, 0);
+    for (let i = 0; i < count; i += 1) {
+        const prev = points[Math.max(0, i - 1)];
+        const next = points[Math.min(count - 1, i + 1)];
+        T.copy(next).sub(prev);
+        if (T.lengthSq() < 1e-9) T.set(0, 0, -1);
         T.normalize();
         N.copy(up).addScaledVector(T, -up.dot(T));
-        if (N.lengthSq() < 1e-6) N.set(0, 0, 1).addScaledVector(T, -T.z);
+        if (N.lengthSq() < 1e-6) N.set(1, 0, 0).addScaledVector(T, -T.x);
         N.normalize();
         B.crossVectors(T, N).normalize();
         const p = points[i];
-        const rn = radii[i].n;
-        const rb = radii[i].b;
         for (let j = 0; j <= radial; j += 1) {
-            const a = (j / radial) * Math.PI * 2;
-            const cn = Math.cos(a) * rn;
-            const sb = Math.sin(a) * rb;
-            positions.push(p.x + N.x * cn + B.x * sb, p.y + N.y * cn + B.y * sb, p.z + N.z * cn + B.z * sb);
+            const uv = section((j / radial) * Math.PI * 2, sizes[i].x, sizes[i].y);
+            positions.push(p.x + B.x * uv[0] + N.x * uv[1], p.y + B.y * uv[0] + N.y * uv[1], p.z + B.z * uv[0] + N.z * uv[1]);
         }
     }
-    const segs = closed ? rings : rings - 1;
-    for (let i = 0; i < segs; i += 1) {
+    for (let i = 0; i < count - 1; i += 1) {
         const i0 = i * (radial + 1);
-        const i1 = ((i + 1) % rings) * (radial + 1);
+        const i1 = (i + 1) * (radial + 1);
         for (let j = 0; j < radial; j += 1) {
             indices.push(i0 + j, i1 + j, i0 + j + 1, i1 + j, i1 + j + 1, i0 + j + 1);
         }
@@ -221,24 +218,18 @@ function sweep(
     return geo;
 }
 
-/** Resample a curve into evenly spaced points with matching radii. */
-function sampleCurve(
-    curve: THREE.Curve<THREE.Vector3>,
-    n0: number,
-    n1: number,
-    b0: number,
-    b1: number,
-    segments = 40,
-): { points: THREE.Vector3[]; radii: { n: number; b: number }[] } {
-    const points: THREE.Vector3[] = [];
-    const radii: { n: number; b: number }[] = [];
-    for (let i = 0; i <= segments; i += 1) {
-        const t = i / segments;
-        points.push(curve.getPointAt(t));
-        const k = Math.pow(t, 0.75);
-        radii.push({ n: n0 + (n1 - n0) * k, b: b0 + (b1 - b0) * k });
+/** Bend a flat front geometry around a vertical cylinder centred behind it. */
+function wrapGeometry(geo: THREE.BufferGeometry, side: number, R: number) {
+    const pos = geo.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i += 1) {
+        const x = side * LENS_X + pos.getX(i);
+        const th = x / R;
+        pos.setX(i, R * Math.sin(th));
+        pos.setZ(i, pos.getZ(i) - R * (1 - Math.cos(th)));
     }
-    return { points, radii };
+    pos.needsUpdate = true;
+    geo.computeVertexNormals();
+    return geo;
 }
 
 /** Build one complete pair of glasses. Caller owns disposal. */
@@ -249,140 +240,140 @@ export function buildGlasses(look: GlassesLook, opts: { temples?: boolean } = {}
     const lensMat = lensMaterial(look);
     const padMat = new THREE.MeshPhysicalMaterial({ color: '#e9e6df', roughness: 0.65, metalness: 0, clearcoat: 0.2 });
     const acetate = look.finish === 'acetate';
-    const rimT = acetate ? 0.2 : 0.08;
-    const depth = acetate ? 0.3 : 0.18;
+    const rimT = acetate ? 0.2 : 0.075;
+    const depth = acetate ? 0.3 : 0.16;
     const spec = SHAPES[look.shape];
     const R = wrapRadius(look.shape);
-    // Bend the flat front around a cylinder: the outer edges sweep back.
-    const wrap = (x: number, y: number, z: number) => {
-        const th = x / R;
-        return new THREE.Vector3(R * Math.sin(th), y, z - R * (1 - Math.cos(th)));
-    };
-
     const innerScale = 1 - rimT;
-    const midScale = 1 - rimT / 2;
 
     for (const side of [1, -1] as const) {
         if (look.shape !== 'rimless') {
-            // Rim: a rounded section swept along the lens outline, thicker at the
-            // brow and at the temple side, thinner along the bottom.
-            const mid = outline(look.shape, midScale, 96);
-            const pts = mid.map((p) => wrap(side * LENS_X + p.x, p.y, 0));
-            const radii = mid.map((p) => {
-                const up = Math.max(0, p.y / (spec.b * midScale));
-                const out = Math.max(0, (p.x * side) / (spec.a * midScale));
-                const k = 0.8 + 0.24 * up + 0.1 * out;
-                return { n: (depth * 0.5) * k, b: (rimT * 0.5) * k };
+            const rimShape = shapeFrom(outline(look.shape, 1, 96));
+            rimShape.holes.push(new THREE.Path(outline(look.shape, innerScale, 96).slice().reverse()));
+            const rimGeo = new THREE.ExtrudeGeometry(rimShape, {
+                depth,
+                bevelEnabled: true,
+                bevelSize: acetate ? 0.055 : 0.03,
+                bevelThickness: acetate ? 0.055 : 0.03,
+                bevelSegments: 5,
+                curveSegments: 24,
             });
-            group.add(new THREE.Mesh(sweep(pts, radii, new THREE.Vector3(0, 0, 1), true, 16), metal));
+            rimGeo.translate(0, 0, -depth / 2);
+            group.add(new THREE.Mesh(wrapGeometry(rimGeo, side, R), metal));
         }
 
-        // Lens: domed and bent with the front, so the surface curves like glass.
-        const lensGeo = new THREE.ShapeGeometry(shapeFrom(outline(look.shape, innerScale * 0.995)), 26);
+        // Lens: domed, then bent with the front so highlights curve like glass.
+        const lensGeo = new THREE.ShapeGeometry(shapeFrom(outline(look.shape, innerScale * 0.99, 96)), 30);
         const pos = lensGeo.attributes.position as THREE.BufferAttribute;
-        const dome = acetate ? 0.1 : 0.14;
+        const dome = acetate ? 0.1 : 0.13;
         for (let i = 0; i < pos.count; i += 1) {
             const x = pos.getX(i);
             const y = pos.getY(i);
             const r2 = Math.min(1, (x / (spec.a * innerScale)) ** 2 + (y / (spec.b * innerScale)) ** 2);
-            const p = wrap(side * LENS_X + x, y, dome * (1 - r2 * 0.85));
-            pos.setXYZ(i, p.x, p.y, p.z);
+            pos.setZ(i, dome * (1 - r2 * 0.8));
         }
         pos.needsUpdate = true;
-        lensGeo.computeVertexNormals();
-        group.add(new THREE.Mesh(lensGeo, lensMat));
+        group.add(new THREE.Mesh(wrapGeometry(lensGeo, side, R), lensMat));
 
         // Nose pad on its arm, tucked behind the lens at the inner lower corner.
-        const padX = side * (LENS_X - LENS_A + 0.22);
-        const padBase = wrap(padX, -0.42, 0.02);
+        const padGlobal = side * (LENS_X - LENS_A + 0.22);
+        const th = padGlobal / R;
+        const padX = R * Math.sin(th);
+        const padZ = -R * (1 - Math.cos(th));
         const pad = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12), padMat);
         pad.scale.set(0.6, 1.15, 0.5);
-        pad.position.set(padBase.x, padBase.y, padBase.z - 0.16);
+        pad.position.set(padX, -0.42, padZ - 0.2);
         group.add(pad);
-        const armTop = wrap(padX, -0.16, 0.03);
+        const armTop = new THREE.Vector3(padX, -0.14, padZ + 0.02);
         const padArm = new THREE.Mesh(
             new THREE.TubeGeometry(
                 new THREE.CatmullRomCurve3([
-                    new THREE.Vector3(armTop.x, armTop.y, armTop.z),
-                    new THREE.Vector3((armTop.x + pad.position.x) / 2, -0.32, armTop.z - 0.09),
-                    new THREE.Vector3(pad.position.x, -0.4, pad.position.z + 0.02),
+                    armTop,
+                    new THREE.Vector3(padX * 0.94, -0.3, padZ - 0.1),
+                    new THREE.Vector3(pad.position.x, -0.4, pad.position.z + 0.03),
                 ]),
-                12, 0.018, 8, false,
+                14, 0.017, 8, false,
             ),
             metal,
         );
         group.add(padArm);
     }
 
-    // Bridge: a smooth arched bar following the front's curvature.
-    const bridgeY = 0.4;
-    const bridgePts: THREE.Vector3[] = [];
-    const bridgeRadii: { n: number; b: number }[] = [];
-    const steps = 20;
-    for (let i = 0; i <= steps; i += 1) {
-        const t = i / steps;
-        const x = (t * 2 - 1) * (LENS_GAP + 0.1);
-        const y = bridgeY + 0.17 * (1 - Math.pow(Math.abs(x) / (LENS_GAP + 0.1), 1.4));
-        bridgePts.push(wrap(x, y, 0.01));
-        const mid = 1 - Math.pow(Math.abs(t * 2 - 1), 2);
-        const k = 0.85 + 0.35 * mid;
-        bridgeRadii.push({ n: depth * 0.5 * k, b: (acetate ? rimT * 0.9 : rimT * 0.7) * k });
+    // Bridge: a smooth arched bar that follows the front's curvature.
+    const bridgeLocal: THREE.Vector3[] = [];
+    const bridgeSteps = 18;
+    for (let i = 0; i <= bridgeSteps; i += 1) {
+        const t = (i / bridgeSteps) * 2 - 1;
+        const x = t * (LENS_GAP + 0.08);
+        const y = 0.4 + 0.18 * (1 - Math.pow(Math.abs(t), 1.5));
+        const th = x / R;
+        bridgeLocal.push(new THREE.Vector3(R * Math.sin(th), y, -R * (1 - Math.cos(th)) + 0.01));
     }
-    group.add(new THREE.Mesh(sweep(bridgePts, bridgeRadii, new THREE.Vector3(0, 0, 1), false, 16), metal));
+    const bridgeCurve = new THREE.CatmullRomCurve3(bridgeLocal);
+    group.add(new THREE.Mesh(
+        new THREE.TubeGeometry(bridgeCurve, 28, acetate ? 0.075 : 0.05, 12, false),
+        metal,
+    ));
 
     // Hinges and temples.
-    const hingeX = LENS_X + spec.a * 0.99;
-    const angle = (side0: number) => (side0 * hingeX) / R;
+    const hingeX = LENS_X + spec.a * 0.94;
     for (const side of [1, -1] as const) {
-        const anchor = wrap(side * hingeX, 0.18, 0);
-        const th = angle(side);
+        const th = (side * hingeX) / R;
+        const anchor = new THREE.Vector3(R * Math.sin(th), 0.14, -R * (1 - Math.cos(th)));
 
         if (!withTemples) {
-            const stub = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.2, depth * 0.9), metal);
-            stub.position.set(anchor.x, anchor.y, anchor.z - 0.04);
+            const stub = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.2, depth * 0.8), metal);
+            stub.position.set(anchor.x, anchor.y, anchor.z - 0.03);
             stub.rotation.y = th;
             group.add(stub);
             continue;
         }
 
-        // Hinge block, aligned with the wrap of the front.
-        const hinge = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.24, depth * 1.05), metal);
-        hinge.position.set(anchor.x, anchor.y, anchor.z - 0.02);
+        // Hinge block flush with the rim's outer edge, plus its barrel and screw.
+        const hinge = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.22, depth * 0.85), metal);
+        hinge.position.set(anchor.x, anchor.y, anchor.z - 0.01);
         hinge.rotation.y = th;
         group.add(hinge);
-        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.22, 16), metal);
-        barrel.position.set(anchor.x, anchor.y, anchor.z - 0.09);
+        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.2, 16), metal);
+        barrel.position.set(anchor.x, anchor.y, anchor.z - 0.08);
         group.add(barrel);
-        const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.2, 10), metal);
+        const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.16, 10), metal);
         screw.rotation.x = Math.PI / 2;
         screw.rotation.y = th;
-        screw.position.set(anchor.x, anchor.y + 0.02, anchor.z + 0.02);
+        screw.position.set(anchor.x, anchor.y + 0.01, anchor.z + 0.01);
         group.add(screw);
 
-        // Temple: sweeps back and slightly out, then bends down over the ear.
+        // Temple: out and back from the hinge, then a bend down over the ear.
         const hx = anchor.x;
         const hy = anchor.y;
-        const hz = anchor.z - 0.06;
+        const hz = anchor.z - 0.1;
         const curve = new THREE.CatmullRomCurve3([
             new THREE.Vector3(hx, hy, hz),
-            new THREE.Vector3(hx + side * 0.09, hy - 0.01, hz - 0.75),
-            new THREE.Vector3(hx + side * 0.05, hy - 0.05, hz - 1.75),
-            new THREE.Vector3(hx - side * 0.02, hy - 0.11, hz - 2.7),
-            new THREE.Vector3(hx - side * 0.1, hy - 0.5, hz - 2.95),
-            new THREE.Vector3(hx - side * 0.16, hy - 0.95, hz - 2.82),
+            new THREE.Vector3(hx + side * 0.08, hy - 0.01, hz - 0.6),
+            new THREE.Vector3(hx + side * 0.07, hy - 0.04, hz - 1.5),
+            new THREE.Vector3(hx, hy - 0.09, hz - 2.35),
+            new THREE.Vector3(hx - side * 0.07, hy - 0.34, hz - 2.72),
+            new THREE.Vector3(hx - side * 0.12, hy - 0.72, hz - 2.66),
         ]);
-        const h0 = acetate ? 0.15 : 0.11;
-        const h1 = acetate ? 0.075 : 0.05;
-        const t0 = acetate ? 0.055 : 0.035;
-        const t1 = acetate ? 0.03 : 0.022;
-        const sampled = sampleCurve(curve, h0, h1, t0, t1, 48);
-        group.add(new THREE.Mesh(sweep(sampled.points, sampled.radii, new THREE.Vector3(0, 1, 0), false, 14), metal));
+        const segs = 44;
+        const pts: THREE.Vector3[] = [];
+        const sizes: { x: number; y: number }[] = [];
+        const x0 = acetate ? 0.055 : 0.035;
+        const x1 = acetate ? 0.028 : 0.02;
+        const y0 = acetate ? 0.15 : 0.105;
+        const y1 = acetate ? 0.07 : 0.05;
+        for (let i = 0; i <= segs; i += 1) {
+            const t = i / segs;
+            pts.push(curve.getPointAt(t));
+            const k = Math.pow(t, 0.8);
+            sizes.push({ x: x0 + (x1 - x0) * k, y: y0 + (y1 - y0) * k });
+        }
+        group.add(new THREE.Mesh(sweepArm(pts, sizes), metal));
 
-        // Rounded temple tip.
-        const tip = curve.getPointAt(1);
+        // Rounded tip.
         const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 10), metal);
-        cap.scale.set(t1, h1, t1 * 1.4);
-        cap.position.copy(tip);
+        cap.scale.set(x1, y1, x1 * 1.6);
+        cap.position.copy(pts[pts.length - 1]);
         group.add(cap);
     }
 
