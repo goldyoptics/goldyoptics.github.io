@@ -227,8 +227,10 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                             // Lens centres just below the pupils: the brow line of the
                             // frame lands on the eyebrows, the bridge on the nose.
                             const adj = adjustRef.current;
-                            const py = dy + f.cy * cover + adj.dy * s2pre;
-                            const faceW = f.w * cover * adj.ds;
+                            // ±68 mm over-reads the front by about a tenth and sits a
+                            // touch low, so the default fit is pulled in and lifted.
+                            const py = dy + f.cy * cover - f.w * cover * 0.05 + adj.dy * s2pre;
+                            const faceW = f.w * cover * adj.ds * 0.90;
                             const s2 = faceW / FRONT_WIDTH || 1;
                             model.visible = true;
                             model.scale.setScalar(1);
