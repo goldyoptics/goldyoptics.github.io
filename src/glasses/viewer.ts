@@ -64,7 +64,7 @@ export function mountViewer(container: HTMLElement, look: GlassesLook): ViewerHa
     ro.observe(container);
 
     const onDown = (e: PointerEvent) => {
-        canvas.setPointerCapture(e.pointerId);
+        try { canvas.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ }
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (pointers.size === 1) {
             dragging = true;
