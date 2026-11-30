@@ -625,7 +625,8 @@
       },
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sheraty,+Hurghada+Hurghada",
       "whatsapp": "201002621614",
-      "photo": ""
+      "photo": "/photos/branch-storefront.jpg",
+      "isMain": true
     },
     {
       "id": "al-pasha",
@@ -655,7 +656,8 @@
       },
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Al-Pasha,+Hurghada+Hurghada",
       "whatsapp": "201002621614",
-      "photo": ""
+      "photo": "",
+      "isMain": false
     },
     {
       "id": "al-qura-dana",
@@ -685,7 +687,8 @@
       },
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Al-Qura,+opposite+Dana+Beach+Hurghada",
       "whatsapp": "201002621614",
-      "photo": ""
+      "photo": "",
+      "isMain": false
     },
     {
       "id": "sun-city",
@@ -715,7 +718,8 @@
       },
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sun+City,+Hurghada+Hurghada",
       "whatsapp": "201002621614",
-      "photo": ""
+      "photo": "",
+      "isMain": false
     },
     {
       "id": "sahl-hasheesh",
@@ -745,7 +749,8 @@
       },
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sahl+Hasheesh,+Hurghada+Hurghada",
       "whatsapp": "201002621614",
-      "photo": ""
+      "photo": "",
+      "isMain": false
     }
   ]
 }

@@ -47,6 +47,8 @@ export interface Branch {
     hours: LocalText;
     mapsUrl: string;
     whatsapp: string;
+    /** Head office branch. */
+    isMain?: boolean;
     /** Storefront photo URL; empty until the owner uploads one. */
     photo?: string;
 }

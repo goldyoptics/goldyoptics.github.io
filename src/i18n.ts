@@ -136,6 +136,10 @@ export const STRINGS: Record<string, L> = {
         cs: 'Pět poboček v Hurghadě, všechny otevřené 24 hodin.',
         pl: 'Pięć salonów w Hurghadzie, wszystkie otwarte 24 godziny.',
     },
+    mainBranch: {
+        ar: 'الفرع الرئيسي', en: 'Main branch', ru: 'Главный филиал',
+        de: 'Hauptfiliale', cs: 'Hlavní pobočka', pl: 'Główny salon',
+    },
     branchMap: {
         ar: 'الخريطة', en: 'Map', ru: 'Карта', de: 'Karte', cs: 'Mapa', pl: 'Mapa',
     },

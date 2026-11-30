@@ -262,6 +262,7 @@ export function App() {
                                 <article className="seab-branch" key={b.id}>
                                     {b.photo ? <img src={b.photo} alt={b.name[lang]} loading="lazy" /> : <div className="seab-branch-photo-empty" aria-hidden>◎</div>}
                                     <div className="seab-branch-body">
+                                        {b.isMain && <span className="seab-branch-main">{t('mainBranch')}</span>}
                                         <h3 className="seab-h3">{b.name[lang]}</h3>
                                         <p className="seab-desc">{b.address[lang]}</p>
                                         <p className="seab-branch-hours">{b.hours[lang]}</p>
