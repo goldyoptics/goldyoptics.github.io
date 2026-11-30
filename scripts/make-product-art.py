@@ -14,8 +14,8 @@ SHAPES = {
 }
 LENS_GAP = 0.34
 LENS_X = LENS_GAP + 1.0
-U = 118.0            # pixels per model unit
-CX, CY = 400.0, 258.0
+U = 126.0            # pixels per model unit
+CX, CY = 400.0, 366.0
 
 
 def outline(shape, scale=1.0, segments=140):
@@ -81,7 +81,7 @@ def svg(product, index=0, brand_name=''):
     inner = outline(shape, 0.88)
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">',
         f'<defs>'
         f'<linearGradient id="bg{pid}" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="#f8f5ef"/><stop offset="1" stop-color="#ffffff"/></linearGradient>'
@@ -91,16 +91,16 @@ def svg(product, index=0, brand_name=''):
         f'<radialGradient id="sh{pid}" cx="0.5" cy="0.5" r="0.5">'
         f'<stop offset="0" stop-color="#0b2b2c" stop-opacity="0.28"/><stop offset="1" stop-color="#0b2b2c" stop-opacity="0"/></radialGradient>'
         f'</defs>',
-        f'<rect width="800" height="500" fill="url(#bg{pid})"/>',
-        f'<ellipse cx="400" cy="392" rx="290" ry="34" fill="url(#sh{pid})"/>',
+        f'<rect width="800" height="800" fill="url(#bg{pid})"/>',
+        f'<ellipse cx="400" cy="548" rx="286" ry="32" fill="url(#sh{pid})"/>',
     ]
 
     # temples behind the front: out and slightly down, rounded tip
     for side in (1, -1):
         x0 = CX + side * (LENS_X + SHAPES[shape]['a'] * 0.92) * U
-        x1 = x0 + side * 118
+        x1 = x0 + side * 76
         parts.append(
-            f'<path d="M{x0:.0f},{CY - 14:.0f} Q{x0 + side * 56:.0f},{CY - 8:.0f} {x1:.0f},{CY + 40:.0f}"'
+            f'<path d="M{x0:.0f},{CY - 14:.0f} Q{x0 + side * 38:.0f},{CY - 8:.0f} {x1:.0f},{CY + 40:.0f}"'
             f' fill="none" stroke="{frame}" stroke-width="{15 if acetate else 9}" stroke-linecap="round" opacity="0.96"/>'
         )
 
@@ -126,11 +126,6 @@ def svg(product, index=0, brand_name=''):
         # a soft highlight so the lens reads as glass
         parts.append(f'<path d="{inner_d}" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.35"/>')
 
-    if brand_name:
-        parts.append(
-            f'<text x="742" y="466" text-anchor="end" font-family="Georgia, serif" font-size="19"'
-            f' letter-spacing="2.5" fill="{shift(frame, -0.18)}" opacity="0.85">{brand_name.upper()}</text>'
-        )
     parts.append('</svg>')
     return ''.join(parts)
 
