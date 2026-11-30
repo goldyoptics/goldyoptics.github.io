@@ -21,6 +21,8 @@ export type SpecKey = 'frame' | 'lens' | 'tint' | 'uv' | 'size';
 
 export interface Product {
     id: string;
+    /** Brand id from site.brands (wordmark shown on the card). */
+    brand?: string;
     /** Tourist pricing: US dollars and euros, entered by hand in the admin. */
     prices: { usd: number; eur: number };
     img: string;
@@ -37,6 +39,7 @@ export interface Product {
     model?: { kind: 'procedural' | 'glb' | 'turntable'; glb?: string; frames?: string[] };
 }
 
+export interface Brand { id: string; name: string; order: number; logo?: string }
 export interface ServiceItem { name: LocalText; desc: LocalText }
 export interface Service { id: string; icon: string; name: LocalText; desc: LocalText; items: ServiceItem[] }
 
@@ -49,6 +52,7 @@ export interface SiteInfo {
     hours: LocalText;
     mapsUrl: string;
     services: Service[];
+    brands: Brand[];
 }
 
 /** Products visible on the public site (hidden ones are kept in the data for the admin). */

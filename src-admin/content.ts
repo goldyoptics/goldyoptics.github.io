@@ -42,6 +42,8 @@ export interface DemoLook {
 
 export interface DemoProduct {
     id: string;
+    /** Brand id from the brands list. */
+    brand?: string;
     img: string;
     /** US dollars and euros, typed by the owner. */
     prices: { usd: number; eur: number };
@@ -56,11 +58,25 @@ export interface DemoProduct {
     model?: { kind: string; glb?: string; frames?: string[] };
 }
 
+export interface DemoBrand {
+    id: string;
+    name: string;
+    order: number;
+    logo?: string;
+    /** Card look: background, text colour and wordmark style. */
+    bg?: string;
+    fg?: string;
+    style?: string;
+}
+
 export interface DemoServiceItem { name: L; desc: L }
 export interface DemoService { id: string; icon: string; name: L; desc: L; items: DemoServiceItem[] }
 
 /** Services and their types, shared with the public site data. */
 export const DEFAULT_SERVICES = (siteJson as { services: DemoService[] }).services;
+
+/** Brand wordmarks shown on the site, shared with the public data. */
+export const DEFAULT_BRANDS = ((siteJson as { brands?: DemoBrand[] }).brands ?? []).slice();
 
 export const SPEC_FIELDS: { key: string; label: string }[] = [
     { key: 'frame', label: 'الإطار' },

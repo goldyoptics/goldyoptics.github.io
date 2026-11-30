@@ -513,5 +513,87 @@
     "de": "Mohamed Abu El-Dahab",
     "cs": "Mohamed Abu El-Dahab",
     "pl": "Mohamed Abu El-Dahab"
-  }
+  },
+  "brands": [
+    {
+      "id": "ray-ban",
+      "name": "Ray-Ban",
+      "order": 1,
+      "bg": "#111111",
+      "fg": "#ffffff",
+      "style": "wide"
+    },
+    {
+      "id": "oakley",
+      "name": "Oakley",
+      "order": 2,
+      "bg": "#0a0a0a",
+      "fg": "#ffffff",
+      "style": "bold"
+    },
+    {
+      "id": "persol",
+      "name": "Persol",
+      "order": 3,
+      "bg": "#3b2a1c",
+      "fg": "#f2e7d5",
+      "style": "serif"
+    },
+    {
+      "id": "prada",
+      "name": "Prada",
+      "order": 4,
+      "bg": "#101010",
+      "fg": "#f5f5f5",
+      "style": "wide"
+    },
+    {
+      "id": "gucci",
+      "name": "Gucci",
+      "order": 5,
+      "bg": "#0b3d2c",
+      "fg": "#f0e6cf",
+      "style": "serif"
+    },
+    {
+      "id": "versace",
+      "name": "Versace",
+      "order": 6,
+      "bg": "#0a0a0a",
+      "fg": "#d4af37",
+      "style": "serif"
+    },
+    {
+      "id": "carrera",
+      "name": "Carrera",
+      "order": 7,
+      "bg": "#121212",
+      "fg": "#ffffff",
+      "style": "bold"
+    },
+    {
+      "id": "police",
+      "name": "Police",
+      "order": 8,
+      "bg": "#0d1b2a",
+      "fg": "#ffffff",
+      "style": "bold"
+    },
+    {
+      "id": "tom-ford",
+      "name": "Tom Ford",
+      "order": 9,
+      "bg": "#141414",
+      "fg": "#efe6d8",
+      "style": "wide"
+    },
+    {
+      "id": "emporio-armani",
+      "name": "Emporio Armani",
+      "order": 10,
+      "bg": "#151515",
+      "fg": "#f2f2f2",
+      "style": "sans"
+    }
+  ]
 }

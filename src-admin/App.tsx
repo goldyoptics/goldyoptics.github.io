@@ -2,18 +2,20 @@
 // All state lives in the browser (localStorage). Nothing is sent anywhere.
 import { useEffect, useMemo, useState } from 'react';
 import {
-    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES, DEFAULT_SERVICES, SPEC_FIELDS, LOOK_SHAPES, LOOK_FINISHES, DEFAULT_LOOK, MODEL_KINDS,
-    type DemoProduct, type DemoService, type Lang, type StoreSettings,
+    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES, DEFAULT_SERVICES, DEFAULT_BRANDS, SPEC_FIELDS, LOOK_SHAPES, LOOK_FINISHES, DEFAULT_LOOK, MODEL_KINDS,
+    type DemoProduct, type DemoBrand, type DemoService, type Lang, type StoreSettings,
 } from './content';
 import { Services } from './Services';
+import { Brands } from './Brands';
 
-type Screen = 'login' | 'dashboard' | 'products' | 'editor' | 'services' | 'settings';
+type Screen = 'login' | 'dashboard' | 'products' | 'editor' | 'services' | 'brands' | 'settings';
 
 interface PubState { pending: number; lastPublished: string }
 
 interface Persisted {
     products: DemoProduct[];
     services: DemoService[];
+    brands: DemoBrand[];
     settings: StoreSettings;
     pub: PubState;
 }
@@ -24,6 +26,7 @@ function defaults(): Persisted {
     return {
         products: DEFAULT_PRODUCTS,
         services: DEFAULT_SERVICES,
+        brands: DEFAULT_BRANDS,
         settings: DEFAULT_SETTINGS,
         pub: { pending: 0, lastPublished: new Date().toISOString() },
     };
@@ -46,10 +49,11 @@ function load(): Persisted {
         if (raw) {
             const parsed = JSON.parse(raw) as Persisted;
             if (!parsed.services) parsed.services = DEFAULT_SERVICES;
+            if (!parsed.brands) parsed.brands = DEFAULT_BRANDS;
             // Backfill specs/angle slots for products saved before those fields existed.
             parsed.products = (parsed.products ?? DEFAULT_PRODUCTS).map((p) => {
                 const seed = DEFAULT_PRODUCTS.find((x) => x.id === p.id);
-                return { ...p, specs: p.specs ?? seed?.specs, look: p.look ?? seed?.look, prices: p.prices ?? seed?.prices, model: p.model ?? seed?.model };
+                return { ...p, brand: p.brand ?? seed?.brand, specs: p.specs ?? seed?.specs, look: p.look ?? seed?.look, prices: p.prices ?? seed?.prices, model: p.model ?? seed?.model };
             });
             return parsed;
         }
@@ -117,6 +121,9 @@ export function App() {
             {screen === 'services' && (
                 <Services data={data} mutate={mutate} />
             )}
+            {screen === 'brands' && (
+                <Brands data={data} mutate={mutate} />
+            )}
             {screen === 'settings' && (
                 <Settings data={data} mutate={mutate} reset={() => setData(defaults())} />
             )}
@@ -130,6 +137,9 @@ export function App() {
                 </button>
                 <button className={screen === 'services' ? 'on' : ''} onClick={() => go('services')}>
                     <i>◎</i>الخدمات
+                </button>
+                <button className={screen === 'brands' ? 'on' : ''} onClick={() => go('brands')}>
+                    <i>✦</i>الماركات
                 </button>
                 <button className={screen === 'settings' ? 'on' : ''} onClick={() => go('settings')}>
                     <i>⚙</i>الإعدادات
@@ -315,6 +325,7 @@ function Editor({ productId, data, mutate, done }: {
     const existing = !isNew ? data.products.find((p) => p.id === productId) : undefined;
 
     const [img, setImg] = useState(existing?.img ?? PHOTO_CHOICES[0].src);
+    const [brand, setBrand] = useState(existing?.brand ?? '');
     const [usd, setUsd] = useState(existing?.prices ? String(existing.prices.usd) : '');
     const [eur, setEur] = useState(existing?.prices ? String(existing.prices.eur) : '');
     const [name, setName] = useState<Record<Lang, string>>(
@@ -350,13 +361,13 @@ function Editor({ productId, data, mutate, done }: {
                 const id = `p-${Date.now()}`;
                 return {
                     ...d,
-                    products: [{ id, img, prices: { usd: Number(usd), eur: Number(eur) }, name: { ...name }, inStock, hidden: false, specs, look, model }, ...d.products],
+                    products: [{ id, img, brand, prices: { usd: Number(usd), eur: Number(eur) }, name: { ...name }, inStock, hidden: false, specs, look, model }, ...d.products],
                 };
             }
             return {
                 ...d,
                 products: d.products.map((p) =>
-                    p.id === productId ? { ...p, img, prices: { usd: Number(usd), eur: Number(eur) }, name: { ...name }, inStock, specs, look, model } : p),
+                    p.id === productId ? { ...p, img, brand, prices: { usd: Number(usd), eur: Number(eur) }, name: { ...name }, inStock, specs, look, model } : p),
             };
         });
         done();
@@ -390,6 +401,16 @@ function Editor({ productId, data, mutate, done }: {
                     </label>
                 </div>
                 <small className="adm-muted">الأسعار بالدولار واليورو فقط، وتظهر بكل اللغات بصيغة كل لغة.</small>
+
+                <label className="adm-field">الماركة
+                    <select value={brand} onChange={(e) => setBrand(e.target.value)}>
+                        <option value="">بدون ماركة</option>
+                        {data.brands.slice().sort((x, y) => x.order - y.order).map((b) => (
+                            <option key={b.id} value={b.id}>{b.name}</option>
+                        ))}
+                    </select>
+                </label>
+                <small className="adm-muted">الماركة بتظهر على كارت المنتج وبتخلي الزائر يفلتر التشكيلة بيها.</small>
 
                 <span className="adm-label">اسم المنتج بكل اللغات</span>
                 <div className="adm-langtabs">

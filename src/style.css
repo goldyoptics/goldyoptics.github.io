@@ -645,3 +645,70 @@ html[data-theme='dark'] .seab-root,
 [data-theme='dark'] .seab-theme { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); color: #ffd79a; }
 [data-theme='dark'] .seab-theme:hover { background: rgba(255, 255, 255, 0.13); }
 .seab-topbar-tools { display: flex; align-items: center; gap: 8px; }
+
+/* ---------- Brands ---------- */
+.seab-brands {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+}
+.seab-brandcard {
+    display: grid;
+    place-items: center;
+    min-height: 74px;
+    padding: 12px 10px;
+    border-radius: 16px;
+    border: 1px solid #e4ddcf;
+    background: #ffffff;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.18s ease;
+}
+.seab-brandcard:hover { transform: translateY(-2px); border-color: #0e8388; }
+.seab-brandcard.is-active { border-color: #0e8388; box-shadow: 0 0 0 2px rgba(14, 131, 136, 0.18); }
+.seab-brandcard img { max-height: 30px; max-width: 100%; object-fit: contain; }
+.seab-brandmark {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    color: #10383a;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.2;
+}
+[data-theme='dark'] .seab-brandcard { background: #142024; border-color: rgba(255, 255, 255, 0.09); }
+[data-theme='dark'] .seab-brandcard.is-active { border-color: #17a7ab; box-shadow: 0 0 0 2px rgba(23, 167, 171, 0.22); }
+[data-theme='dark'] .seab-brandmark { color: #eaf2ef; }
+.seab-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #0e8388;
+    background: #e3f4f3;
+    color: #0e5f63;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+[data-theme='dark'] .seab-chip { background: #103037; border-color: #17a7ab; color: #8fe3e0; }
+.seab-card-brand {
+    display: inline-block;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #0e8388;
+    margin-bottom: 4px;
+}
+[data-theme='dark'] .seab-card-brand { color: #7fe0dd; }
+
+/* Brand wordmark styles — each card keeps the brand's own look. */
+.seab-brandmark { font-size: 16px; }
+.seab-brandcard.is-serif .seab-brandmark { font-family: Georgia, 'Times New Roman', serif; letter-spacing: 0.04em; font-weight: 400; }
+.seab-brandcard.is-sans .seab-brandmark { font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.18em; font-weight: 300; font-size: 13.5px; }
+.seab-brandcard.is-wide .seab-brandmark { font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.24em; font-weight: 600; font-size: 13px; }
+.seab-brandcard.is-bold .seab-brandmark { font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.06em; font-weight: 800; font-size: 16px; }
+.seab-brandcard { border-color: rgba(0, 0, 0, 0.12); }
+[data-theme='dark'] .seab-brandcard { border-color: rgba(255, 255, 255, 0.16); }
+.seab-brandcard.is-active { outline: 2px solid #ff6b4a; outline-offset: 2px; }

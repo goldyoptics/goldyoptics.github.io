@@ -39,6 +39,7 @@ function persistLang(l: Lang) {
 export function App() {
     const [lang, setLangState] = useState<Lang>(initialLang);
     const [openId, setOpenId] = useState<string | null>(null);
+    const [brandId, setBrandId] = useState<string | null>(null);
     const [tryOn, setTryOn] = useState(false);
     const [svcId, setSvcId] = useState<string | null>(null);
 
@@ -48,7 +49,9 @@ export function App() {
     const t = (key: string) => STRINGS[key][lang];
 
     const site = getSite();
-    const products = getProducts();
+    const allProducts = getProducts();
+    const products = brandId ? allProducts.filter((p) => p.brand === brandId) : allProducts;
+    const shown = products;
     const open = products.find((p) => p.id === openId) ?? null;
     const service = site.services.find((s) => s.id === svcId) ?? null;
 
@@ -176,13 +179,44 @@ export function App() {
 
                     <p className="seab-demo" role="note">{t('demoBanner')}</p>
 
+                    <section className="seab-section" id="seab-brands">
+                        <div className="seab-section-head">
+                            <h2 className="seab-h2">{t('brandsTitle')}</h2>
+                            <span className="seab-hint">{t('brandsHint')}</span>
+                        </div>
+                        <div className="seab-brands">
+                            {(site.brands ?? []).slice().sort((a, b) => a.order - b.order).map((b) => (
+                                <button
+                                    type="button"
+                                    key={b.id}
+                                    className={`seab-brandcard is-${b.style || 'serif'}${b.id === brandId ? ' is-active' : ''}`}
+                                    style={{ background: b.bg || undefined, color: b.fg || undefined }}
+                                    aria-pressed={b.id === brandId}
+                                    onClick={() => {
+                                        setBrandId(b.id === brandId ? null : b.id);
+                                        document.getElementById('seab-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                    }}
+                                >
+                                    {b.logo ? <img src={b.logo} alt={b.name} loading="lazy" /> : <span className="seab-brandmark" style={{ color: b.fg || undefined }}>{b.name}</span>}
+                                </button>
+                            ))}
+                        </div>
+                    </section>
+
                     <section className="seab-section" id="seab-catalog">
                         <div className="seab-section-head">
                             <h2 className="seab-h2">{t('catalogTitle')}</h2>
-                            <span className="seab-hint">{t('swipeHint')}</span>
+                            {brandId ? (
+                                <button type="button" className="seab-chip" onClick={() => setBrandId(null)}>
+                                    {(site.brands ?? []).find((b) => b.id === brandId)?.name} <span aria-hidden>×</span>
+                                </button>
+                            ) : (
+                                <span className="seab-hint">{t('swipeHint')}</span>
+                            )}
                         </div>
+                        {shown.length === 0 && <p className="seab-desc">{t('brandEmpty')}</p>}
                         <div className="seab-track">
-                            {products.map((p) => (
+                            {shown.map((p) => (
                                 <article
                                     className="seab-card"
                                     key={p.id}
@@ -194,6 +228,11 @@ export function App() {
                                 >
                                     <img src={photoUrl(p.img)} alt={p.name[lang]} loading="lazy" />
                                     <div className="seab-card-body">
+                                        {p.brand && (
+                                            <span className="seab-card-brand">
+                                                {(site.brands ?? []).find((b) => b.id === p.brand)?.name}
+                                            </span>
+                                        )}
                                         <h3 className="seab-h3">{p.name[lang]}</h3>
                                         <p className="seab-desc">{p.desc[lang]}</p>
                                         <div className="seab-card-foot">

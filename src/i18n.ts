@@ -77,6 +77,29 @@ export const STRINGS: Record<string, L> = {
         ar: 'التشكيلة', en: 'The collection', ru: 'Коллекция',
         de: 'Die Kollektion', cs: 'Kolekce', pl: 'Kolekcja',
     },
+    brandsTitle: {
+        ar: 'الماركات', en: 'Brands', ru: 'Бренды',
+        de: 'Marken', cs: 'Značky', pl: 'Marki',
+    },
+    brandsHint: {
+        ar: 'اختار ماركة تشوف تشكيلتها', en: 'Pick a brand to see its collection',
+        ru: 'Выберите бренд, чтобы увидеть коллекцию',
+        de: 'Marke wählen und die Kollektion sehen',
+        cs: 'Vyberte značku a prohlédněte kolekci',
+        pl: 'Wybierz markę i zobacz kolekcję',
+    },
+    brandAll: {
+        ar: 'كل الماركات', en: 'All brands', ru: 'Все бренды',
+        de: 'Alle Marken', cs: 'Všechny značky', pl: 'Wszystkie marki',
+    },
+    brandEmpty: {
+        ar: 'مفيش موديلات لهذه الماركة معروضة حاليًا. اسألنا على واتساب.',
+        en: 'No models from this brand are shown yet. Ask us on WhatsApp.',
+        ru: 'Моделей этого бренда пока нет. Спросите нас в WhatsApp.',
+        de: 'Von dieser Marke sind noch keine Modelle gezeigt. Fragen Sie uns per WhatsApp.',
+        cs: 'Modely této značky zatím nejsou. Zeptejte se na WhatsAppu.',
+        pl: 'Modeli tej marki jeszcze nie ma. Zapytaj nas na WhatsAppie.',
+    },
     servicesTitle: {
         ar: 'خدماتنا', en: 'What we do', ru: 'Наши услуги',
         de: 'Unsere Leistungen', cs: 'Naše služby', pl: 'Nasze usługi',
