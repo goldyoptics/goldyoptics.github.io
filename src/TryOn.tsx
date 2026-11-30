@@ -219,9 +219,9 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                             const px = dx + (vw - f.cx) * cover;
                             const s2pre = (f.w * cover) / FRONT_WIDTH || 1;
                             // Rest on the nose bridge, but never above the eye line.
-                            const eyeY = dy + f.cy * cover;
-                            const bridgeY = dy + f.bridgeY * cover + 0.56 * s2pre;
-                            const py = Math.max(eyeY + 0.02 * s2pre, bridgeY);
+                            // Lens centres just below the pupils: the brow line of the
+                            // frame lands on the eyebrows, the bridge on the nose.
+                            const py = dy + f.cy * cover + 0.12 * s2pre;
                             const faceW = f.w * cover;
                             const s2 = faceW / FRONT_WIDTH || 1;
                             model.visible = true;

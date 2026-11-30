@@ -310,12 +310,12 @@
         "pl": "Okulary przeciwsłoneczne"
       },
       "desc": {
-        "ar": "تشكيلة نظارات شمس بحماية UV كاملة، مناسبة لشمس الغردقة.",
-        "en": "Full UV-protection sunglasses, made for Hurghada sun.",
-        "ru": "Очки с полной UV-защитой, идеальные для солнца Хургады.",
-        "de": "Sonnenbrillen mit vollem UV-Schutz für die Sonne Hurghadas.",
-        "cs": "Brýle s plnou UV ochranou, stvořené pro hurghadské slunce.",
-        "pl": "Okulary z pełną ochroną UV, stworzone na słońce Hurghady."
+        "ar": "تشكيلة نظارات شمس بحماية UV كاملة، خفيفة ومريحة طول اليوم.",
+        "en": "Full UV-protection sunglasses, light and comfortable all day.",
+        "ru": "Солнцезащитные очки с полной UV-защитой, лёгкие и удобные на весь день.",
+        "de": "Sonnenbrillen mit vollem UV-Schutz, leicht und bequem den ganzen Tag.",
+        "cs": "Sluneční brýle s plnou UV ochranou, lehké a pohodlné celý den.",
+        "pl": "Okulary przeciwsłoneczne z pełną ochroną UV, lekkie i wygodne na cały dzień."
       },
       "id": "sunglasses",
       "items": [

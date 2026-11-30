@@ -144,7 +144,7 @@ function lensMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
         metalness: look.mirror ? 0.92 : 0.0,
         roughness: look.mirror ? 0.06 : 0.03,
         transparent: true,
-        opacity: look.mirror ? 0.66 : 0.5,
+        opacity: look.mirror ? 0.78 : 0.62,
         envMapIntensity: 2.4,
         clearcoat: 1,
         clearcoatRoughness: 0.03,
