@@ -46,6 +46,11 @@ function load(): Persisted {
         if (raw) {
             const parsed = JSON.parse(raw) as Persisted;
             if (!parsed.services) parsed.services = DEFAULT_SERVICES;
+            // Backfill specs/angle slots for products saved before those fields existed.
+            parsed.products = (parsed.products ?? DEFAULT_PRODUCTS).map((p) => {
+                const seed = DEFAULT_PRODUCTS.find((x) => x.id === p.id);
+                return { ...p, specs: p.specs ?? seed?.specs, views: p.views ?? seed?.views };
+            });
             return parsed;
         }
     } catch { /* fall through to defaults */ }
