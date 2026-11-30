@@ -249,6 +249,14 @@ export const STRINGS: Record<string, L> = {
         ar: 'جربها بالكاميرا', en: 'Try on', ru: 'Примерить',
         de: 'Anprobieren', cs: 'Vyzkoušet', pl: 'Przymierz',
     },
+    rxTitle: {
+        ar: 'نظارات طبية', en: 'Prescription glasses', ru: 'Очки по рецепту',
+        de: 'Brillen nach Rezept', cs: 'Brýle na předpis', pl: 'Okulary na recept',
+    },
+    rxHint: {
+        ar: 'بنعملها على مقاس نظرك', en: 'Made to your prescription', ru: 'Сделаем по вашему рецепту',
+        de: 'Nach Ihrem Rezept gefertigt', cs: 'Vyrobíme na váš předpis', pl: 'Robimy na Twoją receptę',
+    },
     installApp: {
         ar: 'ثبّت التطبيق', en: 'Install app', ru: 'Установить', de: 'App installieren', cs: 'Nainstalovat', pl: 'Zainstaluj',
     },

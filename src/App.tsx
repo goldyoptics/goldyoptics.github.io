@@ -78,6 +78,9 @@ export function App() {
     const allProducts = getProducts();
     const products = allProducts;
     const shown = products;
+    // Prescription frames first, sunglasses after: the shop's specialty leads.
+    const rxShown = shown.filter((p) => p.kind === 'rx');
+    const sunShown = shown.filter((p) => p.kind !== 'rx');
     const open = products.find((p) => p.id === openId) ?? null;
     const brandSheet = brandSheetId ? (site.brands ?? []).find((b) => b.id === brandSheetId) ?? null : null;
     const brandList = brandSheetId ? products.filter((p) => p.brand === brandSheetId) : [];
@@ -164,6 +167,33 @@ export function App() {
         return () => window.removeEventListener('keydown', onKey);
     }, []);
 
+    const renderCard = (p: (typeof products)[number]) => (
+        <article
+            className="seab-card"
+            key={p.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`${p.name[lang]} — ${t('detailsLabel')}`}
+            onClick={() => setOpenId(p.id)}
+            onKeyDown={(e) => { if (e.key === 'Enter') setOpenId(p.id); }}
+        >
+            <img src={photoUrl(p.img)} alt={p.name[lang]} loading="lazy" />
+            <div className="seab-card-body">
+                {p.brand && (
+                    <span className="seab-card-brand">
+                        {(site.brands ?? []).find((b) => b.id === p.brand)?.name}
+                    </span>
+                )}
+                <h3 className="seab-h3">{p.name[lang]}</h3>
+                <p className="seab-desc">{p.desc[lang]}</p>
+                <div className="seab-card-foot">
+                    <span className="seab-price">{priceLabel(p.prices, lang)}</span>
+                    <span className="seab-more">{t('detailsLabel')}</span>
+                </div>
+            </div>
+        </article>
+    );
+
     return (
         <div className="seab-app" lang={lang} dir={dir}>
             <div className="seab-root">
@@ -228,39 +258,25 @@ export function App() {
                         </div>
                     </section>
 
+                    <section className="seab-section" id="seab-rx">
+                        <div className="seab-section-head">
+                            <h2 className="seab-h2">{t('rxTitle')}</h2>
+                            <span className="seab-hint">{t('rxHint')}</span>
+                        </div>
+                        {rxShown.length === 0 && <p className="seab-desc">{t('brandEmpty')}</p>}
+                        <div className="seab-track">
+                            {rxShown.map(renderCard)}
+                        </div>
+                    </section>
+
                     <section className="seab-section" id="seab-catalog">
                         <div className="seab-section-head">
                             <h2 className="seab-h2">{t('catalogTitle')}</h2>
                             <span className="seab-hint">{t('swipeHint')}</span>
                         </div>
-                        {shown.length === 0 && <p className="seab-desc">{t('brandEmpty')}</p>}
+                        {sunShown.length === 0 && <p className="seab-desc">{t('brandEmpty')}</p>}
                         <div className="seab-track">
-                            {shown.map((p) => (
-                                <article
-                                    className="seab-card"
-                                    key={p.id}
-                                    role="button"
-                                    tabIndex={0}
-                                    aria-label={`${p.name[lang]} — ${t('detailsLabel')}`}
-                                    onClick={() => setOpenId(p.id)}
-                                    onKeyDown={(e) => { if (e.key === 'Enter') setOpenId(p.id); }}
-                                >
-                                    <img src={photoUrl(p.img)} alt={p.name[lang]} loading="lazy" />
-                                    <div className="seab-card-body">
-                                        {p.brand && (
-                                            <span className="seab-card-brand">
-                                                {(site.brands ?? []).find((b) => b.id === p.brand)?.name}
-                                            </span>
-                                        )}
-                                        <h3 className="seab-h3">{p.name[lang]}</h3>
-                                        <p className="seab-desc">{p.desc[lang]}</p>
-                                        <div className="seab-card-foot">
-                                            <span className="seab-price">{priceLabel(p.prices, lang)}</span>
-                                            <span className="seab-more">{t('detailsLabel')}</span>
-                                        </div>
-                                    </div>
-                                </article>
-                            ))}
+                            {sunShown.map(renderCard)}
                         </div>
                     </section>
 

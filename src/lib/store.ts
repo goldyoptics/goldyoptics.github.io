@@ -21,6 +21,8 @@ export type SpecKey = 'frame' | 'lens' | 'tint' | 'uv' | 'size';
 
 export interface Product {
     id: string;
+    /** 'rx' for prescription frames, absent or 'sun' for sunglasses. */
+    kind?: 'rx' | 'sun';
     /** Brand id from site.brands (wordmark shown on the card). */
     brand?: string;
     /** Tourist pricing: US dollars and euros, entered by hand in the admin. */

@@ -2399,6 +2399,2436 @@
       "model": {
         "kind": "procedural"
       }
+    },
+    {
+      "id": "rx-ray-ban-round",
+      "brand": "ray-ban",
+      "kind": "rx",
+      "img": "/products/rx/rx-ray-ban-round.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Round Optical",
+        "en": "Round Optical",
+        "ru": "Round Optical",
+        "de": "Round Optical",
+        "cs": "Round Optical",
+        "pl": "Round Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مدور بإطار معدن دهبي وعدسات شفاف على مقاس النظر.",
+        "en": "Round optical frame in gold metal with clear prescription lenses.",
+        "ru": "Оправа Круглые из золотой металл с прозрачные линзами по рецепту.",
+        "de": "Runde Fassung aus Goldmetall mit klar Gläsern nach Rezept.",
+        "cs": "Kulaté obroučka z zlatý kov s čiré čočkami na předpis.",
+        "pl": "Okrągłe oprawa z złoty metal z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 89,
+        "eur": 82
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-ray-ban-square",
+      "brand": "ray-ban",
+      "kind": "rx",
+      "img": "/products/rx/rx-ray-ban-square.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Optical",
+        "en": "Square Optical",
+        "ru": "Square Optical",
+        "de": "Square Optical",
+        "cs": "Square Optical",
+        "pl": "Square Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مربع بإطار معدن فضي وعدسات شفاف على مقاس النظر.",
+        "en": "Square optical frame in silver metal with clear prescription lenses.",
+        "ru": "Оправа Квадратные из серебряный металл с прозрачные линзами по рецепту.",
+        "de": "Eckige Fassung aus Silbermetall mit klar Gläsern nach Rezept.",
+        "cs": "Hranaté obroučka z stříbrný kov s čiré čočkami na předpis.",
+        "pl": "Kwadratowe oprawa z srebrny metal z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن فضي",
+          "en": "silver metal",
+          "ru": "серебряный металл",
+          "de": "Silbermetall",
+          "cs": "stříbrný kov",
+          "pl": "srebrny metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "square",
+        "finish": "metal",
+        "frameColor": "#c6c9cc",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 99,
+        "eur": 91
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-ray-ban-cat-eye",
+      "brand": "ray-ban",
+      "kind": "rx",
+      "img": "/products/rx/rx-ray-ban-cat-eye.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-eye Optical",
+        "en": "Cat-eye Optical",
+        "ru": "Cat-eye Optical",
+        "de": "Cat-eye Optical",
+        "cs": "Cat-eye Optical",
+        "pl": "Cat-eye Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية عين القطة بإطار أسيتات أسود وعدسات شفاف على مقاس النظر.",
+        "en": "Cat-eye optical frame in black acetate with clear prescription lenses.",
+        "ru": "Оправа «Кошачий глаз» из чёрный ацетат с прозрачные линзами по рецепту.",
+        "de": "Cat-Eye Fassung aus schwarzes Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kočičí obroučka z černý acetát s čiré čočkami na předpis.",
+        "pl": "Kocie oprawa z czarny acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات أسود",
+          "en": "black acetate",
+          "ru": "чёрный ацетат",
+          "de": "schwarzes Acetat",
+          "cs": "černý acetát",
+          "pl": "czarny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#1b1b1d",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 109,
+        "eur": 100
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-oakley-round",
+      "brand": "oakley",
+      "kind": "rx",
+      "img": "/products/rx/rx-oakley-round.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Round Optical",
+        "en": "Round Optical",
+        "ru": "Round Optical",
+        "de": "Round Optical",
+        "cs": "Round Optical",
+        "pl": "Round Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مدور بإطار أسيتات سلحفاتي وعدسات شفاف على مقاس النظر.",
+        "en": "Round optical frame in tortoiseshell acetate with clear prescription lenses.",
+        "ru": "Оправа Круглые из черепаховый ацетат с прозрачные линзами по рецепту.",
+        "de": "Runde Fassung aus Havanna-Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kulaté obroučka z želvovinový acetát s čiré čočkami na předpis.",
+        "pl": "Okrągłe oprawa z acetat szylkretowy z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات سلحفاتي",
+          "en": "tortoiseshell acetate",
+          "ru": "черепаховый ацетат",
+          "de": "Havanna-Acetat",
+          "cs": "želvovinový acetát",
+          "pl": "acetat szylkretowy"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "round",
+        "finish": "acetate",
+        "frameColor": "#5a2a1f",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 89,
+        "eur": 82
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-oakley-square",
+      "brand": "oakley",
+      "kind": "rx",
+      "img": "/products/rx/rx-oakley-square.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Optical",
+        "en": "Square Optical",
+        "ru": "Square Optical",
+        "de": "Square Optical",
+        "cs": "Square Optical",
+        "pl": "Square Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مربع بإطار أسيتات كحلي وعدسات شفاف على مقاس النظر.",
+        "en": "Square optical frame in navy acetate with clear prescription lenses.",
+        "ru": "Оправа Квадратные из тёмно-синий ацетат с прозрачные линзами по рецепту.",
+        "de": "Eckige Fassung aus marineblaues Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Hranaté obroučka z námořnický acetát s čiré čočkami na předpis.",
+        "pl": "Kwadratowe oprawa z granatowy acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات كحلي",
+          "en": "navy acetate",
+          "ru": "тёмно-синий ацетат",
+          "de": "marineblaues Acetat",
+          "cs": "námořnický acetát",
+          "pl": "granatowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 99,
+        "eur": 91
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-oakley-cat-eye",
+      "brand": "oakley",
+      "kind": "rx",
+      "img": "/products/rx/rx-oakley-cat-eye.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-eye Optical",
+        "en": "Cat-eye Optical",
+        "ru": "Cat-eye Optical",
+        "de": "Cat-eye Optical",
+        "cs": "Cat-eye Optical",
+        "pl": "Cat-eye Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية عين القطة بإطار معدن رمادي داكن وعدسات شفاف على مقاس النظر.",
+        "en": "Cat-eye optical frame in gunmetal with clear prescription lenses.",
+        "ru": "Оправа «Кошачий глаз» из тёмный металл с прозрачные линзами по рецепту.",
+        "de": "Cat-Eye Fassung aus Gunmetal mit klar Gläsern nach Rezept.",
+        "cs": "Kočičí obroučka z tmavý kov s čiré čočkami na předpis.",
+        "pl": "Kocie oprawa z ciemny metal z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن رمادي داكن",
+          "en": "gunmetal",
+          "ru": "тёмный металл",
+          "de": "Gunmetal",
+          "cs": "tmavý kov",
+          "pl": "ciemny metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "metal",
+        "frameColor": "#4a4f55",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 109,
+        "eur": 100
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-persol-round",
+      "brand": "persol",
+      "kind": "rx",
+      "img": "/products/rx/rx-persol-round.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Round Optical",
+        "en": "Round Optical",
+        "ru": "Round Optical",
+        "de": "Round Optical",
+        "cs": "Round Optical",
+        "pl": "Round Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مدور بإطار معدن ذهبي وردي وعدسات شفاف على مقاس النظر.",
+        "en": "Round optical frame in rose-gold metal with clear prescription lenses.",
+        "ru": "Оправа Круглые из металл розового золота с прозрачные линзами по рецепту.",
+        "de": "Runde Fassung aus Roségold mit klar Gläsern nach Rezept.",
+        "cs": "Kulaté obroučka z růžový kov s čiré čočkami na předpis.",
+        "pl": "Okrągłe oprawa z metal różowego złota z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن ذهبي وردي",
+          "en": "rose-gold metal",
+          "ru": "металл розового золота",
+          "de": "Roségold",
+          "cs": "růžový kov",
+          "pl": "metal różowego złota"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c98a72",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 89,
+        "eur": 82
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-persol-square",
+      "brand": "persol",
+      "kind": "rx",
+      "img": "/products/rx/rx-persol-square.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Optical",
+        "en": "Square Optical",
+        "ru": "Square Optical",
+        "de": "Square Optical",
+        "cs": "Square Optical",
+        "pl": "Square Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مربع بإطار أسيتات شفاف وعدسات شفاف على مقاس النظر.",
+        "en": "Square optical frame in clear acetate with clear prescription lenses.",
+        "ru": "Оправа Квадратные из прозрачный ацетат с прозрачные линзами по рецепту.",
+        "de": "Eckige Fassung aus klares Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Hranaté obroučka z průhledný acetát s čiré čočkami na předpis.",
+        "pl": "Kwadratowe oprawa z przezroczysty acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات شفاف",
+          "en": "clear acetate",
+          "ru": "прозрачный ацетат",
+          "de": "klares Acetat",
+          "cs": "průhledný acetát",
+          "pl": "przezroczysty acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#cfd3d0",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 99,
+        "eur": 91
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-persol-cat-eye",
+      "brand": "persol",
+      "kind": "rx",
+      "img": "/products/rx/rx-persol-cat-eye.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-eye Optical",
+        "en": "Cat-eye Optical",
+        "ru": "Cat-eye Optical",
+        "de": "Cat-eye Optical",
+        "cs": "Cat-eye Optical",
+        "pl": "Cat-eye Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية عين القطة بإطار أسيتات نبيتي وعدسات شفاف على مقاس النظر.",
+        "en": "Cat-eye optical frame in burgundy acetate with clear prescription lenses.",
+        "ru": "Оправа «Кошачий глаз» из бордовый ацетат с прозрачные линзами по рецепту.",
+        "de": "Cat-Eye Fassung aus burgunderrotes Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kočičí obroučka z bordóový acetát s čiré čočkami na předpis.",
+        "pl": "Kocie oprawa z bordowy acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات نبيتي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunderrotes Acetat",
+          "cs": "bordóový acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#6b2c2c",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 109,
+        "eur": 100
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-prada-round",
+      "brand": "prada",
+      "kind": "rx",
+      "img": "/products/rx/rx-prada-round.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Round Optical",
+        "en": "Round Optical",
+        "ru": "Round Optical",
+        "de": "Round Optical",
+        "cs": "Round Optical",
+        "pl": "Round Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مدور بإطار أسيتات فحمي وعدسات شفاف على مقاس النظر.",
+        "en": "Round optical frame in charcoal acetate with clear prescription lenses.",
+        "ru": "Оправа Круглые из графитовый ацетат с прозрачные линзами по рецепту.",
+        "de": "Runde Fassung aus anthrazit Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kulaté obroučka z antracitový acetát s čiré čočkami na předpis.",
+        "pl": "Okrągłe oprawa z antracytowy acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات فحمي",
+          "en": "charcoal acetate",
+          "ru": "графитовый ацетат",
+          "de": "anthrazit Acetat",
+          "cs": "antracitový acetát",
+          "pl": "antracytowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "round",
+        "finish": "acetate",
+        "frameColor": "#33363a",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 89,
+        "eur": 82
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-prada-square",
+      "brand": "prada",
+      "kind": "rx",
+      "img": "/products/rx/rx-prada-square.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Optical",
+        "en": "Square Optical",
+        "ru": "Square Optical",
+        "de": "Square Optical",
+        "cs": "Square Optical",
+        "pl": "Square Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مربع بإطار معدن دهبي وعدسات شفاف على مقاس النظر.",
+        "en": "Square optical frame in gold metal with clear prescription lenses.",
+        "ru": "Оправа Квадратные из золотой металл с прозрачные линзами по рецепту.",
+        "de": "Eckige Fassung aus Goldmetall mit klar Gläsern nach Rezept.",
+        "cs": "Hranaté obroučka z zlatý kov s čiré čočkami na předpis.",
+        "pl": "Kwadratowe oprawa z złoty metal z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "square",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 99,
+        "eur": 91
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-prada-cat-eye",
+      "brand": "prada",
+      "kind": "rx",
+      "img": "/products/rx/rx-prada-cat-eye.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-eye Optical",
+        "en": "Cat-eye Optical",
+        "ru": "Cat-eye Optical",
+        "de": "Cat-eye Optical",
+        "cs": "Cat-eye Optical",
+        "pl": "Cat-eye Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية عين القطة بإطار معدن فضي وعدسات شفاف على مقاس النظر.",
+        "en": "Cat-eye optical frame in silver metal with clear prescription lenses.",
+        "ru": "Оправа «Кошачий глаз» из серебряный металл с прозрачные линзами по рецепту.",
+        "de": "Cat-Eye Fassung aus Silbermetall mit klar Gläsern nach Rezept.",
+        "cs": "Kočičí obroučka z stříbrný kov s čiré čočkami na předpis.",
+        "pl": "Kocie oprawa z srebrny metal z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن فضي",
+          "en": "silver metal",
+          "ru": "серебряный металл",
+          "de": "Silbermetall",
+          "cs": "stříbrný kov",
+          "pl": "srebrny metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "metal",
+        "frameColor": "#c6c9cc",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 109,
+        "eur": 100
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-gucci-round",
+      "brand": "gucci",
+      "kind": "rx",
+      "img": "/products/rx/rx-gucci-round.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Round Optical",
+        "en": "Round Optical",
+        "ru": "Round Optical",
+        "de": "Round Optical",
+        "cs": "Round Optical",
+        "pl": "Round Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مدور بإطار أسيتات أسود وعدسات شفاف على مقاس النظر.",
+        "en": "Round optical frame in black acetate with clear prescription lenses.",
+        "ru": "Оправа Круглые из чёрный ацетат с прозрачные линзами по рецепту.",
+        "de": "Runde Fassung aus schwarzes Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kulaté obroučka z černý acetát s čiré čočkami na předpis.",
+        "pl": "Okrągłe oprawa z czarny acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات أسود",
+          "en": "black acetate",
+          "ru": "чёрный ацетат",
+          "de": "schwarzes Acetat",
+          "cs": "černý acetát",
+          "pl": "czarny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "round",
+        "finish": "acetate",
+        "frameColor": "#1b1b1d",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 89,
+        "eur": 82
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-gucci-square",
+      "brand": "gucci",
+      "kind": "rx",
+      "img": "/products/rx/rx-gucci-square.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Optical",
+        "en": "Square Optical",
+        "ru": "Square Optical",
+        "de": "Square Optical",
+        "cs": "Square Optical",
+        "pl": "Square Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مربع بإطار أسيتات سلحفاتي وعدسات شفاف على مقاس النظر.",
+        "en": "Square optical frame in tortoiseshell acetate with clear prescription lenses.",
+        "ru": "Оправа Квадратные из черепаховый ацетат с прозрачные линзами по рецепту.",
+        "de": "Eckige Fassung aus Havanna-Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Hranaté obroučka z želvovinový acetát s čiré čočkami na předpis.",
+        "pl": "Kwadratowe oprawa z acetat szylkretowy z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات سلحفاتي",
+          "en": "tortoiseshell acetate",
+          "ru": "черепаховый ацетат",
+          "de": "Havanna-Acetat",
+          "cs": "želvovinový acetát",
+          "pl": "acetat szylkretowy"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#5a2a1f",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 99,
+        "eur": 91
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-gucci-cat-eye",
+      "brand": "gucci",
+      "kind": "rx",
+      "img": "/products/rx/rx-gucci-cat-eye.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-eye Optical",
+        "en": "Cat-eye Optical",
+        "ru": "Cat-eye Optical",
+        "de": "Cat-eye Optical",
+        "cs": "Cat-eye Optical",
+        "pl": "Cat-eye Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية عين القطة بإطار أسيتات كحلي وعدسات شفاف على مقاس النظر.",
+        "en": "Cat-eye optical frame in navy acetate with clear prescription lenses.",
+        "ru": "Оправа «Кошачий глаз» из тёмно-синий ацетат с прозрачные линзами по рецепту.",
+        "de": "Cat-Eye Fassung aus marineblaues Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kočičí obroučka z námořnický acetát s čiré čočkami na předpis.",
+        "pl": "Kocie oprawa z granatowy acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات كحلي",
+          "en": "navy acetate",
+          "ru": "тёмно-синий ацетат",
+          "de": "marineblaues Acetat",
+          "cs": "námořnický acetát",
+          "pl": "granatowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 109,
+        "eur": 100
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-versace-round",
+      "brand": "versace",
+      "kind": "rx",
+      "img": "/products/rx/rx-versace-round.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Round Optical",
+        "en": "Round Optical",
+        "ru": "Round Optical",
+        "de": "Round Optical",
+        "cs": "Round Optical",
+        "pl": "Round Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مدور بإطار معدن رمادي داكن وعدسات شفاف على مقاس النظر.",
+        "en": "Round optical frame in gunmetal with clear prescription lenses.",
+        "ru": "Оправа Круглые из тёмный металл с прозрачные линзами по рецепту.",
+        "de": "Runde Fassung aus Gunmetal mit klar Gläsern nach Rezept.",
+        "cs": "Kulaté obroučka z tmavý kov s čiré čočkami na předpis.",
+        "pl": "Okrągłe oprawa z ciemny metal z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن رمادي داكن",
+          "en": "gunmetal",
+          "ru": "тёмный металл",
+          "de": "Gunmetal",
+          "cs": "tmavý kov",
+          "pl": "ciemny metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#4a4f55",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 89,
+        "eur": 82
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-versace-square",
+      "brand": "versace",
+      "kind": "rx",
+      "img": "/products/rx/rx-versace-square.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Optical",
+        "en": "Square Optical",
+        "ru": "Square Optical",
+        "de": "Square Optical",
+        "cs": "Square Optical",
+        "pl": "Square Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مربع بإطار معدن ذهبي وردي وعدسات شفاف على مقاس النظر.",
+        "en": "Square optical frame in rose-gold metal with clear prescription lenses.",
+        "ru": "Оправа Квадратные из металл розового золота с прозрачные линзами по рецепту.",
+        "de": "Eckige Fassung aus Roségold mit klar Gläsern nach Rezept.",
+        "cs": "Hranaté obroučka z růžový kov s čiré čočkami na předpis.",
+        "pl": "Kwadratowe oprawa z metal różowego złota z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن ذهبي وردي",
+          "en": "rose-gold metal",
+          "ru": "металл розового золота",
+          "de": "Roségold",
+          "cs": "růžový kov",
+          "pl": "metal różowego złota"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "square",
+        "finish": "metal",
+        "frameColor": "#c98a72",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 99,
+        "eur": 91
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-versace-cat-eye",
+      "brand": "versace",
+      "kind": "rx",
+      "img": "/products/rx/rx-versace-cat-eye.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-eye Optical",
+        "en": "Cat-eye Optical",
+        "ru": "Cat-eye Optical",
+        "de": "Cat-eye Optical",
+        "cs": "Cat-eye Optical",
+        "pl": "Cat-eye Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية عين القطة بإطار أسيتات شفاف وعدسات شفاف على مقاس النظر.",
+        "en": "Cat-eye optical frame in clear acetate with clear prescription lenses.",
+        "ru": "Оправа «Кошачий глаз» из прозрачный ацетат с прозрачные линзами по рецепту.",
+        "de": "Cat-Eye Fassung aus klares Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kočičí obroučka z průhledný acetát s čiré čočkami na předpis.",
+        "pl": "Kocie oprawa z przezroczysty acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات شفاف",
+          "en": "clear acetate",
+          "ru": "прозрачный ацетат",
+          "de": "klares Acetat",
+          "cs": "průhledný acetát",
+          "pl": "przezroczysty acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#cfd3d0",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 109,
+        "eur": 100
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-carrera-round",
+      "brand": "carrera",
+      "kind": "rx",
+      "img": "/products/rx/rx-carrera-round.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Round Optical",
+        "en": "Round Optical",
+        "ru": "Round Optical",
+        "de": "Round Optical",
+        "cs": "Round Optical",
+        "pl": "Round Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مدور بإطار أسيتات نبيتي وعدسات شفاف على مقاس النظر.",
+        "en": "Round optical frame in burgundy acetate with clear prescription lenses.",
+        "ru": "Оправа Круглые из бордовый ацетат с прозрачные линзами по рецепту.",
+        "de": "Runde Fassung aus burgunderrotes Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kulaté obroučka z bordóový acetát s čiré čočkami na předpis.",
+        "pl": "Okrągłe oprawa z bordowy acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات نبيتي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunderrotes Acetat",
+          "cs": "bordóový acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "round",
+        "finish": "acetate",
+        "frameColor": "#6b2c2c",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 89,
+        "eur": 82
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-carrera-square",
+      "brand": "carrera",
+      "kind": "rx",
+      "img": "/products/rx/rx-carrera-square.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Optical",
+        "en": "Square Optical",
+        "ru": "Square Optical",
+        "de": "Square Optical",
+        "cs": "Square Optical",
+        "pl": "Square Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مربع بإطار أسيتات فحمي وعدسات شفاف على مقاس النظر.",
+        "en": "Square optical frame in charcoal acetate with clear prescription lenses.",
+        "ru": "Оправа Квадратные из графитовый ацетат с прозрачные линзами по рецепту.",
+        "de": "Eckige Fassung aus anthrazit Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Hranaté obroučka z antracitový acetát s čiré čočkami na předpis.",
+        "pl": "Kwadratowe oprawa z antracytowy acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات فحمي",
+          "en": "charcoal acetate",
+          "ru": "графитовый ацетат",
+          "de": "anthrazit Acetat",
+          "cs": "antracitový acetát",
+          "pl": "antracytowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#33363a",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 99,
+        "eur": 91
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-carrera-cat-eye",
+      "brand": "carrera",
+      "kind": "rx",
+      "img": "/products/rx/rx-carrera-cat-eye.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-eye Optical",
+        "en": "Cat-eye Optical",
+        "ru": "Cat-eye Optical",
+        "de": "Cat-eye Optical",
+        "cs": "Cat-eye Optical",
+        "pl": "Cat-eye Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية عين القطة بإطار معدن دهبي وعدسات شفاف على مقاس النظر.",
+        "en": "Cat-eye optical frame in gold metal with clear prescription lenses.",
+        "ru": "Оправа «Кошачий глаз» из золотой металл с прозрачные линзами по рецепту.",
+        "de": "Cat-Eye Fassung aus Goldmetall mit klar Gläsern nach Rezept.",
+        "cs": "Kočičí obroučka z zlatý kov s čiré čočkami na předpis.",
+        "pl": "Kocie oprawa z złoty metal z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن دهبي",
+          "en": "gold metal",
+          "ru": "золотой металл",
+          "de": "Goldmetall",
+          "cs": "zlatý kov",
+          "pl": "złoty metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "metal",
+        "frameColor": "#c9a227",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 109,
+        "eur": 100
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-police-round",
+      "brand": "police",
+      "kind": "rx",
+      "img": "/products/rx/rx-police-round.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Round Optical",
+        "en": "Round Optical",
+        "ru": "Round Optical",
+        "de": "Round Optical",
+        "cs": "Round Optical",
+        "pl": "Round Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مدور بإطار معدن فضي وعدسات شفاف على مقاس النظر.",
+        "en": "Round optical frame in silver metal with clear prescription lenses.",
+        "ru": "Оправа Круглые из серебряный металл с прозрачные линзами по рецепту.",
+        "de": "Runde Fassung aus Silbermetall mit klar Gläsern nach Rezept.",
+        "cs": "Kulaté obroučka z stříbrný kov s čiré čočkami na předpis.",
+        "pl": "Okrągłe oprawa z srebrny metal z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن فضي",
+          "en": "silver metal",
+          "ru": "серебряный металл",
+          "de": "Silbermetall",
+          "cs": "stříbrný kov",
+          "pl": "srebrny metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "round",
+        "finish": "metal",
+        "frameColor": "#c6c9cc",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 89,
+        "eur": 82
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-police-square",
+      "brand": "police",
+      "kind": "rx",
+      "img": "/products/rx/rx-police-square.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Optical",
+        "en": "Square Optical",
+        "ru": "Square Optical",
+        "de": "Square Optical",
+        "cs": "Square Optical",
+        "pl": "Square Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مربع بإطار أسيتات أسود وعدسات شفاف على مقاس النظر.",
+        "en": "Square optical frame in black acetate with clear prescription lenses.",
+        "ru": "Оправа Квадратные из чёрный ацетат с прозрачные линзами по рецепту.",
+        "de": "Eckige Fassung aus schwarzes Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Hranaté obroučka z černý acetát s čiré čočkami na předpis.",
+        "pl": "Kwadratowe oprawa z czarny acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات أسود",
+          "en": "black acetate",
+          "ru": "чёрный ацетат",
+          "de": "schwarzes Acetat",
+          "cs": "černý acetát",
+          "pl": "czarny acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#1b1b1d",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 99,
+        "eur": 91
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-police-cat-eye",
+      "brand": "police",
+      "kind": "rx",
+      "img": "/products/rx/rx-police-cat-eye.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-eye Optical",
+        "en": "Cat-eye Optical",
+        "ru": "Cat-eye Optical",
+        "de": "Cat-eye Optical",
+        "cs": "Cat-eye Optical",
+        "pl": "Cat-eye Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية عين القطة بإطار أسيتات سلحفاتي وعدسات شفاف على مقاس النظر.",
+        "en": "Cat-eye optical frame in tortoiseshell acetate with clear prescription lenses.",
+        "ru": "Оправа «Кошачий глаз» из черепаховый ацетат с прозрачные линзами по рецепту.",
+        "de": "Cat-Eye Fassung aus Havanna-Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kočičí obroučka z želvovinový acetát s čiré čočkami na předpis.",
+        "pl": "Kocie oprawa z acetat szylkretowy z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات سلحفاتي",
+          "en": "tortoiseshell acetate",
+          "ru": "черепаховый ацетат",
+          "de": "Havanna-Acetat",
+          "cs": "želvovinový acetát",
+          "pl": "acetat szylkretowy"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#5a2a1f",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 109,
+        "eur": 100
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-tom-ford-round",
+      "brand": "tom-ford",
+      "kind": "rx",
+      "img": "/products/rx/rx-tom-ford-round.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Round Optical",
+        "en": "Round Optical",
+        "ru": "Round Optical",
+        "de": "Round Optical",
+        "cs": "Round Optical",
+        "pl": "Round Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مدور بإطار أسيتات كحلي وعدسات شفاف على مقاس النظر.",
+        "en": "Round optical frame in navy acetate with clear prescription lenses.",
+        "ru": "Оправа Круглые из тёмно-синий ацетат с прозрачные линзами по рецепту.",
+        "de": "Runde Fassung aus marineblaues Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kulaté obroučka z námořnický acetát s čiré čočkami na předpis.",
+        "pl": "Okrągłe oprawa z granatowy acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات كحلي",
+          "en": "navy acetate",
+          "ru": "тёмно-синий ацетат",
+          "de": "marineblaues Acetat",
+          "cs": "námořnický acetát",
+          "pl": "granatowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "round",
+        "finish": "acetate",
+        "frameColor": "#12233a",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 89,
+        "eur": 82
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-tom-ford-square",
+      "brand": "tom-ford",
+      "kind": "rx",
+      "img": "/products/rx/rx-tom-ford-square.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Optical",
+        "en": "Square Optical",
+        "ru": "Square Optical",
+        "de": "Square Optical",
+        "cs": "Square Optical",
+        "pl": "Square Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مربع بإطار معدن رمادي داكن وعدسات شفاف على مقاس النظر.",
+        "en": "Square optical frame in gunmetal with clear prescription lenses.",
+        "ru": "Оправа Квадратные из тёмный металл с прозрачные линзами по рецепту.",
+        "de": "Eckige Fassung aus Gunmetal mit klar Gläsern nach Rezept.",
+        "cs": "Hranaté obroučka z tmavý kov s čiré čočkami na předpis.",
+        "pl": "Kwadratowe oprawa z ciemny metal z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن رمادي داكن",
+          "en": "gunmetal",
+          "ru": "тёмный металл",
+          "de": "Gunmetal",
+          "cs": "tmavý kov",
+          "pl": "ciemny metal"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "square",
+        "finish": "metal",
+        "frameColor": "#4a4f55",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 99,
+        "eur": 91
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-tom-ford-cat-eye",
+      "brand": "tom-ford",
+      "kind": "rx",
+      "img": "/products/rx/rx-tom-ford-cat-eye.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-eye Optical",
+        "en": "Cat-eye Optical",
+        "ru": "Cat-eye Optical",
+        "de": "Cat-eye Optical",
+        "cs": "Cat-eye Optical",
+        "pl": "Cat-eye Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية عين القطة بإطار معدن ذهبي وردي وعدسات شفاف على مقاس النظر.",
+        "en": "Cat-eye optical frame in rose-gold metal with clear prescription lenses.",
+        "ru": "Оправа «Кошачий глаз» из металл розового золота с прозрачные линзами по рецепту.",
+        "de": "Cat-Eye Fassung aus Roségold mit klar Gläsern nach Rezept.",
+        "cs": "Kočičí obroučka z růžový kov s čiré čočkami na předpis.",
+        "pl": "Kocie oprawa z metal różowego złota z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "معدن ذهبي وردي",
+          "en": "rose-gold metal",
+          "ru": "металл розового золота",
+          "de": "Roségold",
+          "cs": "růžový kov",
+          "pl": "metal różowego złota"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "metal",
+        "frameColor": "#c98a72",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 109,
+        "eur": 100
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-emporio-armani-round",
+      "brand": "emporio-armani",
+      "kind": "rx",
+      "img": "/products/rx/rx-emporio-armani-round.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Round Optical",
+        "en": "Round Optical",
+        "ru": "Round Optical",
+        "de": "Round Optical",
+        "cs": "Round Optical",
+        "pl": "Round Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مدور بإطار أسيتات شفاف وعدسات شفاف على مقاس النظر.",
+        "en": "Round optical frame in clear acetate with clear prescription lenses.",
+        "ru": "Оправа Круглые из прозрачный ацетат с прозрачные линзами по рецепту.",
+        "de": "Runde Fassung aus klares Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kulaté obroučka z průhledný acetát s čiré čočkami na předpis.",
+        "pl": "Okrągłe oprawa z przezroczysty acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات شفاف",
+          "en": "clear acetate",
+          "ru": "прозрачный ацетат",
+          "de": "klares Acetat",
+          "cs": "průhledný acetát",
+          "pl": "przezroczysty acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "round",
+        "finish": "acetate",
+        "frameColor": "#cfd3d0",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 89,
+        "eur": 82
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-emporio-armani-square",
+      "brand": "emporio-armani",
+      "kind": "rx",
+      "img": "/products/rx/rx-emporio-armani-square.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Square Optical",
+        "en": "Square Optical",
+        "ru": "Square Optical",
+        "de": "Square Optical",
+        "cs": "Square Optical",
+        "pl": "Square Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية مربع بإطار أسيتات نبيتي وعدسات شفاف على مقاس النظر.",
+        "en": "Square optical frame in burgundy acetate with clear prescription lenses.",
+        "ru": "Оправа Квадратные из бордовый ацетат с прозрачные линзами по рецепту.",
+        "de": "Eckige Fassung aus burgunderrotes Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Hranaté obroučka z bordóový acetát s čiré čočkami na předpis.",
+        "pl": "Kwadratowe oprawa z bordowy acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات نبيتي",
+          "en": "burgundy acetate",
+          "ru": "бордовый ацетат",
+          "de": "burgunderrotes Acetat",
+          "cs": "bordóový acetát",
+          "pl": "bordowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "square",
+        "finish": "acetate",
+        "frameColor": "#6b2c2c",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 99,
+        "eur": 91
+      },
+      "model": {
+        "kind": "procedural"
+      }
+    },
+    {
+      "id": "rx-emporio-armani-cat-eye",
+      "brand": "emporio-armani",
+      "kind": "rx",
+      "img": "/products/rx/rx-emporio-armani-cat-eye.webp",
+      "inStock": true,
+      "hidden": false,
+      "name": {
+        "ar": "Cat-eye Optical",
+        "en": "Cat-eye Optical",
+        "ru": "Cat-eye Optical",
+        "de": "Cat-eye Optical",
+        "cs": "Cat-eye Optical",
+        "pl": "Cat-eye Optical"
+      },
+      "desc": {
+        "ar": "نظارة طبية عين القطة بإطار أسيتات فحمي وعدسات شفاف على مقاس النظر.",
+        "en": "Cat-eye optical frame in charcoal acetate with clear prescription lenses.",
+        "ru": "Оправа «Кошачий глаз» из графитовый ацетат с прозрачные линзами по рецепту.",
+        "de": "Cat-Eye Fassung aus anthrazit Acetat mit klar Gläsern nach Rezept.",
+        "cs": "Kočičí obroučka z antracitový acetát s čiré čočkami na předpis.",
+        "pl": "Kocie oprawa z antracytowy acetat z czyste soczewkami na receptę."
+      },
+      "specs": {
+        "frame": {
+          "ar": "أسيتات فحمي",
+          "en": "charcoal acetate",
+          "ru": "графитовый ацетат",
+          "de": "anthrazit Acetat",
+          "cs": "antracitový acetát",
+          "pl": "antracytowy acetat"
+        },
+        "lens": {
+          "ar": "CR-39",
+          "en": "CR-39",
+          "ru": "CR-39",
+          "de": "CR-39",
+          "cs": "CR-39",
+          "pl": "CR-39"
+        },
+        "tint": {
+          "ar": "شفاف",
+          "en": "clear",
+          "ru": "прозрачные",
+          "de": "klar",
+          "cs": "čiré",
+          "pl": "czyste"
+        },
+        "uv": {
+          "ar": "UV400",
+          "en": "UV400",
+          "ru": "UV400",
+          "de": "UV400",
+          "cs": "UV400",
+          "pl": "UV400"
+        },
+        "size": {
+          "ar": "52-18-140",
+          "en": "52-18-140",
+          "ru": "52-18-140",
+          "de": "52-18-140",
+          "cs": "52-18-140",
+          "pl": "52-18-140"
+        }
+      },
+      "tryon": "",
+      "look": {
+        "shape": "cat-eye",
+        "finish": "acetate",
+        "frameColor": "#33363a",
+        "lensColor": "#eef2f0",
+        "mirror": false
+      },
+      "prices": {
+        "usd": 109,
+        "eur": 100
+      },
+      "model": {
+        "kind": "procedural"
+      }
     }
   ]
 }
