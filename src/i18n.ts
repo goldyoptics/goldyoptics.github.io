@@ -249,6 +249,30 @@ export const STRINGS: Record<string, L> = {
         ar: 'جربها بالكاميرا', en: 'Try on', ru: 'Примерить',
         de: 'Anprobieren', cs: 'Vyzkoušet', pl: 'Przymierz',
     },
+    tryOnUp: {
+        ar: 'أعلى', en: 'Up', ru: 'Вверх',
+        de: 'Hoch', cs: 'Nahoru', pl: 'W górę',
+    },
+    tryOnDown: {
+        ar: 'أسفل', en: 'Down', ru: 'Вниз',
+        de: 'Runter', cs: 'Dolů', pl: 'W dół',
+    },
+    tryOnBigger: {
+        ar: 'أكبر', en: 'Bigger', ru: 'Крупнее',
+        de: 'Größer', cs: 'Větší', pl: 'Większe',
+    },
+    tryOnSmaller: {
+        ar: 'أصغر', en: 'Smaller', ru: 'Мельче',
+        de: 'Kleiner', cs: 'Menší', pl: 'Mniejsze',
+    },
+    tryOnSize: {
+        ar: 'الحجم', en: 'Size', ru: 'Размер',
+        de: 'Größe', cs: 'Velikost', pl: 'Rozmiar',
+    },
+    tryOnHeight: {
+        ar: 'الارتفاع', en: 'Height', ru: 'Высота',
+        de: 'Höhe', cs: 'Výška', pl: 'Wysokość',
+    },
     tryOnLoading: {
         ar: 'جاري تحميل تجربة النظارة…', en: 'Loading try-on…', ru: 'Загрузка примерки…',
         de: 'Anprobe wird geladen…', cs: 'Načítání zkoušení…', pl: 'Ładowanie przymiarki…',

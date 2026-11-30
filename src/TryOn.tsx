@@ -16,7 +16,7 @@ const FOV = 38;
  * Face tracking and the camera feed stay on the device; nothing is uploaded.
  */
 export default function TryOn({ product, lang, onClose }: { product: Product; lang: Lang; onClose: () => void }) {
-    const t = (key: string) => STRINGS[key][lang];
+    const t = (key: string) => (STRINGS[key] ? STRINGS[key][lang] : key);
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const glRef = useRef<HTMLCanvasElement>(null);

@@ -71,7 +71,7 @@ export function App() {
     const setLang = (l: Lang) => { setLangState(l); persistLang(l); };
 
     const dir = lang === 'ar' ? 'rtl' : 'ltr';
-    const t = (key: string) => STRINGS[key][lang];
+    const t = (key: string) => (STRINGS[key] ? STRINGS[key][lang] : key);
 
     const site = getSite();
     const allProducts = getProducts();
@@ -398,7 +398,7 @@ export function App() {
 function ProductDetail({ product, lang, whatsapp, onClose, onTryOn }: {
     product: Product; lang: Lang; whatsapp: string; onClose: () => void; onTryOn: () => void;
 }) {
-    const t = (key: string) => STRINGS[key][lang];
+    const t = (key: string) => (STRINGS[key] ? STRINGS[key][lang] : key);
     return (
         <div className="seab-modal" role="dialog" aria-modal="true" aria-label={product.name[lang]} onClick={onClose}>
             <div className="seab-modal-card" onClick={(e) => e.stopPropagation()}>
@@ -454,7 +454,7 @@ const SPEC_ROWS: [SpecKey, string][] = [
 function ServiceSheet({ service, lang, whatsapp, onClose }: {
     service: Service; lang: Lang; whatsapp: string; onClose: () => void;
 }) {
-    const t = (key: string) => STRINGS[key][lang];
+    const t = (key: string) => (STRINGS[key] ? STRINGS[key][lang] : key);
     return (
         <div className="seab-modal" role="dialog" aria-modal="true" aria-label={service.name[lang]} onClick={onClose}>
             <div className="seab-modal-card seab-sheet" onClick={(e) => e.stopPropagation()}>
@@ -489,7 +489,7 @@ function ServiceSheet({ service, lang, whatsapp, onClose }: {
 
 /** Floating 3D viewer: drag to turn the frame, pinch or scroll to zoom. */
 function ProductViewer({ product, lang }: { product: Product; lang: Lang }) {
-    const t = (key: string) => STRINGS[key][lang];
+    const t = (key: string) => (STRINGS[key] ? STRINGS[key][lang] : key);
     return (
         <div className="seab-viewer">
             <Suspense
