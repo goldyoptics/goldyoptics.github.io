@@ -7,8 +7,9 @@ import {
 } from './content';
 import { Services } from './Services';
 import { Brands } from './Brands';
+import { getToken, saveToken, hasToken, publishAll } from './publish';
 
-type Screen = 'login' | 'dashboard' | 'products' | 'editor' | 'services' | 'brands' | 'settings';
+type Screen = 'login' | 'dashboard' | 'products' | 'editor' | 'services' | 'brands' | 'settings' | 'publish';
 
 interface PubState { pending: number; lastPublished: string }
 
@@ -124,6 +125,7 @@ export function App() {
             {screen === 'brands' && (
                 <Brands data={data} mutate={mutate} />
             )}
+            {screen === 'publish' && <Publish data={data} />}
             {screen === 'settings' && (
                 <Settings data={data} mutate={mutate} reset={() => setData(defaults())} />
             )}
@@ -140,6 +142,9 @@ export function App() {
                 </button>
                 <button className={screen === 'brands' ? 'on' : ''} onClick={() => go('brands')}>
                     <i>✦</i>الماركات
+                </button>
+                <button className={screen === 'publish' ? 'on' : ''} onClick={() => go('publish')}>
+                    النشر على الموقع
                 </button>
                 <button className={screen === 'settings' ? 'on' : ''} onClick={() => go('settings')}>
                     <i>⚙</i>الإعدادات
@@ -579,6 +584,80 @@ function Settings({ data, mutate, reset }: {
                 <b>إعادة ضبط العرض التجريبي</b>
                 <p className="adm-muted">ترجع كل المنتجات والبيانات إلى العينة الأصلية.</p>
                 <button className="adm-mini adm-mini-danger" onClick={reset}>إعادة الضبط الآن</button>
+            </section>
+        </main>
+    );
+}
+
+/* ----------------------------- Publish ----------------------------- */
+
+function Publish({ data }: { data: Persisted }) {
+    const [token, setToken] = useState(getToken());
+    const [busy, setBusy] = useState(false);
+    const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+
+    const save = () => {
+        saveToken(token);
+        setResult({ ok: true, text: token.trim().length > 20 ? '✓ تم حفظ التوكن على هذا الجهاز' : 'امسح التوكن كامل' });
+    };
+
+    const publish = async () => {
+        setBusy(true);
+        setResult(null);
+        try {
+            const r = await publishAll({
+                products: data.products as any[],
+                services: data.services as any[],
+                brands: data.brands as any[],
+                settings: data.settings as any,
+            });
+            setResult({ ok: true, text: `✓ تم النشر (${r.products} منتج، إصدار ${r.commit}). الموقع بيتحدث خلال دقيقة.` });
+        } catch (e) {
+            const msg = e instanceof Error ? e.message : String(e);
+            const arabic = msg === 'no-token'
+                ? 'لازم تحط التوكن الأول'
+                : msg.includes('401') ? 'التوكن غير صحيح أو منتهي'
+                : msg.includes('403') ? 'التوكن مش مسموح له يكتب في المستودع'
+                : msg.includes('404') ? 'المستودع أو الملف مش موجود — راجع صلاحيات التوكن'
+                : msg;
+            setResult({ ok: false, text: `✗ ${arabic}` });
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    return (
+        <main className="adm-main">
+            <h2 className="adm-h">النشر على الموقع</h2>
+            <p className="adm-muted">
+                لما تضغط «انشر» التعديلات بتتحفظ في مستودع الموقع، والموقع بيتحدث لوحده لكل الزوار خلال دقيقة تقريبًا.
+                مفيش أي حاجة بتتطلب منك غير التوكن مرة واحدة.
+            </p>
+
+            <section className="adm-card">
+                <b>التوكن</b>
+                <p className="adm-muted">
+                    توكن GitHub خاص بالموقع (صلاحية Contents: Read and write على مستودع goldyoptics.github.io).
+                    بيتحفظ في المتصفح ده بس، ومش بيظهر في الموقع ولا بيتبعت لأي حد.
+                </p>
+                <label className="adm-field">GitHub token
+                    <input dir="ltr" type="password" value={token} onChange={(e) => setToken(e.target.value)} placeholder="github_pat_..." />
+                </label>
+                <button className="adm-btn adm-btn-block" onClick={save}>حفظ التوكن على هذا الجهاز</button>
+                <small className="adm-muted">{hasToken() ? '✓ التوكن محفوظ على هذا الجهاز' : 'لا يوجد توكن محفوظ بعد'}</small>
+            </section>
+
+            <section className="adm-card">
+                <b>نشر التعديلات</b>
+                <p className="adm-muted">المنتجات والأقسام والبراندات وبيانات التواصل — كل اللي عدلته.</p>
+                <button className="adm-btn adm-btn-coral adm-btn-block" disabled={busy || !hasToken()} onClick={publish}>
+                    {busy ? 'جاري النشر…' : 'انشر على الموقع الآن'}
+                </button>
+                {result && (
+                    <small className={result.ok ? 'adm-saved' : 'adm-muted'} style={result.ok ? undefined : { color: '#c0392b' }}>
+                        {result.text}
+                    </small>
+                )}
             </section>
         </main>
     );
