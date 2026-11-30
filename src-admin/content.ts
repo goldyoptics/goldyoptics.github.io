@@ -40,6 +40,20 @@ export interface DemoLook {
     mirror: boolean;
 }
 
+
+export interface DemoBranch {
+    id: string;
+    name: L;
+    address: L;
+    hours: L;
+    mapsUrl?: string;
+    whatsapp?: string;
+    photo?: string;
+    isMain?: boolean;
+}
+
+export const DEFAULT_BRANCHES: DemoBranch[] = ((siteJson as unknown as { branches?: DemoBranch[] }).branches ?? []);
+
 export interface DemoProduct {
     id: string;
     /** Brand id from the brands list. */

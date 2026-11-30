@@ -65,6 +65,7 @@ export interface PublishInput {
     products: any[];
     services: any[];
     brands: any[];
+    branches: any[];
     settings: any;
 }
 
@@ -119,7 +120,7 @@ export async function publishAll(input: PublishInput): Promise<{ commit: string;
         hours: same(s.hours, site.hours?.ar) ? site.hours : spread(s.hours, site.hours),
         brands: input.brands.map((b, i) => ({ id: b.id, name: b.name, order: i, ...(b.logo ? { logo: b.logo } : {}) })),
         services: input.services.map((sv) => ({ ...sv })),
-        branches: site.branches,
+        branches: input.branches?.length ? input.branches : site.branches,
     };
 
     const message = `Shop update from the admin panel (${products.length} products)`;

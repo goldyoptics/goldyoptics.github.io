@@ -2,14 +2,15 @@
 // All state lives in the browser (localStorage). Nothing is sent anywhere.
 import { useEffect, useMemo, useState } from 'react';
 import {
-    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES, DEFAULT_SERVICES, DEFAULT_BRANDS, SPEC_FIELDS, LOOK_SHAPES, LOOK_FINISHES, DEFAULT_LOOK, MODEL_KINDS,
-    type DemoProduct, type DemoBrand, type DemoService, type Lang, type StoreSettings,
+    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES, DEFAULT_SERVICES, DEFAULT_BRANDS, DEFAULT_BRANCHES, SPEC_FIELDS, LOOK_SHAPES, LOOK_FINISHES, DEFAULT_LOOK, MODEL_KINDS,
+    type DemoProduct, type DemoBrand, type DemoService, type DemoBranch, type Lang, type StoreSettings,
 } from './content';
 import { Services } from './Services';
 import { Brands } from './Brands';
+import { Branches } from './Branches';
 import { getToken, saveToken, hasToken, publishAll } from './publish';
 
-type Screen = 'login' | 'dashboard' | 'products' | 'editor' | 'services' | 'brands' | 'settings' | 'publish';
+type Screen = 'login' | 'dashboard' | 'products' | 'editor' | 'services' | 'brands' | 'branches' | 'settings' | 'publish';
 
 interface PubState { pending: number; lastPublished: string }
 
@@ -17,6 +18,7 @@ interface Persisted {
     products: DemoProduct[];
     services: DemoService[];
     brands: DemoBrand[];
+    branches: DemoBranch[];
     settings: StoreSettings;
     pub: PubState;
 }
@@ -28,6 +30,7 @@ function defaults(): Persisted {
         products: DEFAULT_PRODUCTS,
         services: DEFAULT_SERVICES,
         brands: DEFAULT_BRANDS,
+        branches: DEFAULT_BRANCHES,
         settings: DEFAULT_SETTINGS,
         pub: { pending: 0, lastPublished: new Date().toISOString() },
     };
@@ -51,6 +54,7 @@ function load(): Persisted {
             const parsed = JSON.parse(raw) as Persisted;
             if (!parsed.services) parsed.services = DEFAULT_SERVICES;
             if (!parsed.brands) parsed.brands = DEFAULT_BRANDS;
+            if (!parsed.branches || parsed.branches.length === 0) parsed.branches = DEFAULT_BRANCHES;
             // The site's own catalogue is the source of truth: every product that is
             // live today is always here, and a saved draft only overrides the fields
             // it actually changed. Without this a stale browser could publish a
@@ -130,6 +134,9 @@ export function App() {
             {screen === 'brands' && (
                 <Brands data={data} mutate={mutate} />
             )}
+            {screen === 'branches' && (
+                <Branches branches={data.branches} onChange={(next) => mutate((d) => ({ ...d, branches: next }))} />
+            )}
             {screen === 'publish' && <Publish data={data} />}
             {screen === 'settings' && (
                 <Settings data={data} mutate={mutate} reset={() => setData(defaults())} />
@@ -147,6 +154,9 @@ export function App() {
                 </button>
                 <button className={screen === 'brands' ? 'on' : ''} onClick={() => go('brands')}>
                     <i>✦</i>الماركات
+                </button>
+                <button className={screen === 'branches' ? 'on' : ''} onClick={() => go('branches')}>
+                    الفروع
                 </button>
                 <button className={screen === 'publish' ? 'on' : ''} onClick={() => go('publish')}>
                     النشر على الموقع
@@ -614,6 +624,7 @@ function Publish({ data }: { data: Persisted }) {
                 products: data.products as any[],
                 services: data.services as any[],
                 brands: data.brands as any[],
+                branches: data.branches as any[],
                 settings: data.settings as any,
             });
             setResult({ ok: true, text: `✓ تم النشر (${r.products} منتج، إصدار ${r.commit}). الموقع بيتحدث خلال دقيقة.` });
