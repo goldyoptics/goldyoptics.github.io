@@ -4,7 +4,7 @@
 // Loaded only when a product sheet opens (lazy chunk).
 // ============================================================
 import * as THREE from 'three';
-import { buildGlasses, disposeObject, type GlassesLook } from './model';
+import { buildGlasses, disposeObject, FRONT_WIDTH, type GlassesLook } from './model';
 import { createEnvironment } from './env';
 
 export interface ViewerHandle {
@@ -12,7 +12,7 @@ export interface ViewerHandle {
     dispose(): void;
 }
 
-export function mountViewer(container: HTMLElement, look: GlassesLook): ViewerHandle {
+export function mountViewer(container: HTMLElement, look: GlassesLook, opts: { glb?: string } = {}): ViewerHandle {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -37,8 +37,31 @@ export function mountViewer(container: HTMLElement, look: GlassesLook): ViewerHa
     scene.add(rim);
     scene.add(new THREE.AmbientLight(0xffffff, 0.25));
 
-    const model = buildGlasses(look);
+    const model = new THREE.Group();
     scene.add(model);
+    let loaded: THREE.Object3D | null = null;
+    if (opts.glb) {
+        // A real frame: the owner's own .glb replaces the procedural model.
+        import('three/examples/jsm/loaders/GLTFLoader.js').then(({ GLTFLoader }) => {
+            new GLTFLoader().load(opts.glb!, (gltf) => {
+                if (disposed) return;
+                const obj = gltf.scene;
+                const box = new THREE.Box3().setFromObject(obj);
+                const size = new THREE.Vector3();
+                box.getSize(size);
+                const scale = FRONT_WIDTH / (size.x || 1);
+                obj.scale.setScalar(scale);
+                box.setFromObject(obj);
+                const centre = new THREE.Vector3();
+                box.getCenter(centre);
+                obj.position.sub(centre);
+                loaded = obj;
+                model.add(obj);
+            });
+        }).catch(() => { /* fall back to the procedural frame */ });
+    } else {
+        model.add(buildGlasses(look));
+    }
 
     let rotX = 0.06;
     let rotY = -0.22;
@@ -163,6 +186,7 @@ export function mountViewer(container: HTMLElement, look: GlassesLook): ViewerHa
             canvas.removeEventListener('wheel', onWheel);
             canvas.removeEventListener('dblclick', onDouble);
             disposeObject(model);
+            if (loaded) disposeObject(loaded);
             scene.environment?.dispose();
             renderer.dispose();
             canvas.remove();

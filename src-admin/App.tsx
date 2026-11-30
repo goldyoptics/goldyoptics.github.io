@@ -2,7 +2,7 @@
 // All state lives in the browser (localStorage). Nothing is sent anywhere.
 import { useEffect, useMemo, useState } from 'react';
 import {
-    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES, DEFAULT_SERVICES, SPEC_FIELDS, LOOK_SHAPES, LOOK_FINISHES, DEFAULT_LOOK,
+    DEFAULT_PRODUCTS, DEFAULT_SETTINGS, LANGS, PHOTO_CHOICES, DEFAULT_SERVICES, SPEC_FIELDS, LOOK_SHAPES, LOOK_FINISHES, DEFAULT_LOOK, MODEL_KINDS,
     type DemoProduct, type DemoService, type Lang, type StoreSettings,
 } from './content';
 import { Services } from './Services';
@@ -49,7 +49,7 @@ function load(): Persisted {
             // Backfill specs/angle slots for products saved before those fields existed.
             parsed.products = (parsed.products ?? DEFAULT_PRODUCTS).map((p) => {
                 const seed = DEFAULT_PRODUCTS.find((x) => x.id === p.id);
-                return { ...p, specs: p.specs ?? seed?.specs, look: p.look ?? seed?.look, prices: p.prices ?? seed?.prices };
+                return { ...p, specs: p.specs ?? seed?.specs, look: p.look ?? seed?.look, prices: p.prices ?? seed?.prices, model: p.model ?? seed?.model };
             });
             return parsed;
         }
@@ -329,9 +329,18 @@ function Editor({ productId, data, mutate, done }: {
         return base;
     });
     const [look, setLook] = useState(() => ({ ...DEFAULT_LOOK, ...(existing?.look ?? {}) }));
+    const [modelKind, setModelKind] = useState(existing?.model?.kind ?? 'procedural');
+    const [glbUrl, setGlbUrl] = useState(existing?.model?.glb ?? '');
+    const [framesText, setFramesText] = useState((existing?.model?.frames ?? []).join('\n'));
     const [lang, setLang] = useState<Lang>('ar');
     const [pickerOpen, setPickerOpen] = useState(false);
 
+    const frames = framesText.split(/[\n,]+/).map((f) => f.trim()).filter(Boolean);
+    const model = {
+        kind: modelKind,
+        glb: modelKind === 'glb' ? glbUrl.trim() : undefined,
+        frames: modelKind === 'turntable' ? frames : undefined,
+    };
     const valid = name.ar.trim().length > 0 && Number(usd) > 0 && Number(eur) > 0;
 
     const save = () => {
@@ -341,13 +350,13 @@ function Editor({ productId, data, mutate, done }: {
                 const id = `p-${Date.now()}`;
                 return {
                     ...d,
-                    products: [{ id, img, prices: { usd: Number(usd), eur: Number(eur) }, name: { ...name }, inStock, hidden: false, specs, look }, ...d.products],
+                    products: [{ id, img, prices: { usd: Number(usd), eur: Number(eur) }, name: { ...name }, inStock, hidden: false, specs, look, model }, ...d.products],
                 };
             }
             return {
                 ...d,
                 products: d.products.map((p) =>
-                    p.id === productId ? { ...p, img, prices: { usd: Number(usd), eur: Number(eur) }, name: { ...name }, inStock, specs, look } : p),
+                    p.id === productId ? { ...p, img, prices: { usd: Number(usd), eur: Number(eur) }, name: { ...name }, inStock, specs, look, model } : p),
             };
         });
         done();
@@ -441,7 +450,30 @@ function Editor({ productId, data, mutate, done }: {
                     <span className="adm-slider" />
                     <em>عدسة معكوسة (مرايا)</em>
                 </label>
-                <small className="adm-muted">الشكل والألوان تُستخدم في العرض ثلاثي الأبعاد وفي تجربة الكاميرا. في النظام الحقيقي يرفع المالك ملف 3D أو صور دوران لكل موديل.</small>
+                <small className="adm-muted">الشكل والألوان تُستخدم في العرض ثلاثي الأبعاد وفي تجربة الكاميرا.</small>
+
+                <span className="adm-label">مصدر النظارة الحقيقي</span>
+                <label className="adm-field">نوع العرض
+                    <select value={modelKind} onChange={(e) => setModelKind(e.target.value)}>
+                        {MODEL_KINDS.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
+                    </select>
+                </label>
+                {modelKind === 'glb' && (
+                    <label className="adm-field">رابط ملف .glb
+                        <input dir="ltr" placeholder="/models/round-gold.glb"
+                            value={glbUrl} onChange={(e) => setGlbUrl(e.target.value)} />
+                    </label>
+                )}
+                {modelKind === 'turntable' && (
+                    <label className="adm-field">روابط صور الدوران (صورة بكل سطر)
+                        <textarea dir="ltr" rows={4} placeholder="/turntable/round-gold/01.webp"
+                            value={framesText} onChange={(e) => setFramesText(e.target.value)} />
+                    </label>
+                )}
+                <small className="adm-muted">
+                    موديل تقديري: يبنيه الموقع من الشكل والألوان (سريع، لكنه ليس نظارة المالك بالضبط).
+                    ملف .glb: صورة مطابقة للنظارة الحقيقية. صور دوران: 24-36 صورة بزاوية كل 10-15 درجة.
+                </small>
 
                 <label className="adm-switch adm-switch-row">
                     <input type="checkbox" checked={inStock} onChange={() => setInStock(!inStock)} />

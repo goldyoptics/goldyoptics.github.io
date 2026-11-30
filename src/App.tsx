@@ -335,7 +335,7 @@ function ProductViewer({ product, lang }: { product: Product; lang: Lang }) {
                     </div>
                 )}
             >
-                <GlassesViewer look={product.look} />
+                <GlassesViewer look={product.look} model={product.model} />
             </Suspense>
             <p className="seab-viewer-hint">{t('viewerHint')}</p>
         </div>

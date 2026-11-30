@@ -88,11 +88,19 @@ function shapeFrom(pts: THREE.Vector2[]): THREE.Shape {
 function frameMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
     const color = new THREE.Color(look.frameColor || '#c9a227');
     switch (look.finish) {
-        case 'metal':
-            return new THREE.MeshPhysicalMaterial({
-                color, metalness: 1, roughness: 0.14, envMapIntensity: 1.9,
-                clearcoat: 0.4, clearcoatRoughness: 0.06,
+        case 'metal': {
+            const mat = new THREE.MeshPhysicalMaterial({
+                color, metalness: 1, roughness: 0.2, envMapIntensity: 2.0,
+                clearcoat: 0.5, clearcoatRoughness: 0.04,
             });
+            // Brushed metal: stretched highlights, where the renderer supports it.
+            const anyMat = mat as unknown as { anisotropy?: number; anisotropyRotation?: number };
+            if ('anisotropy' in mat) {
+                anyMat.anisotropy = 0.55;
+                anyMat.anisotropyRotation = Math.PI / 2;
+            }
+            return mat;
+        }
         case 'titanium':
             return new THREE.MeshPhysicalMaterial({
                 color, metalness: 1, roughness: 0.3, envMapIntensity: 1.6,
@@ -104,14 +112,34 @@ function frameMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
             });
         default:
             return new THREE.MeshPhysicalMaterial({
-                color, metalness: 0.0, roughness: 0.2, clearcoat: 1,
-                clearcoatRoughness: 0.05, envMapIntensity: 1.3,
+                color, metalness: 0.0, roughness: 0.26, clearcoat: 1,
+                clearcoatRoughness: 0.025, envMapIntensity: 1.5,
+                sheen: 0.25, sheenColor: new THREE.Color('#ffffff'), sheenRoughness: 0.5,
             });
     }
 }
 
+let lensGradient: THREE.CanvasTexture | null = null;
+function gradientTexture(): THREE.CanvasTexture {
+    if (lensGradient) return lensGradient;
+    const c = document.createElement('canvas');
+    c.width = 4;
+    c.height = 128;
+    const ctx = c.getContext('2d')!;
+    const g = ctx.createLinearGradient(0, 0, 0, 128);
+    g.addColorStop(0, '#7a7a7a');
+    g.addColorStop(0.45, '#c8c8c8');
+    g.addColorStop(1, '#ffffff');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 4, 128);
+    lensGradient = new THREE.CanvasTexture(c);
+    lensGradient.colorSpace = THREE.SRGBColorSpace;
+    return lensGradient;
+}
+
 function lensMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
     return new THREE.MeshPhysicalMaterial({
+        map: gradientTexture(),
         color: new THREE.Color(look.lensColor || '#23372c'),
         metalness: look.mirror ? 0.92 : 0.0,
         roughness: look.mirror ? 0.06 : 0.03,
@@ -123,6 +151,44 @@ function lensMaterial(look: GlassesLook): THREE.MeshPhysicalMaterial {
         side: THREE.DoubleSide,
         depthWrite: false,
     });
+}
+
+/** A tube whose radius tapers from r0 at the start to r1 at the end. */
+function taperedTube(curve: THREE.Curve<THREE.Vector3>, r0: number, r1: number, segments = 48, radial = 12): THREE.BufferGeometry {
+    const frames = curve.computeFrenetFrames(segments, false);
+    const positions: number[] = [];
+    const normals: number[] = [];
+    const indices: number[] = [];
+    const point = new THREE.Vector3();
+    for (let i = 0; i <= segments; i += 1) {
+        const t = i / segments;
+        curve.getPointAt(t, point);
+        const radius = r0 + (r1 - r0) * t;
+        const N = frames.normals[i];
+        const B = frames.binormals[i];
+        for (let j = 0; j <= radial; j += 1) {
+            const v = (j / radial) * Math.PI * 2;
+            const sin = Math.sin(v);
+            const cos = -Math.cos(v);
+            const nx = cos * N.x + sin * B.x;
+            const ny = cos * N.y + sin * B.y;
+            const nz = cos * N.z + sin * B.z;
+            positions.push(point.x + radius * nx, point.y + radius * ny, point.z + radius * nz);
+            normals.push(nx, ny, nz);
+        }
+    }
+    for (let i = 0; i < segments; i += 1) {
+        for (let j = 0; j < radial; j += 1) {
+            const a = i * (radial + 1) + j;
+            const b = a + radial + 1;
+            indices.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+    geo.setIndex(indices);
+    return geo;
 }
 
 /** Build one complete pair of glasses. Caller owns disposal. */
@@ -148,7 +214,8 @@ export function buildGlasses(look: GlassesLook, opts: { temples?: boolean } = {}
             const rimShape = shapeFrom(outer);
             rimShape.holes.push(new THREE.Path(inner.slice().reverse()));
             const rimGeo = new THREE.ExtrudeGeometry(rimShape, {
-                depth, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.022, bevelSegments: 2,
+                depth, bevelEnabled: true, bevelSize: acetate ? 0.05 : 0.028,
+                bevelThickness: acetate ? 0.05 : 0.028, bevelSegments: 5,
             });
             rimGeo.translate(0, 0, -depth / 2);
             lensGroup.add(new THREE.Mesh(rimGeo, metal));
@@ -215,13 +282,22 @@ export function buildGlasses(look: GlassesLook, opts: { temples?: boolean } = {}
         hinge.position.set(side * hingeX, 0.16, 0);
         group.add(hinge);
 
+        // Hinge: a barrel and its screw, so the arm reads as jointed.
+        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.2, 14), metal);
+        barrel.position.set(side * (hingeX + 0.02), 0.16, -0.03);
+        group.add(barrel);
+        const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.16, 10), metal);
+        screw.rotation.x = Math.PI / 2;
+        screw.position.set(side * (hingeX + 0.02), 0.16, 0.05);
+        group.add(screw);
+
         const curve = new THREE.CatmullRomCurve3([
-            new THREE.Vector3(side * hingeX, 0.16, -0.04),
-            new THREE.Vector3(side * (hingeX + 0.04), 0.14, -1.1),
+            new THREE.Vector3(side * (hingeX + 0.02), 0.16, -0.06),
+            new THREE.Vector3(side * (hingeX + 0.05), 0.14, -1.1),
             new THREE.Vector3(side * (hingeX - 0.02), 0.06, -2.55),
-            new THREE.Vector3(side * (hingeX - 0.08), -0.5, -2.95),
+            new THREE.Vector3(side * (hingeX - 0.1), -0.52, -2.98),
         ]);
-        group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, templeRadius, 8, false), metal));
+        group.add(new THREE.Mesh(taperedTube(curve, templeRadius * 1.15, templeRadius * 0.8), metal));
     }
 
     return group;

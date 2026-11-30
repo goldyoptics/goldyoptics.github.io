@@ -75,6 +75,9 @@
       "prices": {
         "usd": 49,
         "eur": 45
+      },
+      "model": {
+        "kind": "procedural"
       }
     },
     {
@@ -151,6 +154,9 @@
       "prices": {
         "usd": 40,
         "eur": 37
+      },
+      "model": {
+        "kind": "procedural"
       }
     },
     {
@@ -227,6 +233,9 @@
       "prices": {
         "usd": 44,
         "eur": 41
+      },
+      "model": {
+        "kind": "procedural"
       }
     },
     {
@@ -303,6 +312,9 @@
       "prices": {
         "usd": 35,
         "eur": 32
+      },
+      "model": {
+        "kind": "procedural"
       }
     },
     {
@@ -379,6 +391,9 @@
       "prices": {
         "usd": 58,
         "eur": 54
+      },
+      "model": {
+        "kind": "procedural"
       }
     },
     {
@@ -455,6 +470,9 @@
       "prices": {
         "usd": 33,
         "eur": 30
+      },
+      "model": {
+        "kind": "procedural"
       }
     }
   ]

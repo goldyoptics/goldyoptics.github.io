@@ -33,6 +33,8 @@ export interface Product {
     tryon: string;
     /** What the 3D viewer and try-on build the frame from. */
     look: GlassesLook;
+    /** Procedural frame, the owner's .glb, or turntable photos. */
+    model?: { kind: 'procedural' | 'glb' | 'turntable'; glb?: string; frames?: string[] };
 }
 
 export interface ServiceItem { name: LocalText; desc: LocalText }

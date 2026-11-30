@@ -491,3 +491,5 @@ img { display: block; }
 /* USD / EUR price pair */
 .adm-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .adm-prices .adm-field { margin-top: 6px; }
+
+.adm-field textarea { font-family: inherit; font-size: 0.85rem; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: #fff; width: 100%; resize: vertical; }

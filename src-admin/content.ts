@@ -52,6 +52,8 @@ export interface DemoProduct {
     specs?: Record<string, L>;
     /** 3D frame look: shape, finish, frame colour, lens tint. */
     look?: DemoLook;
+    /** Real frame source: procedural, a .glb file, or turntable photos. */
+    model?: { kind: string; glb?: string; frames?: string[] };
 }
 
 export interface DemoServiceItem { name: L; desc: L }
@@ -75,6 +77,12 @@ export const LOOK_SHAPES: { key: string; label: string }[] = [
     { key: 'aviator', label: 'أفياتور' },
     { key: 'sport', label: 'سبورت' },
     { key: 'rimless', label: 'بدون إطار' },
+];
+
+export const MODEL_KINDS: { key: string; label: string }[] = [
+    { key: 'procedural', label: 'موديل تقديري (تلقائي)' },
+    { key: 'glb', label: 'ملف 3D حقيقي (.glb)' },
+    { key: 'turntable', label: 'صور دوران (24-36 صورة)' },
 ];
 
 export const LOOK_FINISHES: { key: string; label: string }[] = [
@@ -123,6 +131,7 @@ DEFAULT_PRODUCTS.forEach((p) => {
     if (match) {
         p.specs = match.specs;
         p.look = match.look;
+        if (match.model) p.model = match.model;
         if (match.prices) p.prices = match.prices;
     }
 });

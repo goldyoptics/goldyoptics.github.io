@@ -582,3 +582,7 @@ html[lang='ar'] .seab-specs-title { text-transform: none; letter-spacing: 0; fon
 /* Owner line in the footer */
 .seab-owner { margin: 14px 0 0; font-size: 14px; font-weight: 800; color: #ffffff; letter-spacing: 0.01em; }
 html[lang='ar'] .seab-owner { letter-spacing: 0; }
+
+.seab-turntable { display: grid; place-items: center; overflow: hidden; }
+.seab-turntable img { max-width: 92%; max-height: 92%; object-fit: contain; cursor: grab; touch-action: none; transition: transform 0.08s linear; }
+.seab-turntable img:active { cursor: grabbing; }
