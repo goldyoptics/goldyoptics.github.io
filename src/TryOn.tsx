@@ -133,8 +133,7 @@ export default function TryOn({ product, lang, onClose }: { product: Product; la
                             const f = fit.current;
                             const k = f.has ? 0.35 : 1;
                             const lerp = (from: number, to: number) => from + (to - from) * k;
-                            // Glasses sit on the nose bridge, not the eye midpoint.
-                            f.cx = lerp(f.cx, face.bridge.x);
+                            f.cx = lerp(f.cx, (face.eyeA.x + face.eyeB.x) / 2);
                             f.cy = lerp(f.cy, (face.eyeA.y + face.eyeB.y) / 2 + face.faceWidth * 0.04);
                             f.w = lerp(f.w, face.faceWidth);
                             let dRoll = face.roll - f.roll;
