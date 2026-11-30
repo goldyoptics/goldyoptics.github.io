@@ -62,17 +62,19 @@ export async function createEngine(): Promise<Engine> {
             const eyeMidX = (eyeA.x + eyeB.x) / 2;
             const eyeMidY = (eyeA.y + eyeB.y) / 2;
             const eyeDist = Math.hypot(eyeB.x - eyeA.x, eyeB.y - eyeA.y) || 1;
+            const boxWidth = result.detection?.box?.width ?? 0;
             // Temple width tracks the jaw width and the eye spacing; the larger
             // of the two keeps the frame from shrinking on a turned head.
             const jawWidth = Math.hypot(jawB.x - jawA.x, jawB.y - jawA.y);
-            // A frame front is about 2.3 interpupillary distances wide; the jaw
-            // measure only stops it shrinking when the head turns away.
-            const faceWidth = Math.max(jawWidth * 1.16, eyeDist * 2.3);
-
             const roll = Math.atan2(eyeB.y - eyeA.y, eyeB.x - eyeA.x);
-            const yaw = clamp(((noseTip.x - eyeMidX) / (faceWidth || 1)) * 2.4, -0.75, 0.75);
-            const noseRatio = (noseTip.y - eyeMidY) / (faceWidth || 1);
-            const pitch = clamp((noseRatio - 0.62) * 1.5, -0.45, 0.45);
+            const yaw = clamp(((noseTip.x - eyeMidX) / (eyeDist || 1)) * 1.15, -0.85, 0.85);
+            const noseRatio = (noseTip.y - eyeMidY) / (eyeDist || 1);
+            const pitch = clamp((noseRatio - 0.62) * 1.2, -0.5, 0.5);
+
+            // A frame front is about 2.3 interpupillary distances wide. The face
+            // box and the jaw keep it from shrinking as the head turns, and the
+            // cosine term undoes the foreshortening of a turned head.
+            const faceWidth = (Math.max(boxWidth, jawWidth * 1.16, eyeDist * 2.3) / Math.max(0.72, Math.cos(yaw))) * 1.02;
 
             return { eyeA, eyeB, bridge: { x: bridge.x, y: bridge.y }, noseTip: { x: noseTip.x, y: noseTip.y }, faceWidth, roll, yaw, pitch };
         },
