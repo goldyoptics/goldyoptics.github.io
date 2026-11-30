@@ -39,6 +39,30 @@ function persistLang(l: Lang) {
 export function App() {
     const [lang, setLangState] = useState<Lang>(initialLang);
     const [openId, setOpenId] = useState<string | null>(null);
+    const [shareNote, setShareNote] = useState<string | null>(null);
+    const shareSite = async () => {
+        const url = window.location.origin + window.location.pathname;
+        const nav = navigator as Navigator & { canShare?: (d: { files?: File[] }) => boolean };
+        try {
+            const res = await fetch('/qr/site-qr.png');
+            const blob = await res.blob();
+            const file = new File([blob], 'goldy-optics-qr.png', { type: 'image/png' });
+            if (nav.share && nav.canShare?.({ files: [file] })) {
+                await nav.share({ title: 'Goldy Optics', text: STRINGS.siteTitle[lang], url, files: [file] });
+                return;
+            }
+        } catch { /* fall through to a plain share */ }
+        if (nav.share) {
+            try { await nav.share({ title: 'Goldy Optics', text: STRINGS.siteTitle[lang], url }); return; } catch { /* cancelled */ }
+        }
+        try {
+            await navigator.clipboard.writeText(url);
+            setShareNote(t('shareCopied'));
+            window.setTimeout(() => setShareNote(null), 2200);
+        } catch {
+            window.open(`https://wa.me/?text=${encodeURIComponent(url)}`, '_blank', 'noreferrer');
+        }
+    };
     const [brandSheetId, setBrandSheetId] = useState<string | null>(null);
     const [openedFromBrand, setOpenedFromBrand] = useState<string | null>(null);
     const [tryOn, setTryOn] = useState(false);
@@ -303,7 +327,11 @@ export function App() {
                         <div className="seab-qr-text">
                             <b>{t('qrTitle')}</b>
                             <span>{t('qrHint')}</span>
-                            <a className="seab-qr-dl" href="/qr/site-qr.png" download="goldy-optics-qr.png">{t('qrDownload')}</a>
+                            <div className="seab-qr-links">
+                                <a className="seab-qr-dl" href="/qr/site-qr.png" download="goldy-optics-qr.png">{t('qrDownload')}</a>
+                                <button type="button" className="seab-qr-share" onClick={shareSite}>{t('shareSite')}</button>
+                            </div>
+                            {shareNote && <span className="seab-qr-note">{shareNote}</span>}
                         </div>
                     </div>
                     <p className="seab-owner">{site.owner[lang]}</p>

@@ -662,20 +662,20 @@
     {
       "id": "al-qura-dana",
       "name": {
-        "ar": "فرع القري (أمام دانا بيتش)",
-        "en": "Al-Qura, opposite Dana Beach",
-        "ru": "Аль-Кура, напротив Dana Beach",
-        "de": "Al-Qura, gegenüber Dana Beach",
-        "cs": "Al-Qura, naproti Dana Beach",
-        "pl": "Al-Qura, naprzeciw Dana Beach"
+        "ar": "Dana Beach",
+        "en": "Dana Beach",
+        "ru": "Dana Beach",
+        "de": "Dana Beach",
+        "cs": "Dana Beach",
+        "pl": "Dana Beach"
       },
       "address": {
-        "ar": "القري، أمام دانا بيتش",
-        "en": "Al-Qura, opposite Dana Beach",
-        "ru": "Аль-Кура, напротив Dana Beach",
-        "de": "Al-Qura, gegenüber Dana Beach",
-        "cs": "Al-Qura, naproti Dana Beach",
-        "pl": "Al-Qura, naprzeciw Dana Beach"
+        "ar": "دانا بيتش، الغردقة",
+        "en": "Dana Beach, Hurghada",
+        "ru": "Дана Бич, Хургада",
+        "de": "Dana Beach, Hurghada",
+        "cs": "Dana Beach, Hurghada",
+        "pl": "Dana Beach, Hurghada"
       },
       "hours": {
         "ar": "مفتوح 24 ساعة، طول الأسبوع",

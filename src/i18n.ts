@@ -75,6 +75,14 @@ export const STRINGS: Record<string, L> = {
         ru: 'Код открывает тот же магазин на телефоне.', de: 'Der Code öffnet denselben Laden auf dem Handy.',
         cs: 'Kód otevře stejný obchod v telefonu.', pl: 'Kod otwiera ten sam sklep w telefonie.',
     },
+    shareSite: {
+        ar: 'شارك الموقع', en: 'Share the site', ru: 'Поделиться сайтом',
+        de: 'Seite teilen', cs: 'Sdílet web', pl: 'Udostępnij stronę',
+    },
+    shareCopied: {
+        ar: 'تم نسخ الرابط', en: 'Link copied', ru: 'Ссылка скопирована',
+        de: 'Link kopiert', cs: 'Odkaz zkopírován', pl: 'Link skopiowany',
+    },
     qrDownload: {
         ar: 'تحميل الكود', en: 'Download the code', ru: 'Скачать код',
         de: 'Code herunterladen', cs: 'Stáhnout kód', pl: 'Pobierz kod',
