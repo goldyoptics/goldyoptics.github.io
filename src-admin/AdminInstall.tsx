@@ -22,6 +22,15 @@ const T = {
         done: 'اللوحة فاتحة عندك كتطبيق دلوقتي. لو عايزها على جهاز تاني، اعمل الخطوات دي عليه.',
         asApp: 'انت فاتح اللوحة كتطبيق من غير شريط المتصفح.',
         close: 'إغلاق',
+        installedOk: 'التطبيق متثبت ✓',
+        other: 'تحميل التطبيق على جهاز تاني',
+        otherChip: 'جهاز تاني',
+        otherTitle: 'حمّل التطبيق على جهاز تاني',
+        otherIntro: 'ابعت الرابط ده للجهاز التاني وافتحه هناك في المتصفح:',
+        copy: 'نسخ الرابط',
+        copied: 'اتنسخ ✓',
+        share: 'مشاركة الرابط',
+        shareText: 'لوحة تحكم Goldy Optics',
     },
     en: {
         btn: 'Install the panel',
@@ -37,6 +46,15 @@ const T = {
         done: 'The panel is open as an app right now. To put it on another device, follow these steps there.',
         asApp: 'You are viewing the panel as an app, without the browser bar.',
         close: 'Close',
+        installedOk: 'App installed ✓',
+        other: 'Get the app on another device',
+        otherChip: 'Other device',
+        otherTitle: 'Get the app on another device',
+        otherIntro: 'Send this link to the other device and open it there in the browser:',
+        copy: 'Copy link',
+        copied: 'Copied ✓',
+        share: 'Share link',
+        shareText: 'Goldy Optics control panel',
     },
 };
 
@@ -48,6 +66,7 @@ export function AdminInstall({ lang = 'ar', variant = 'block' }: { lang?: 'ar' |
     const [ios, setIos] = useState(false);
     const [desktop, setDesktop] = useState(false);
     const [standalone, setStandalone] = useState(false);
+    const [copied, setCopied] = useState(false);
 
     useEffect(() => {
         const mq = window.matchMedia('(display-mode: standalone)');
@@ -73,10 +92,26 @@ export function AdminInstall({ lang = 'ar', variant = 'block' }: { lang?: 'ar' |
         };
     }, []);
 
-    // Inside the installed app there is nothing to install: no chip, no sheet.
-    if (standalone) return null;
+    const LINK = 'https://goldyoptics.github.io/admin/';
+    const copy = async () => {
+        try { await navigator.clipboard.writeText(LINK); }
+        catch {
+            const ta = document.createElement('textarea');
+            ta.value = LINK; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch { /* ignore */ }
+            ta.remove();
+        }
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2500);
+    };
+    const share = async () => {
+        try { await (navigator as Navigator & { share: (d: object) => Promise<void> }).share({ title: t.shareText, url: LINK }); }
+        catch { /* dismissed */ }
+    };
+    const canShare = typeof navigator !== 'undefined' && typeof (navigator as Navigator & { share?: unknown }).share === 'function';
 
     const click = async () => {
+        if (standalone) { setGuide(true); return; }
         if (prompt) {
             // The browser prompt is single-use: clear it first so a stuck or
             // dismissed prompt never blocks the help sheet on the next tap.
@@ -91,7 +126,25 @@ export function AdminInstall({ lang = 'ar', variant = 'block' }: { lang?: 'ar' |
 
     return (
         <>
-            {variant === 'bar' ? (
+            {standalone && variant === 'bar' ? (
+                <button type="button" className="adm-installbar" onClick={click}>
+                    <IconDownload />
+                    <span className="adm-installbar-text">{t.other}</span>
+                    <span className="adm-installbar-go adm-installbar-ok">{t.installedOk}</span>
+                </button>
+            ) : standalone && variant === 'chip' ? (
+                <button type="button" className="adm-installchip" onClick={click} aria-label={t.other}>
+                    <IconDownload />
+                    <span>{t.otherChip}</span>
+                </button>
+            ) : standalone ? (
+                <div className="adm-installdone">
+                    <p className="adm-saved" style={{ margin: '0 0 10px' }}>{t.installedOk}</p>
+                    <button type="button" className="adm-btn adm-btn-block adm-installbtn" onClick={click}>
+                        <span className="adm-installbtn-in"><IconDownload />{t.other}</span>
+                    </button>
+                </div>
+            ) : variant === 'bar' ? (
                 <button type="button" className="adm-installbar" onClick={click}>
                     <IconDownload />
                     <span className="adm-installbar-text">{t.btn}</span>
@@ -112,9 +165,21 @@ export function AdminInstall({ lang = 'ar', variant = 'block' }: { lang?: 'ar' |
             {guide && (
                 <div className="adm-sheet-backdrop" role="dialog" aria-modal="true" onClick={() => setGuide(false)}>
                     <div className="adm-sheet" onClick={(e) => e.stopPropagation()}>
-                        <h3 className="adm-h" style={{ marginTop: 0 }}>{desktop ? t.titleDesktop : t.title}</h3>
-                        {installed && <p className="adm-saved">{t.done}</p>}
-                        {ios ? (
+                        <h3 className="adm-h" style={{ marginTop: 0 }}>{standalone ? t.otherTitle : desktop ? t.titleDesktop : t.title}</h3>
+                        {standalone && <p className="adm-saved">{t.installedOk}</p>}
+                        {standalone ? (
+                            <>
+                                <p className="adm-muted">{t.otherIntro}</p>
+                                <div className="adm-linkbox" dir="ltr">{LINK}</div>
+                                <div className="adm-linkrow">
+                                    <button className="adm-btn adm-btn-block adm-installbtn" onClick={copy}>{copied ? t.copied : t.copy}</button>
+                                    {canShare && <button className="adm-btn adm-btn-block" onClick={share}>{t.share}</button>}
+                                </div>
+                                <p className="adm-muted" style={{ marginTop: 12 }}><b>iPhone:</b> {t.ios1} {t.ios2} {t.ios3}</p>
+                                <p className="adm-muted"><b>Android:</b> {t.android}</p>
+                                <p className="adm-muted"><b>{lang === 'ar' ? 'كمبيوتر' : 'Desktop'}:</b> {t.desktop}</p>
+                            </>
+                        ) : ios ? (
                             <ol className="adm-steps">
                                 <li>{t.ios1}</li>
                                 <li>{t.ios2}</li>
@@ -125,7 +190,7 @@ export function AdminInstall({ lang = 'ar', variant = 'block' }: { lang?: 'ar' |
                         ) : (
                             <p className="adm-muted">{t.android}</p>
                         )}
-                        <p className="adm-muted">{t.note}</p>
+                        {!standalone && <p className="adm-muted">{t.note}</p>}
                         <button className="adm-btn adm-btn-block" onClick={() => setGuide(false)}>{t.close}</button>
                     </div>
                 </div>
