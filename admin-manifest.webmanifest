@@ -1,0 +1,38 @@
+{
+  "id": "/admin/",
+  "name": "Goldy Console",
+  "short_name": "Goldy Console",
+  "description": "لوحة تحكم جولدي أوبتيكس — Goldy Optics control panel",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b3b3d",
+  "theme_color": "#0b3b3d",
+  "icons": [
+    {
+      "src": "/icons/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/admin-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false,
+  "display_override": [
+    "standalone"
+  ]
+}
