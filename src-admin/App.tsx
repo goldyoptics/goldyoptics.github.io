@@ -131,6 +131,8 @@ function Shell() {
                 </div>
             </header>
 
+            <AdminInstall lang={lang} variant="bar" />
+
             <div className="adm-demobar">
                 {t('أي تعديل بيتحفظ على الجهاز ده، وبيظهر للناس لما تضغط «انشر».',
                     'Your edits are saved on this device and go live when you press Publish.')}
